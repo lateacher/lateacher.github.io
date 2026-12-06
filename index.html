@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="La Teacher">
+<meta name="apple-mobile-web-app-title" content="La Teacher App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>La Teacher</title>
+<title>La Teacher App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gochi+Hand&family=Patrick+Hand&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -336,6 +336,7 @@ details summary::-webkit-details-marker{display:none}
   label.chk{font-size:14.5px}
 }
 /* brand title */
+.brand .appw{font-weight:300;letter-spacing:-.03em;color:#6e6e73}
 .controls h1.brand{display:flex;align-items:center;gap:9px;font-size:40px;line-height:1.05;margin:6px 2px 6px}
 .brand-apple{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 4px 6px rgba(240,96,122,.3))}
 .brand .la{font-family:"Instrument Serif",ui-serif,"New York",Georgia,serif;font-style:italic;font-weight:400;font-size:46px;color:#3a3a3c;letter-spacing:-.01em;margin-right:-2px}
@@ -473,6 +474,67 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
 .checks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11pt}
 .lread p{margin:0 0 6px}
 
+h1.brand{flex-wrap:nowrap;align-items:center !important}
+h1.brand .wm{white-space:nowrap;line-height:1}
+.brand .la{margin-right:0 !important}
+@media screen and (min-width:901px){ .controls h1.brand{font-size:34px !important} .brand .la{font-size:39px !important} }
+@media screen and (max-width:900px){ .controls h1.brand{font-size:31px !important;gap:7px} .brand .la{font-size:36px !important} .brand-apple{width:30px !important;height:30px !important;flex:0 0 30px !important} }
+
+/* ---------- login, users, voice ---------- */
+body:not(.authed) .app, body:not(.authed) .mbar, body:not(.authed) .fab{display:none !important}
+.login{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#fff4ea,#fce1ec 50%,#e4ddfb);display:none;align-items:center;justify-content:center;padding:20px;font-family:var(--sys)}
+.login.on{display:flex}
+.lcard{background:#fff;border-radius:24px;padding:34px 26px 26px;width:100%;max-width:380px;box-shadow:0 30px 80px rgba(120,60,120,.18);display:flex;flex-direction:column;gap:12px}
+.lbrand{font-size:34px;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.1}
+.lbrand .la{font-family:"Instrument Serif",ui-serif,"New York",Georgia,serif;font-style:italic;font-weight:400;font-size:40px;color:#3a3a3c}
+.lbrand .tch{background:linear-gradient(100deg,#F0607A,#C77DDB 55%,#7C8CF8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lbrand .appw{font-weight:300;color:#6e6e73}
+.lsub{text-align:center;color:#6e6e73;margin:0 0 6px;font-size:16px}
+.lcard input{font-size:17px}
+.lerr{color:#bf4800;font-size:14px;min-height:1em;text-align:center}
+.lnote{text-align:center;color:#6e6e73;font-size:13px;margin:4px 0 0}
+.userbar{display:flex;align-items:center;gap:14px;margin:-18px 4px 22px;font-size:14px;color:#6e6e73}
+.userbar span{flex:1}
+.linkbtn{background:none;border:0;color:var(--blue);font-family:var(--sys);font-size:15px;font-weight:500;cursor:pointer;padding:4px 0}
+.voice{background:linear-gradient(135deg,#fff4ea,#fce1ec 55%,#ece6fd);border-radius:20px;padding:16px;margin:0 0 30px}
+.vc-h{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
+.vc-row{display:flex;gap:8px;align-items:center}
+.vc-row input{flex:1;min-width:0;border-radius:980px;padding:11px 16px}
+.mic{flex:0 0 46px;height:46px;border-radius:50%;border:0;background:#1d1d1f;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mic.rec{background:#F0607A;animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,96,122,.55)}100%{box-shadow:0 0 0 16px rgba(240,96,122,0)}}
+.vc-go{flex:0 0 auto;border:0;border-radius:980px;background:var(--blue);color:#fff;font-family:var(--sys);font-size:15px;font-weight:500;padding:12px 16px;cursor:pointer}
+.vc-ex{font-size:12.5px;color:#6e6e73;margin-top:9px;line-height:1.4}
+.mcard.wide{max-width:560px;max-height:88vh;overflow:auto}
+.mhead{display:flex;align-items:center;justify-content:space-between}
+.urow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e8e8ed;flex-wrap:wrap}
+.urow.off .uinfo{opacity:.5}
+.uinfo{flex:1;min-width:150px;display:flex;flex-direction:column}
+.uinfo span{font-size:13px;color:#6e6e73}
+.uact{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid #d2d2d7;background:#fff;border-radius:980px;padding:6px 12px;font-family:var(--sys);font-size:13px;cursor:pointer}
+.pill.ok{border-color:#34c759;color:#1a7f37}
+.pill.no{border-color:#ff9f0a;color:#b25000}
+.pill.danger{color:#d70015}
+.ume{font-size:13px;color:#6e6e73;padding:6px 4px}
+.uadd{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.uadd h4{margin:0;font-size:17px}
+.pwrow{display:flex;gap:8px;align-items:center}
+.pwrow input{flex:1}
+.usave{margin-top:16px;background:#fff8e6;border-radius:14px;padding:12px 14px;font-size:14px}
+.usave p{margin:0 0 6px}
+
+
+ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.obox{display:inline-block;width:9mm;height:8mm;border:1.6px solid var(--ink);border-radius:6px;flex:0 0 auto}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e8e8ed;flex-wrap:wrap}
+.hinfo{flex:1;min-width:150px;display:flex;flex-direction:column}
+.hinfo span{font-size:13px;color:#6e6e73}
+#hlist h4{margin:14px 0 4px;font-size:15px}
+.mybtns{display:flex;gap:10px;margin-top:8px}
+#myText{font-family:var(--sys);font-size:16px;min-height:150px}
+#minePanel .box>input,#minePanel .box>textarea{margin-bottom:8px}
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -484,7 +546,7 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
   .page::before{left:3mm}
   .page+.page{break-before:page}
   #preview .page{zoom:1 !important}
-  .modal,.toast,.busy,.mbar,.fab{display:none !important}
+  .modal,.toast,.busy,.mbar,.fab,.login{display:none !important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -493,18 +555,26 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
 <body>
 <div class="app">
 <aside class="controls">
-  <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="la">La</span><span class="tch">Teacher</span><span class="beta">BETA</span></h1>
+  <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
   <p class="sub">Tus fichas, listas en segundos ✦</p>
+  <div class="userbar"><span>👤 <b id="meName"></b></span><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
+  <div class="voice">
+    <div class="vc-h">Dime qué ficha quieres</div>
+    <div class="vc-row"><button id="vcMic" class="mic" aria-label="Hablar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input type="text" id="vcText" placeholder="Ej.: fracciones para quinto" autocomplete="off"><button id="vcGo" class="vc-go">Crear</button></div>
+    <div class="vc-ex">Prueba: «present simple y continuous» · «el cuerpo humano en inglés» · «b y v para tercero» · «sopa de letras de animales»</div>
+  </div>
 
   <div class="step-h">Asignatura. <span>¿Qué vas a trabajar hoy?</span></div>
   <div class="subjects" id="subjects">
     <button data-subj="eng"><span class="si">🇬🇧</span><b>Inglés</b><small>Gramática y vocabulario</small></button>
-    <button data-subj="sci"><span class="si">🔬</span><b>Science</b><small>Natural y Social Science</small></button>
+    <button data-subj="sci"><span class="si">🔬</span><b>Science</b><small>Natural Science</small></button>
+    <button data-subj="soc"><span class="si">🏛️</span><b>Sociales</b><small>Historia, geografía y ciudadanía · ES/EN</small></button>
     <button data-subj="math"><span class="si">➗</span><b>Matemáticas</b><small>De 1.º a 6.º</small></button>
     <button data-subj="len"><span class="si">📖</span><b>Lengua</b><small>De 1.º a 6.º</small></button>
     <button data-subj="fr"><span class="si">🇫🇷</span><b>Français</b><small>Vocabulaire et grammaire</small></button>
     <button data-subj="b1"><span class="si">🎓</span><b>Cambridge B1</b><small>Preliminary</small></button>
     <button data-subj="pt"><span class="si">🧩</span><b>PT</b><small>Pedagogía Terapéutica</small></button>
+    <button data-subj="mine"><span class="si">✏️</span><b>Mis listas</b><small>Tu vocabulario y tus frases</small></button>
   </div>
   <div class="modes" id="modes"></div>
   <div class="step-h" id="stepTopic">Contenido. <span>Elige el tema y las actividades.</span></div>
@@ -600,7 +670,6 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
     <label class="chk"><input type="checkbox" id="optGrammar" checked> Teoría al principio</label>
     <label class="chk"><input type="checkbox" id="optDots" checked> Fondo de libreta (puntos)</label>
     <label class="chk"><input type="checkbox" id="optStudent" checked> Nombre / clase / fecha</label>
-    <label class="chk"><input type="checkbox" id="optScore" checked> Puntuación por ejercicio</label>
     <label class="chk"><input type="checkbox" id="optKey" checked> Solucionario (página aparte)</label>
     <label class="chk"><input type="checkbox" id="optEdit"> Editar el texto tocando la ficha</label>
   </div>
@@ -626,7 +695,8 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
     </details>
   </div>
 
-  <button class="btn primary" id="print">Guardar PDF</button>
+  <button class="btn primary" id="print">Guardar o enviar PDF</button>
+  <button class="btn secondary" id="favBtn">☆ Guardar en favoritas</button>
     <p class="note" style="margin-top:8px">Si activas «Editar el texto», puedes tocar cualquier frase de la ficha para cambiarla antes de descargar (los cambios se pierden si tocas otra opción). La app recuerda tus últimas opciones.</p>
 </aside>
 
@@ -636,12 +706,46 @@ ol.mlist.c3{grid-template-columns:repeat(3,1fr)}
 <div class="mbar"><button id="mOpts">Opciones</button><button id="mView">Ver ficha</button><button class="primary" id="mPdf">Guardar PDF</button></div>
 <div class="busy" id="busy"><div>⏳ Creando el PDF…<small>Puede tardar unos segundos</small></div></div>
 <div class="toast" id="toast"></div>
+<div class="login" id="login"><form class="lcard" id="lgForm" autocomplete="on">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <p class="lsub">Inicia sesión para crear tus fichas.</p>
+  <input type="text" id="lgUser" placeholder="Usuario" autocomplete="username" autocapitalize="none" required>
+  <input type="password" id="lgPass" placeholder="Contraseña" autocomplete="current-password" required>
+  <div class="lerr" id="lgErr"></div>
+  <button type="submit" class="btn primary">Entrar</button>
+  <p class="lnote">¿No tienes acceso? Pídeselo a la administradora.</p>
+</form></div>
+<div class="modal" id="adminModal"><div class="mcard wide">
+  <div class="mhead"><h3>Usuarios</h3><button class="linkbtn" id="uclose">Cerrar</button></div>
+  <div id="ulist"></div>
+  <div class="uadd">
+    <h4>Añadir una usuaria</h4>
+    <input type="text" id="uName" placeholder="Nombre (p. ej. Carmen López)">
+    <input type="text" id="uUser" placeholder="Usuario (p. ej. carmen)" autocapitalize="none">
+    <div class="pwrow"><input type="password" id="uPass" placeholder="Contraseña (mín. 6)"><button class="linkbtn" id="ugen">Inventar</button></div>
+    <select id="uRole"><option value="teacher">Profe</option><option value="admin">Administradora</option></select>
+    <button class="btn secondary" id="uadd">Añadir</button>
+  </div>
+  <div class="usave" id="usave" style="display:none">
+    <p><b>Hay cambios sin publicar.</b> Para que lleguen a todas las usuarias, guarda el archivo <code>users.json</code> y súbelo a GitHub (Add file → Upload files → Commit changes).</p>
+    <button class="btn primary" id="usave2" onclick="exportUsers()">Guardar users.json</button>
+  </div>
+</div></div>
+<div class="modal" id="histModal"><div class="mcard wide">
+  <div class="mhead"><h3>Historial</h3><button class="linkbtn" id="hclose">Cerrar</button></div>
+  <div id="hlist"></div>
+</div></div>
+<div class="modal" id="pwBox"><div class="mcard">
+  <h3>Nueva clave para <span id="pwWho"></span></h3>
+  <div class="pwrow"><input type="password" id="pwNew" placeholder="Nueva contraseña (mín. 6)"><button class="linkbtn" id="pwGen">Inventar</button></div>
+  <div class="mbtns"><button id="pwCancel">Cancelar</button><button class="primary" id="pwOk">Guardar</button></div>
+</div></div>
 <div class="modal" id="pdfHelp"><div class="mcard">
   <h3>Guardar en PDF</h3>
   <ol>
     <li>Se abrirá la pantalla <b>Imprimir</b>.</li>
     <li>Pulsa el botón <b>Compartir</b> <span class="shr">⬆︎</span> (arriba).</li>
-    <li>Elige <b>Guardar en Archivos</b>, o envíalo por WhatsApp o Mail.</li>
+    <li>Elige <b>Guardar en Archivos</b> o envíalo directamente por <b>WhatsApp</b> o <b>Mail</b> a otra profe.</li>
   </ol>
   <label class="chk"><input type="checkbox" id="pdfNoMore"> No volver a mostrar</label>
   <div class="mbtns"><button id="pdfCancel">Cancelar</button><button class="primary" id="pdfGo">Continuar</button></div>
@@ -1049,7 +1153,11 @@ const TPL_RAW = [
  ['c2','If I {found|find|find/will find} a treasure, I {would share|share|will share/share} it with my friends.'],
  ['c2','If he {ate|eat|eats/will eat} more vegetables, he {would be|be|will be/is} healthier.'],
  ['c2','If we {had|have|have/will have} a robot, it {would do|do|will do/does} our homework.'],
- ['c2','If I {were|be|am/will be} you, I {would study|study|will study/study} more.']
+ ['c2','If I {were|be|am/will be} you, I {would study|study|will study/study} more.'],
+ ['cu','There isn\'t {much||many/a} cheese in the sandwich.'],['cu','How {many||much/any} apples did you buy?'],['cu','I\'d like {some||a/many} water, please.'],['cu','We need {an||a/some} egg for the cake.'],['cu','There are {some||much/a} biscuits on the plate.'],['cu','He hasn\'t got {many||much/a} friends at his new school.'],['cu','She drinks {a lot of||many/a} water every day.'],['cu','How {much||many/any} money have you got?'],['cu','There is {a||an/some} pencil on my desk.'],['cu','Are there {any||much/a} oranges in the bag?'],
+ ['c0','If you {mix|mix|mixed/will mix} blue and yellow, you {get|get|got/would get} green.'],['c0','If I {eat|eat|ate/will eat} too much, I {feel|feel|felt/would feel} sick.'],['c0','If you {heat|heat|heated/will heat} water to 100 °C, it {boils|boil|boiled/would boil}.'],['c0','If you {don\'t eat|not / eat|didn\'t eat/won\'t eat} breakfast, you {get|get|got/would get} hungry.'],['c0','If cats {are|be|were/will be} happy, they {purr|purr|purred/would purr}.'],['c0','If you {put|put|putted/will put} ice in the sun, it {melts|melt|melted/would melt}.'],
+ ['c1','If we {miss|miss|will miss/missed} the bus, we {will walk|walk|walk/would walk} to school.'],['c1','If you {help|help|will help/helped} me, I {will finish|finish|finish/would finish} quickly.'],['c1','If it {snows|snow|will snow/snowed}, we {will make|make|make/would make} a snowman.'],['c1','If I {get|get|will get/got} a good mark, my parents {will be|be|are/would be} proud.'],['c1','If she {calls|call|will call/called} me, I {will tell|tell|tell/would tell} her the news.'],['c1','If they {practise|practise|will practise/practised} every day, they {will win|win|win/would win} the competition.'],['c1','If we {leave|leave|will leave/left} now, we {won\'t be|not / be|aren\'t/wouldn\'t be} late.'],['c1','If you {don\'t sleep|not / sleep|won\'t sleep/didn\'t sleep}, you {will be|be|are/would be} tired tomorrow.'],
+ ['c2','If I {lived|live|live/will live} in London, I {would visit|visit|will visit/visit} the museums every week.'],['c2','If she {had|have|has/will have} more time, she {would learn|learn|will learn/learns} the piano.'],['c2','If we {won|win|win/will win} the lottery, we {would travel|travel|will travel/travel} around the world.'],['c2','If I {could|can|can/will can} be an animal, I {would be|be|will be/am} a dolphin.'],['c2','If my brother {were|be|is/will be} taller, he {would play|play|will play/plays} basketball.'],['c2','If I {had|have|have/will have} a dog, I {would walk|walk|will walk/walk} it every day.'],['c2','If it {didn\'t rain|not / rain|doesn\'t rain/won\'t rain} so much, we {would go|go|will go/go} out.'],['c2','If they {knew|know|know/will know} the answer, they {would tell|tell|will tell/tell} us.'],
 ];
 function parseTpl(t,src){
   const parts=[]; let re=/\{([^}]*)\}/g, last=0, m;
@@ -1233,6 +1341,34 @@ const ACTS = [
     });
     return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:keys, pts:n, one:true};
   }},
+ {id:'prompts', es:'Escribir frases con pistas', def:6, on:false, needs:'tense',
+  en:'Write sentences using the words given. ( ? = question, not = negative)',
+  esI:'Escribe frases con las palabras dadas. ( ? = pregunta, not = negativa)',
+  gen(ctx,n){
+    if(!ctx.tenses.length) return null;
+    const rows=[],keys=[];
+    ctx.pick(n,it=>it.kind!=='tpl'&&!it.c).forEach(it=>{
+      const k=ctx.rng(), kind = it.p!==1&&k<0.3 ? 'q' : k<0.55 ? 'neg' : 'aff';
+      rows.push(`<span class="words">${kind==='q'?'? / ':''}${esc(it.s)} / ${kind==='neg'?'not / ':''}${esc(it.v)} / ${esc(it.r)}</span><div class="wline"></div>`);
+      keys.push(esc(kind==='q'?qS(it):kind==='neg'?negS(it):affS(it)));
+    });
+    if(!rows.length) return null;
+    return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:keys, pts:rows.length, one:true};
+  }},
+ {id:'aboutyou', es:'Preguntas cortas sobre ti', def:6, on:false, needs:'tense',
+  en:'Answer the questions about you. Use short answers: Yes, I do. / No, I don\'t.',
+  esI:'Responde a las preguntas sobre ti con respuestas cortas.',
+  gen(ctx,n){
+    if(!ctx.tenses.length) return null;
+    const rows=[],keys=[];
+    ctx.pick(n,it=>it.gen).forEach(it=>{
+      const you={...it,s:'You',p:2,pron:''};
+      rows.push(`${esc(qS(you))}<div class="wline"></div>`);
+      keys.push(`${esc(shortAns(you,true))} / ${esc(shortAns(you,false))}`);
+    });
+    if(!rows.length) return null;
+    return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:keys, pts:rows.length, one:true};
+  }},
  {id:'transform', es:'Pasar a negativa y pregunta', def:5, on:false, needs:'tense',
   en:'Write the negative (−) and the question (?) form of each sentence.',
   esI:'Escribe la forma negativa (−) y la pregunta (?) de cada frase.',
@@ -1255,11 +1391,12 @@ const ACTS = [
     for(const it of pool){ if(pairs.length>=n)break;
       if(it.kind==='tpl'){
         const s=tplFull(it), k=s.indexOf(', '); if(k<0)continue;
-        const a=s.slice(0,k+1), b=s.slice(k+2); if(seen.has(a))continue; seen.add(a); pairs.push([a,b,'c']); continue;
+        const a=s.slice(0,k+1), b=s.slice(k+2); if(seen.has(a))continue; seen.add(a); pairs.push([a,b,'c',it]); continue;
       }
       const sig=shortAns(it,true); if(seen.has(sig))continue;
-      seen.add(sig); pairs.push([withCtx(it,qS(it)),shortAns(it,ctx.rng()<0.5),'q']);
+      seen.add(sig); pairs.push([withCtx(it,qS(it)),shortAns(it,ctx.rng()<0.5),'q',it]);
     }
+    if(ctx.pick.putBack){ const used=new Set(pairs.map(p=>p[3])); ctx.pick.putBack(pool.filter(it=>!used.has(it))); ctx.pick.short = pairs.length<n; }
     if(!pairs.length) return null;
     const allC=pairs.every(p=>p[2]==='c'), anyC=pairs.some(p=>p[2]==='c');
     this._ins = allC ? 'Match the two halves of the sentences (1–{n} with a–{L}).' : anyC ? 'Match 1–{n} with a–{L}: questions with answers, and sentence beginnings with endings.' : null;
@@ -1412,15 +1549,21 @@ function autoTitle(ts){
 }
 
 function render(){
-  document.body.className=$('theme').value;
-  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen};
+  SHORT_ACTS = new Set();
+  _render();
+  const W={gram:'actWarn',frg:'fgWarn',b1:'b1Warn'}[mode()];
+  if(W && SHORT_ACTS.size){ const el=$(W); el.textContent=(el.textContent?el.textContent+' ':'')+'No hay suficientes frases distintas para: '+[...SHORT_ACTS].join(', ')+'. Hay menos ítems para que no se repitan; añade otro tema o baja el número.'; }
+}
+function _render(){
+  document.body.classList.toggle('color', $('theme').value==='color');
+  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen,soc:renderSoc,mine:renderMine};
   if(DYN[mode()]){ const h=DYN[mode()](); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige el contenido de la ficha.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='sci'){ const h=renderSci(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige una unidad de Science.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='vocab'){ const h=renderVocab(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige un tema de vocabulario.</p></div>'; fitPreview(); saveSettings(); return; }
   const tenses=[...document.querySelectorAll('#tenses input:checked')].map(c=>c.value);
   const topics=tenses.concat([...document.querySelectorAll('#topics input:checked')].map(c=>c.value));
   if(!titleEdited) $('title').value=autoTitle(topics);
-  document.body.className=$('theme').value;
+  document.body.classList.toggle('color', $('theme').value==='color');
   const custom=parseCustom();
   const acts=ACTS.filter(a=>document.querySelector(`[data-act="${a.id}"]`).checked)
                  .map(a=>({a,n:Math.max(1,Math.min(20,+document.querySelector(`[data-n="${a.id}"]`).value||a.def))}));
@@ -1447,16 +1590,21 @@ const LABELS = {
   fr:{learn:'On apprend !', practise:"On s'entraîne !", name:'Nom :', cls:'Classe :', date:'Date :', key:'Corrigé'},
   es:{learn:'¡Recuerda!', practise:'¡A practicar!', name:'Nombre:', cls:'Clase:', date:'Fecha:', key:'Soluciones'}
 };
+let SHORT_ACTS = new Set();
 const ADAPT = () => ($('adapt')&&$('adapt').value)||'none';
 const adaptLv = (lv,max=6) => ADAPT()==='da' ? Math.max(1,lv-1) : ADAPT()==='ac' ? Math.min(max,lv+1) : lv;
 const EX_LABEL={en:'Example',fr:'Exemple',es:'Ejemplo'};
-function runActs(acts, ctx, lang){
-  const bi=$('lang').value==='enes', showScore=$('optScore').checked, AD=ADAPT();
+function runActs(acts, ctx, lang, over){
+  const bi=$('lang').value==='enes', showScore=false, AD=ADAPT();
   let body='', keyHtml='', k=0;
   for(const {a,n:n0} of acts){
     a._ins=null; a._insEs=null;
     const n = n0<=1 ? n0 : AD==='da' ? Math.max(2,Math.ceil(n0*0.6)) : AD==='dys' ? Math.max(2,Math.ceil(n0*0.75)) : n0;
-    const r=a.gen.call(a,ctx,n); if(!r) continue; k++;
+    if(ctx.pick) ctx.pick.short=false;
+    const r=a.gen.call(a,ctx,n); if(!r) continue;
+    if(r.key && !r.keyHtml && r.key.length===0) continue;
+    if(ctx.pick && ctx.pick.short && ctx.noRepeat) SHORT_ACTS.add(a.es);
+    k++;
     if((AD==='da'||AD==='dys') && r.key && r.key.length>=3 && !r.keyHtml && !/^b1/.test(a.id) && a.id!=='pt_cancel' && a.id!=='pt_trace'){
       const i=r.body.indexOf('<ol class="items');
       if(i>=0){ const li=r.body.indexOf('<li',i), end=r.body.indexOf('</li>',li);
@@ -1465,7 +1613,8 @@ function runActs(acts, ctx, lang){
     const nn=r.n||n;
     let ins=(a._ins||a.en), es=(a._insEs||a.esI);
     if(lang==='fr' && FR_INS[a.id]){ ins=FR_INS[a.id][0]; es=FR_INS[a.id][1]; }
-    if(lang==='es'){ ins=(ES_INS[a.id]&&ES_INS[a.id][0])||r.ins||a.ins||ins; es=''; }
+    if(lang==='es'){ ins=(ctx.mode==='def'&&ES_INS_DEF[a.id]&&ES_INS_DEF[a.id][0])||(ES_INS[a.id]&&ES_INS[a.id][0])||r.ins||a.ins||ins; es=''; }
+    if(over && over[a.id]){ ins=over[a.id][0]; es=over[a.id][1]||''; }
     ins=String(ins).replace('{n}',nn).replace('{L}',L[nn-1]);
     body+=`<section class="act"><div class="act-h"><div class="num">${k}</div><div class="ins">${ins}${bi&&es?`<span class="es">${es}</span>`:''}</div>${showScore&&r.pts?`<div class="score">${icon('star','ic')} ____ / ${r.pts}</div>`:''}</div>${r.body}</section>`;
     keyHtml+=`<div class="sec"><h3>${k}. ${a.es}</h3>${r.keyHtml||`<ol class="${r.one?'one':''}">${r.key.map(x=>`<li>${x}</li>`).join('')}</ol>`}</div>`;
@@ -1473,19 +1622,54 @@ function runActs(acts, ctx, lang){
   return {body,keyHtml};
 }
 /* round-robin picker over topics */
-function makePicker(rng, items, topicIds, same=(a,b)=>a===b){
-  const q={}; const refill=t=>{ q[t]=shuffle(items.filter(it=>it.t===t||it.topic===t),rng); };
-  const ts=topicIds.filter(t=>items.some(it=>it.t===t||it.topic===t)); ts.forEach(refill);
+/* round-robin picker over topics.
+   reuse:false → a sentence is never used twice in the same sheet (grammar);
+   reuse:true  → words can come back once every word has been used (vocabulary). */
+function makePicker(rng, items, topicIds, same=(a,b)=>a===b, opts={}){
+  const reuse = opts.reuse!==false;
+  const keyT = it => it.t||it.topic;
+  const q={}; const refill=t=>{ q[t]=shuffle(items.filter(it=>keyT(it)===t),rng); };
+  const ts=topicIds.filter(t=>items.some(it=>keyT(it)===t)); ts.forEach(refill);
   let rr=Math.floor(rng()*Math.max(1,ts.length));
-  return function pick(n,filter=()=>true){
-    const out=[]; let guard=0; if(!ts.length) return out;
-    while(out.length<n && guard++<n*40){
-      const t=ts[rr++%ts.length]; if(!q[t].length) refill(t);
-      const i=q[t].findIndex(it=>filter(it)&&!out.some(o=>same(o,it))); if(i<0) continue;
+  function pick(n,filter=()=>true){
+    const out=[]; let guard=0; pick.short=false; if(!ts.length){ pick.short=n>0; return out; }
+    while(out.length<n && guard++<n*40+ts.length*4){
+      const t=ts[rr++%ts.length];
+      let i=q[t].findIndex(it=>filter(it)&&!out.some(o=>same(o,it)));
+      if(i<0 && reuse){ refill(t); i=q[t].findIndex(it=>filter(it)&&!out.some(o=>same(o,it))); }
+      if(i<0){ if(!reuse && ts.every(tt=>!q[tt].some(it=>filter(it)&&!out.some(o=>same(o,it))))) break; continue; }
       out.push(q[t].splice(i,1)[0]);
     }
+    if(out.length<n) pick.short=true;
     return shuffle(out,rng);
-  };
+  }
+  pick.putBack = arr => arr.forEach(it=>{ const t=keyT(it); if(q[t]) q[t].push(it); });
+  return pick;
+}
+
+
+/* ---------- generated sentences: lots of different ones for every tense ---------- */
+const GEN_SUBJ=[['I',1],['You',2],['He',3],['She',3],['We',2],['They',2],['My brother',3,'he'],['My sister',3,'she'],['My friends',2,'they'],['Tom',3,'he'],['Lucy',3,'she'],['Our teacher',3,'she'],['My parents',2,'they'],['The children',2,'they'],['Sam',3,'he'],['Emma',3,'she']];
+const GEN_VP=[['play','football'],['play','the guitar'],['watch','TV'],['read','a comic'],['eat','pizza'],['drink','orange juice'],['visit','the museum'],['study','maths'],['ride','a bike'],['clean','the kitchen'],['cook','pasta'],['write','a story'],['walk','the dog'],['paint','a picture'],['listen','to music'],['swim','in the sea'],['run','in the park'],['dance','at the party'],['make','a cake'],['wash','the car'],['buy','bread'],['go','to the beach'],['sing','songs'],['learn','English'],['take','photos'],['draw','animals'],['plant','flowers'],['visit','their cousins'],['play','video games'],['help','in the garden']];
+const GEN_TM={
+  ps:['every day','every morning','on Mondays','at the weekend','twice a week','every summer','after school','on Sundays'],
+  pc:['right now','at the moment','now','today','this week','this afternoon'],
+  pas:['yesterday','last night','last weekend','two days ago','last summer','an hour ago'],
+  pac:['at eight o\'clock last night','when the phone rang','at this time yesterday','when I arrived','at five o\'clock yesterday','when it started to rain'],
+  pp:['twice','three times','many times','before','this year'],
+  ppc:['for two hours','since nine o\'clock','all morning','all afternoon','for twenty minutes','since lunchtime'],
+  wil:['one day','in the future','soon'],
+  gon:['next weekend','tonight','next summer','tomorrow afternoon','on Saturday']
+};
+function genTenseItems(t,rng,count=45){
+  const out=[], seen=new Set(), S=shuffle(GEN_SUBJ,rng), V=shuffle(GEN_VP,rng), M=GEN_TM[t]; if(!M) return out;
+  let i=0;
+  while(out.length<count && i<count*6){
+    const s=S[i%S.length], vp=V[(i*7+Math.floor(i/S.length))%V.length], m=M[(i*3+Math.floor(i/5))%M.length]; i++;
+    const key=s[0]+'|'+vp.join(' '); if(seen.has(key)) continue; seen.add(key);
+    out.push({t,s:s[0],p:s[1],v:vp[0],r:vp[1]+' '+m,pron:s[2]||'',c:'',gen:true});
+  }
+  return out;
 }
 
 function buildVersion({tenses,topics,acts,custom,seed,label,lang='en'}){
@@ -1493,8 +1677,12 @@ function buildVersion({tenses,topics,acts,custom,seed,label,lang='en'}){
   let base = $('onlyCustom').checked && custom.length ? custom : BANK.concat(custom);
   let pool=base.filter(it=>tenses.includes(it.t));
   if(tenses.length&&!pool.length) pool=BANK.filter(it=>tenses.includes(it.t));
+  if(!($('onlyCustom').checked && custom.length)){
+    const have=new Set(pool.map(affS));
+    tenses.forEach(t=>genTenseItems(t,rng).forEach(it=>{ const k=affS(it); if(!have.has(k)){ have.add(k); pool.push(it); } }));
+  }
   pool=pool.concat(TPL.filter(it=>topics.includes(it.t)));
-  const ctx={rng,tenses,topics,pool,pick:makePicker(rng,pool,topics)};
+  const ctx={rng,tenses,topics,pool,noRepeat:true,pick:makePicker(rng,pool,topics,undefined,{reuse:false})};
   const {body,keyHtml}=runActs(acts,ctx,lang);
   const grammar=$('optGrammar').checked?`<div class="sect">${icon('book')}${LABELS[lang].learn}</div><div class="notes">${topics.map(theoryCard).join('')}</div>`:'';
   return assemblePages({body,keyHtml,seed,label,theory:grammar,lang});
@@ -1515,7 +1703,7 @@ function buildMathVersion({items,lv,seed,label}){
 function buildB1Version({gtopics,vtopics,tasks,gacts,vacts,seed,label}){
   const rng=mulberry(seed);
   const gpool=TPL.filter(it=>gtopics.includes(it.t));
-  const gctx={rng,tenses:[],topics:gtopics,pool:gpool,pick:makePicker(rng,gpool,gtopics)};
+  const gctx={rng,tenses:[],topics:gtopics,pool:gpool,noRepeat:true,pick:makePicker(rng,gpool,gtopics,undefined,{reuse:false})};
   const words=b1Words(vtopics);
   const vctx={rng,all:words,lv:6,mode:'def',topics:vtopics,pick:makePicker(rng,words,vtopics,(a,b)=>a.en===b.en)};
   const tctx={rng};
@@ -1700,8 +1888,9 @@ const SACTS_EXTRA = [
   gen(ctx,n){
     let items=[]; ctx.topics.forEach(id=>SCT[id].tf.forEach(x=>items.push(x)));
     items=shuffle(items,ctx.rng).slice(0,n); if(!items.length) return null;
-    const rows=items.map(x=>`${esc(x[0])} <span class="tfbox">T</span><span class="tfbox">F</span>${x[1]?'':''}<div class="wline"></div>`);
-    const keys=items.map(x=>x[1]?'<b>T</b>':`<b>F</b> – ${esc(x[2])}`);
+    const T=ctx.lang==='es'?'V':'T';
+    const rows=items.map(x=>`${esc(x[0])} <span class="tfbox">${T}</span><span class="tfbox">F</span><div class="wline"></div>`);
+    const keys=items.map(x=>x[1]?`<b>${T}</b>`:`<b>F</b> – ${esc(x[2])}`);
     return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:keys, pts:items.length, one:true};
   }},
  {id:'sclassify', es:'Clasificar', def:12, on:true,
@@ -1810,6 +1999,20 @@ const VACTS = [
     });
     return {body:`<ol class="items vgrid">${rows.join('')}</ol>`, key:ws.map(w=>esc(w.en)), pts:ws.length};
   }},
+ {id:'vodd', es:'¿Cuál sobra?', def:6, on:false,
+  en:'Circle the word that doesn\'t belong in each group.', esI:'Rodea la palabra que no pertenece al grupo.',
+  gen(ctx,n){
+    const tops=[...new Set(ctx.all.map(w=>w.topic))]; if(tops.length<2) { this._ins='Circle the odd one out. (Choose two or more topics.)'; return null; }
+    const rows=[],k=[]; const used=new Set();
+    for(let i=0;i<n;i++){
+      const t=tops[i%tops.length], same=shuffle(ctx.all.filter(w=>w.topic===t&&!used.has(w.en)),ctx.rng).slice(0,3);
+      const other=shuffle(ctx.all.filter(w=>w.topic!==t&&!used.has(w.en)),ctx.rng)[0];
+      if(same.length<3||!other) break; [...same,other].forEach(w=>used.add(w.en));
+      rows.push(shuffle([...same,other],ctx.rng).map(w=>`<span class="circ">${esc(w.en)}</span>`).join(' ')); k.push(`<b>${esc(other.en)}</b>`);
+    }
+    if(!rows.length) return null;
+    return {body:lineItems(rows,1), key:k, pts:rows.length};
+  }},
  {id:'vsearch', es:'Sopa de letras', def:8, on:true,
   en:'Find the words in the word search.', esI:'Busca las palabras en la sopa de letras.',
   gen(ctx,n){
@@ -1907,14 +2110,14 @@ function vocabWords(topicIds,rng,lv){
   return out;
 }
 
-function buildVocabVersion({vtopics,vacts,seed,label,lv,mode,subject}){
+function buildVocabVersion({vtopics,vacts,seed,label,lv,mode,subject,lang='en'}){
   const rng=mulberry(seed);
   const all=subject==='sci'?scienceWords(vtopics):subject==='fr'?frenchWords(vtopics,rng):vocabWords(vtopics,rng,lv);
   const byT={}; vtopics.forEach(t=>byT[t]=[]);
   const refill=t=>{ byT[t]=shuffle(all.filter(w=>w.topic===t),rng); };
   vtopics.forEach(refill);
   let rr=Math.floor(rng()*vtopics.length);
-  const ctx={rng,all,lv,mode,topics:vtopics,
+  const ctx={rng,all,lv,mode,topics:vtopics,lang,
     pick(n,filter=()=>true){
       const out=[]; let guard=0;
       while(out.length<n && guard++<n*40){
@@ -1924,11 +2127,12 @@ function buildVocabVersion({vtopics,vacts,seed,label,lv,mode,subject}){
       }
       return shuffle(out,rng);
     }};
-  const {body,keyHtml}=runActs(vacts,ctx,subject==='fr'?'fr':'en');
+  const LG = subject==='fr'?'fr':lang==='es'?'es':'en';
+  const {body,keyHtml}=runActs(vacts,ctx,LG);
   let bank='';
   if($('optGrammar').checked && subject==='sci'){
     const notes=vtopics.map(id=>{ const T=SCT[id]; return `<div class="pnote nb"><div class="tape"></div><h3>${esc(T.en)}</h3><div class="kw">${T.glossary.map(g=>`<div>${g[3]&&mode!=='es'?`<span class="pic">${g[3]}</span>`:''}<b>${esc(g[0])}</b>${mode!=='def'?` <span class="es-w">(${esc(g[2])})</span>`:''}: ${esc(g[1])}</div>`).join('')}</div></div>`; }).join('');
-    bank=`<div class="sect">${icon('book')}Key words</div><div class="notes">${notes}</div>`;
+    bank=`<div class="sect">${icon('book')}${lang==='es'?'Palabras clave':'Key words'}</div><div class="notes">${notes}</div>`;
   } else if($('optGrammar').checked){
     const words=[]; const seen=new Set();
     for(const w of all){ if(seen.has(w.en))continue; seen.add(w.en); words.push(w); }
@@ -1944,7 +2148,7 @@ function buildVocabVersion({vtopics,vacts,seed,label,lv,mode,subject}){
     const cards=shown.length?`<div class="wbank">${shown.map(w=>`<div class="wcard">${w.pic&&mode!=='es'?`<span class="pic">${w.pic}</span>`:''}<b>${esc(w.en)}</b>${mode!=='pic'||!w.pic?`<span class="es-w">${esc(w.es)}</span>`:''}</div>`).join('')}</div>`:'';
     bank=`<div class="sect">${icon('book')}${subject==='fr'?'Mots':'Word bank'}</div>${cards}${numBank?`<div class="notes">${numBank}</div>`:''}`;
   }
-  return assemblePages({body,keyHtml,seed,label,theory:bank,lang:subject==='fr'?'fr':'en'});
+  return assemblePages({body,keyHtml,seed,label,theory:bank,lang:LG});
 }
 
 /* =========================================================
@@ -2007,7 +2211,14 @@ const FRG_RAW = [
  ['fr_aller','Je {vais|aller|va/allons} à l\'école.'],['fr_aller','Tu {vas|aller|va/allez} au cinéma ?'],['fr_aller','Il {va|aller|vas/vont} à la plage.'],['fr_aller','Nous {allons|aller|allez/vont} au parc.'],['fr_aller','Vous {allez|aller|allons/va} bien ?'],['fr_aller','Elles {vont|aller|va/allons} au marché.'],
  ['fr_art','J\'aime {le||la/les} chocolat.'],['fr_art','C\'est {une||un/des} pomme.'],['fr_art','Voici {la||le/les} maison de Paul.'],['fr_art','J\'ai {un||une/des} chat noir.'],['fr_art','{Les||Le/La} enfants jouent dans le jardin.'],['fr_art','Il y a {des||un/une} livres sur la table.'],['fr_art','Je mange {une||un/des} banane.'],['fr_art','{Le||La/Les} soleil brille.'],
  ['fr_adj','Mon frère est {grand|grand / grande|grande/grands}.'],['fr_adj','Ma sœur est {petite|petit / petite|petit/petits}.'],['fr_adj','La maison est {blanche|blanc / blanche|blanc/blancs}.'],['fr_adj','Le chat est {noir|noir / noire|noire/noirs}.'],['fr_adj','Ma mère est {contente|content / contente|content/contents}.'],['fr_adj','La voiture est {verte|vert / verte|vert/verts}.'],['fr_adj','Les garçons sont {grands|grand / grands|grand/grandes}.'],['fr_adj','Mon père est {français|français / française|française/françaises}.'],
- ['fr_neg','Je {ne parle pas||parle pas/ne parle} chinois.'],['fr_neg','Il {n\'aime pas||n\'aime/aime pas} les épinards.'],['fr_neg','Nous {ne sommes pas||sommes pas/ne sommes} fatigués.'],['fr_neg','Tu {n\'as pas||as pas/n\'as} de frère ?'],['fr_neg','Elle {ne mange pas||mange pas/ne mange} de viande.'],['fr_neg','Ils {ne vont pas||vont pas/ne vont} à l\'école le dimanche.']
+ ['fr_neg','Je {ne parle pas||parle pas/ne parle} chinois.'],['fr_neg','Il {n\'aime pas||n\'aime/aime pas} les épinards.'],['fr_neg','Nous {ne sommes pas||sommes pas/ne sommes} fatigués.'],['fr_neg','Tu {n\'as pas||as pas/n\'as} de frère ?'],['fr_neg','Elle {ne mange pas||mange pas/ne mange} de viande.'],['fr_neg','Ils {ne vont pas||vont pas/ne vont} à l\'école le dimanche.'],
+ ['fr_etre','Nous {sommes|être|êtes/sont} amis.'],['fr_etre','La pomme {est|être|sont/es} rouge.'],['fr_etre','Tu {es|être|est/suis} en retard !'],['fr_etre','Vous {êtes|être|sont/est} très sympas.'],['fr_etre','Je {suis|être|est/sommes} fatigué.'],
+ ['fr_avoir','Nous {avons|avoir|avez/ont} un chat noir.'],['fr_avoir','Tu {as|avoir|a/ont} un stylo ?'],['fr_avoir','Mes cousins {ont|avoir|a/avez} un grand jardin.'],['fr_avoir','J\'{ai|avoir|a/ont} soif.'],['fr_avoir','Vous {avez|avoir|avons/a} raison.'],
+ ['fr_er','Tu {danses|danser|danse/dansez} très bien.'],['fr_er','Elle {aime|aimer|aimes/aiment} les chats.'],['fr_er','Nous {regardons|regarder|regardez/regardent} un film.'],['fr_er','Vous {parlez|parler|parlons/parle} anglais ?'],['fr_er','Ils {habitent|habiter|habite/habitons} à Paris.'],['fr_er','Je {chante|chanter|chantes/chantons} une chanson.'],
+ ['fr_aller','Ma mère {va|aller|vont/vais} au travail en bus.'],['fr_aller','Mes amis {vont|aller|va/allez} à la piscine.'],['fr_aller','Je {vais|aller|vas/va} chez ma grand-mère.'],
+ ['fr_art','J\'ai {une||un/des} sœur.'],['fr_art','Ils regardent {la||le/les} télévision.'],['fr_art','Il y a {un||une/des} livre sur la chaise.'],['fr_art','Je mange {des||un/une} fraises.'],
+ ['fr_adj','Ma tante est {grande|grand / grande|grand/grands}.'],['fr_adj','Les filles sont {petites|petit / petites|petit/petite}.'],['fr_adj','Le ciel est {bleu|bleu / bleue|bleue/bleus}.'],['fr_adj','La mer est {bleue|bleu / bleue|bleu/bleus}.'],
+ ['fr_neg','Vous {n\'êtes pas||êtes pas/n\'êtes} en retard.'],['fr_neg','Je {n\'ai pas||ai pas/n\'ai} de chien.'],['fr_neg','Nous {ne regardons pas||regardons pas/ne regardons} la télévision.']
 ];
 const FRG = {
   fr_etre:{uses:[['star','<b>être</b> = ser / estar']],rows:[['je','<b>suis</b>','nous','<b>sommes</b>'],['tu','<b>es</b>','vous','<b>êtes</b>'],['il / elle','<b>est</b>','ils / elles','<b>sont</b>']],ex:'Je suis content. Nous sommes en classe.',tip:'Il <b>est</b> (él es) · Ils <b>sont</b> (ellos son)',clues:['je suis','tu es','il est']},
@@ -2034,7 +2245,7 @@ const FR_INS = {
   unscramble:['Remets les mots dans l\'ordre.','Ordena las palabras.'], vmatch:['Relie les images et les mots.','Une los dibujos con las palabras.'],
   vwrite:['Regarde et écris le mot.','Mira y escribe la palabra.'], vchoose:['Regarde et entoure le bon mot.','Mira y rodea la palabra correcta.'],
   vmissing:['Complète les mots avec les lettres qui manquent.','Completa las palabras con las letras que faltan.'], vscramble:['Remets les lettres dans l\'ordre.','Ordena las letras.'],
-  vsearch:['Trouve les mots dans la grille.','Busca las palabras en la sopa de letras.'], vcross:['Complète les mots croisés.','Completa el crucigrama.'],
+  vsearch:['Trouve les mots dans la grille.','Busca las palabras en la sopa de letras.'], vodd:['Entoure l\'intrus.','Rodea la palabra que sobra.'], vcross:['Complète les mots croisés.','Completa el crucigrama.'],
   fconj:['Conjugue les verbes au présent.','Conjuga los verbos en presente.']
 };
 const FCONJ = {id:'fconj', es:'Tabla de conjugación', def:3, on:true, en:'', esI:'',
@@ -2257,7 +2468,12 @@ const B1G_RAW = [
  ['b1_verbpat','I enjoy {reading|read|to read/read} in bed.'],['b1_verbpat','She decided {to study|study|studying/study} medicine.'],['b1_verbpat','Would you mind {closing|close|to close/close} the window?'],['b1_verbpat','We hope {to see|see|seeing/see} you soon.'],['b1_verbpat','He avoided {answering|answer|to answer/answer} the question.'],['b1_verbpat','They agreed {to help|help|helping/help} us.'],['b1_verbpat','I\'m looking forward to {meeting|meet|meet/to meet} you.'],
  ['b1_modals','You {mustn\'t||don\'t have to/needn\'t to} use your phone during the exam.'],['b1_modals','It\'s Sunday, so we {don\'t have to||mustn\'t/haven\'t to} get up early.'],['b1_modals','You look tired. You {should||must to/ought} go to bed.'],['b1_modals','She {might||must to/can to} come to the party, but she isn\'t sure.'],['b1_modals','{Could||Should/Must} you help me with my bag, please?'],['b1_modals','He {can\'t||mustn\'t/shouldn\'t} be at home – I\'ve just seen him in town.'],
  ['b1_ppps','I {have visited|visit|visited/was visiting} London three times.'],['b1_ppps','We {went|go|have gone/have been going} to Paris last year.'],['b1_ppps','{Have you ever eaten|you / ever / eat|Did you ever eat/Have you ever ate} sushi?'],['b1_ppps','She {has lived|live|lived/is living} here since 2015.'],['b1_ppps','I {saw|see|have seen/had seen} a great film yesterday.'],['b1_ppps','They {haven\'t finished|not / finish|didn\'t finish/haven\'t finish} their homework yet.'],
- ['b1_prep','I\'m very interested {in||on/at} history.'],['b1_prep','She is good {at||in/on} maths.'],['b1_prep','We arrived {at||to/in} the airport early.'],['b1_prep','It depends {on||of/from} the weather.'],['b1_prep','He\'s afraid {of||from/to} spiders.'],['b1_prep','I\'m looking forward {to||for/at} the holidays.'],['b1_prep','My birthday is {in||on/at} May.'],['b1_prep','I\'ll see you {on||in/at} Monday.']
+ ['b1_prep','I\'m very interested {in||on/at} history.'],['b1_prep','She is good {at||in/on} maths.'],['b1_prep','We arrived {at||to/in} the airport early.'],['b1_prep','It depends {on||of/from} the weather.'],['b1_prep','He\'s afraid {of||from/to} spiders.'],['b1_prep','I\'m looking forward {to||for/at} the holidays.'],['b1_prep','My birthday is {in||on/at} May.'],['b1_prep','I\'ll see you {on||in/at} Monday.'],
+ ['b1_ppps','He {has never been|never / be|never was/was never} to Italy.'],['b1_ppps','We {moved|move|have moved/were moving} to this town in 2019.'],['b1_ppps','I {have known|know|knew/am knowing} her for ten years.'],['b1_ppps','When {did you start|you / start|have you started/did you started} learning English?'],
+ ['b1_usedto','There {used to|use|use to/was used to} be a cinema here.'],['b1_usedto','I {didn\'t use to|not / use|didn\'t used to/not used to} like coffee.'],['b1_usedto','What did you {use to|use|used to/using to} do after school?'],
+ ['b1_passive','The museum {is visited|visit|visits/is visit} by thousands of tourists.'],['b1_passive','The cake {was made|make|made/is make} by my grandmother.'],
+ ['b1_verbpat','She suggested {going|go|to go/go} to the cinema.'],['b1_verbpat','I want {to learn|learn|learning/learn} Japanese.'],
+ ['b1_modals','You {should||must to/ought} wear a helmet when you ride a bike.'],['b1_modals','We {have to||must to/has to} wear a uniform at school.']
 ];
 const B1GRAMMAR = {
   b1_usedto:{uses:[['loop','Past habits and states that are <b>not true now</b>']],rows:[['+','I <b>used to</b> play'],['−','I <b>didn\'t use to</b> play'],['?','<b>Did</b> you <b>use to</b> play?']],ex:'I used to be afraid of the dark.',tip:'After <b>did / didn\'t</b> → <b>use</b> (without -d)',clues:['when I was a child','before','now']},
@@ -2678,10 +2894,10 @@ Object.values(FRG).forEach(g=>g.plain=true); Object.values(B1GRAMMAR).forEach(g=
    MODES (grammar / vocabulary)
    ========================================================= */
 const mode = () => $('mode').value;
-const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], sci:[['sci','Science']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']]};
-const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'sci',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len'};
-const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel'};
-const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana'};
+const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], sci:[['sci','Science']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], soc:[['soc','Sociales']], mine:[['mine','Mis listas']]};
+const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'sci',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'soc',mine:'mine'};
+const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel'};
+const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha'};
 function setMode(m){
   if(!PANEL[m]) m='gram';
   $('mode').value=m;
@@ -2739,7 +2955,7 @@ function buildDynPanels(){
     ${box('Curso','',LEVEL_SEL('lLevel'))}
     ${box('Ejercicios','Elige y ajusta cuántos.',`<div id="llist">${LTOPICS.map(t=>{ const h=t.blk!==lastBlk?`<div class="grp">${t.blk}</div>`:''; lastBlk=t.blk; return h+actHTML('l',t.id,t.es,t.def,['l_bv','l_tipos','l_sin','l_read'].includes(t.id),` data-lv="${t.lv[0]}-${t.lv[1]}"`); }).join('')}</div><div class="warn" id="lWarn"></div>`)}
   </div>`;
-  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt;
+  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt+socPanelHTML()+minePanelHTML();
 }
 function versionsHtml(build){
   const versions=+$('versions').value, seed=+$('seed').value||1; let html='';
@@ -2768,6 +2984,7 @@ function renderFrv(){
   const vacts=VACTS.filter(a=>isOn('fva:'+a.id)).map(a=>({a,n:numOf('fvn:'+a.id,a.def)}));
   if(!titleEdited) $('title').value = vtopics.length ? 'Vocabulaire : '+joinNames(vtopics.map(t=>lc(FRT[t].en))) : 'Vocabulaire';
   $('fvWarn').textContent = vtopics.length?'':'Elige al menos un tema.';
+  if(vtopics.length===1 && vacts.some(x=>x.a.id==='vodd')) $('fvWarn').textContent='«¿Cuál sobra?» necesita dos temas o más.';
   return vtopics.length ? versionsHtml((seed,label)=>buildVocabVersion({vtopics,vacts,seed,label,lv:4,mode:$('fSupport').value,subject:'fr'})) : '';
 }
 function renderB1(){
@@ -2808,8 +3025,41 @@ function buildVocabUI(){
   document.getElementById('subjects').addEventListener('click',e=>{ const b=e.target.closest('button[data-subj]'); if(!b)return; const cur=mode(); const first=SUBJ[b.dataset.subj][0][0]; setMode(MODE_SUBJ[cur]===b.dataset.subj?cur:first); render(); });
   document.getElementById('modes').addEventListener('click',e=>{ const b=e.target.closest('button[data-mode]'); if(!b)return; setMode(b.dataset.mode); render(); });
 }
-const SACT_IDS=['scloze','stf','vmatch','sclassify','vwrite','vmissing','vsearch','vcross'];
-const SACT_ON={scloze:1,stf:1,vmatch:1,sclassify:1,vcross:1};
+
+const SC_QA = {
+ living:[['What do living things need to live?','Food, water and air.'],['Name the three life processes.','Nutrition, interaction and reproduction.'],['Is a rock a living thing? Why?','No, because it is not born, it doesn\'t grow, feed or reproduce.'],['What do plants need to make food?','Sunlight, water and air.'],['What is reproduction?','When living things have babies or make seeds.']],
+ plants:[['What are the main parts of a plant?','Root, stem, leaves and flower.'],['What does the root do?','It holds the plant in the soil and takes in water and minerals.'],['Where do plants make their food?','In the leaves.'],['What is photosynthesis?','How plants make their food with sunlight, water and air.'],['What grows from a seed?','A new plant.']],
+ animals:[['What is a vertebrate?','An animal with a backbone.'],['Name the five groups of vertebrates.','Mammals, birds, fish, reptiles and amphibians.'],['How do fish breathe?','With gills.'],['What does a herbivore eat?','Only plants.'],['What is the difference between oviparous and viviparous animals?','Oviparous animals are born from eggs; viviparous animals are born from their mother\'s body.']],
+ body:[['What does the skeleton do?','It gives the body shape, supports it and protects organs.'],['What moves the bones?','The muscles.'],['What does the heart do?','It pumps blood around the body.'],['What do we use our lungs for?','To breathe.'],['What protects the brain?','The skull.']],
+ senses:[['How many senses do we have?','Five.'],['Which organ do we use to smell?','The nose.'],['What do we use our skin for?','To touch / feel.'],['Which sense do we use with our eyes?','Sight.'],['Name two tastes.','Sweet, salty, sour or bitter.']],
+ health:[['What is a balanced diet?','Eating different healthy foods every day.'],['How many hours should children sleep?','Between 9 and 11 hours.'],['Why should we wash our hands?','To stop germs.'],['Name two healthy habits.','For example: eating fruit and doing exercise.'],['Why is exercise important?','It keeps our body strong and healthy.']],
+ ecosystems:[['What is a habitat?','The natural home of a living thing.'],['What is a producer?','A living thing that makes its own food, like a plant.'],['What does a decomposer do?','It breaks down dead plants and animals.'],['What does a food chain show?','What eats what in an ecosystem.'],['Give an example of a predator and its prey.','For example: a fox and a rabbit.']],
+ matter:[['What are the three states of matter?','Solid, liquid and gas.'],['What happens when ice melts?','It changes from solid to liquid.'],['What is evaporation?','When a liquid changes into a gas.'],['Give an example of a mixture.','For example: salt and water.'],['Name a magnetic material.','Iron.']],
+ energy:[['What is energy?','What makes things move, change or work.'],['Name two renewable energy sources.','For example: the sun and the wind.'],['Why are fossil fuels non-renewable?','Because they will run out one day.'],['What is solar energy?','Energy from the sun.'],['Name a machine that uses electricity.','For example: a lamp or a computer.']],
+ forces:[['What is a force?','A push or a pull.'],['What does gravity do?','It pulls things down to the ground.'],['What does friction do?','It slows things down.'],['Name two simple machines.','For example: a lever and a pulley.'],['What is a pulley used for?','To lift heavy things.']],
+ space:[['What is at the centre of the Solar System?','The Sun.'],['How many planets are there in the Solar System?','Eight.'],['What is rotation and how long does it take?','The Earth turning on its axis; 24 hours (day and night).'],['What is revolution and how long does it take?','The Earth moving around the Sun; about 365 days (a year).'],['What moves around the Earth?','The Moon.']],
+ landscapes:[['What is an island?','Land with water all around it.'],['What is a valley?','Low land between mountains.'],['Where do rivers flow?','To the sea.'],['Name the three stages of the water cycle.','Evaporation, condensation and precipitation.'],['What is precipitation?','Water that falls from clouds as rain, snow or hail.']],
+ andalucia:[['What is the capital of Andalusia?','Seville.'],['How many provinces does Andalusia have?','Eight.'],['What is the most important river in Andalusia?','The Guadalquivir.'],['Where is Sierra Nevada?','In Granada.'],['Which sea and ocean are on the coast of Andalusia?','The Mediterranean Sea and the Atlantic Ocean.']]
+};
+SACTS_EXTRA.push(
+ {id:'sqa', es:'Preguntas cortas', def:5, on:true, en:'Answer the questions.', esI:'Responde a las preguntas.',
+  gen(ctx,n){ let it=[]; ctx.topics.forEach(id=>(SC_QA[id]||[]).forEach(q=>it.push(q))); it=shuffle(it,ctx.rng).slice(0,n); if(!it.length) return null;
+    return {body:`<ol class="items">${it.map(q=>`<li>${esc(q[0])}<div class="wline"></div><div class="wline"></div></li>`).join('')}</ol>`, key:it.map(q=>esc(q[1])), pts:it.length, one:true}; }},
+ {id:'sodd', es:'¿Cuál sobra? (y por qué)', def:5, on:false, en:'Circle the odd one out and explain why.', esI:'Rodea la palabra que sobra y explica por qué.',
+  gen(ctx,n){ const rows=[],k=[]; const groups=[]; ctx.topics.forEach(id=>{ const G=SCT[id].groups; if(G) Object.entries(G).forEach(([g,items])=>groups.push([id,g,items])); });
+    if(groups.length<2) return null;
+    for(let i=0;i<n;i++){ const [id,g,items]=groups[Math.floor(ctx.rng()*groups.length)]; const others=groups.filter(x=>x[0]===id&&x[1]!==g); const pool=others.length?others:groups.filter(x=>x[1]!==g); const o=pool[Math.floor(ctx.rng()*pool.length)];
+      const three=shuffle(items,ctx.rng).slice(0,3), odd=o[2][Math.floor(ctx.rng()*o[2].length)]; if(three.length<3) continue;
+      rows.push(shuffle([...three,odd],ctx.rng).map(w=>`<span class="circ">${esc(w)}</span>`).join(' ')+`<div class="wline lbl">${ctx.lang==='es'?'Porque…':'Because…'}</div>`); k.push(`<b>${esc(odd)}</b> – ${ctx.lang==='es'?'los demás son':'the others are'}: ${esc(g.toLowerCase())}`); }
+    if(!rows.length) return null;
+    return {body:lineItems(rows,1), key:k, pts:rows.length, one:true}; }},
+ {id:'sdef', es:'Escribir la definición', def:5, on:false, en:'Write a definition for each word.', esI:'Escribe la definición de cada palabra.',
+  gen(ctx,n){ const ws=ctx.pick(n); if(!ws.length) return null;
+    return {body:`<ol class="items">${ws.map(w=>`<li><b>${esc(w.en)}</b>${w.pic?` <span class="pic">${w.pic}</span>`:''}<div class="wline"></div></li>`).join('')}</ol>`, key:ws.map(w=>`${esc(w.en)}: ${esc(w.def)}`), pts:ws.length, one:true}; }}
+);
+
+const SACT_IDS=['sqa','scloze','stf','vmatch','sclassify','sodd','sdef','vwrite','vmissing','vsearch','vcross'];
+const SACT_ON={sqa:1,scloze:1,stf:1,vmatch:1,sclassify:1};
 const SACTS=SACT_IDS.map(id=>SACTS_EXTRA.find(a=>a.id===id)||VACTS.find(a=>a.id===id));
 function buildSciUI(){
   $('sacts').innerHTML = SACTS.map(a=>`<div class="act-row"><label class="chk"><input type="checkbox" data-key="sa:${a.id}" data-sact="${a.id}" ${SACT_ON[a.id]?'checked':''}><span class="t">${a.id==='vmatch'?'Unir palabra y definición':a.id==='vwrite'?'Leer y escribir la palabra':a.es}</span></label><input type="number" min="2" max="14" value="${a.id==='sclassify'?12:a.def}" data-key="sn:${a.id}" data-sn="${a.id}"></div>`).join('');
@@ -2845,6 +3095,7 @@ function renderVocab(){
   const vacts=VACTS.filter(a=>document.querySelector(`[data-vact="${a.id}"]`).checked)
                    .map(a=>({a,n:Math.max(2,Math.min(14,+document.querySelector(`[data-vn="${a.id}"]`).value||a.def))}));
   $('vWarn').textContent = vtopics.length? '' : 'Elige al menos un tema de vocabulario.';
+  if(vtopics.length===1 && vacts.some(x=>x.a.id==='vodd')) $('vWarn').textContent='«¿Cuál sobra?» necesita dos temas o más.';
   const versions=+$('versions').value, seed=+$('seed').value||1;
   let html='';
   if(vtopics.length) for(let v=0;v<versions;v++){
@@ -2887,7 +3138,7 @@ function loadSettings(){
 
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function fileName(){ return ($('title').value||'Ficha').replace(/[\\/:*?"<>|]/g,'').trim()+' - '+$('seed').value; }
-function doPrint(){ const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
+function doPrint(){ try{ recordHistory(); }catch(e){} const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
 function onPdf(){
   if(window.self!==window.top){ toast('Abre la app desde su icono o en Safari para guardar el PDF.'); return; }
   let skip=false; try{ skip=localStorage.getItem('pdfHelpSeen')==='1'; }catch(e){}
@@ -2904,13 +3155,523 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
   window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 
+/* =========================================================
+   SOCIALES / SOCIAL SCIENCE (bilingüe EN/ES)
+   g: glossary {en:[term,def], es:[term,def], p:emoji}
+   tf: [en, es, true/false, en correction, es correction]
+   cz: cloze [en, es]   qa: [q_en, a_en, q_es, a_es]
+   gr: groups {en:{}, es:{}}   ev: events [year, en, es]
+   ========================================================= */
+const SOC = [
+ {id:'soc_prehist', en:'Prehistory', es:'La Prehistoria', lv:[3,6],
+  g:[{en:['Prehistory','The period before writing was invented.'],es:['Prehistoria','Periodo anterior a la invención de la escritura.'],p:'🦴'},
+     {en:['Palaeolithic','The first stage: people were nomads who hunted and gathered food.'],es:['Paleolítico','Primera etapa: las personas eran nómadas, cazaban y recolectaban.'],p:'🏹'},
+     {en:['Neolithic','The stage when people started farming and living in villages.'],es:['Neolítico','Etapa en la que se empezó a cultivar y a vivir en poblados.'],p:'🌾'},
+     {en:['Metal Ages','The stage when people learned to make tools with copper, bronze and iron.'],es:['Edad de los Metales','Etapa en la que se aprendió a fabricar útiles de cobre, bronce y hierro.'],p:'⚒️'},
+     {en:['nomad','A person who moves from place to place.'],es:['nómada','Persona que no vive siempre en el mismo lugar.'],p:''},
+     {en:['cave painting','A picture painted on the walls of a cave, like in Altamira.'],es:['pintura rupestre','Pintura en las paredes de una cueva, como en Altamira.'],p:'🦬'},
+     {en:['sedentary','Living in the same place all the time.'],es:['sedentario','Que vive siempre en el mismo lugar.'],p:'🏘️'},
+     {en:['dolmen','A large stone monument used as a tomb.'],es:['dolmen','Gran monumento de piedra que servía de tumba.'],p:'🪨'}],
+  tf:[['People in the Palaeolithic lived in villages.','En el Paleolítico las personas vivían en poblados.',false,'They were nomads.','Eran nómadas.'],['Farming began in the Neolithic.','La agricultura empezó en el Neolítico.',true],['Prehistory ends with the invention of writing.','La Prehistoria termina con la invención de la escritura.',true],['The Altamira cave paintings are in Andalusia.','Las pinturas de Altamira están en Andalucía.',false,'They are in Cantabria.','Están en Cantabria.'],['Dolmens were used as tombs.','Los dólmenes se usaban como tumbas.',true]],
+  cz:[['In the {Palaeolithic}, people hunted and gathered food.','En el {Paleolítico} las personas cazaban y recolectaban.'],['In the {Neolithic}, people started farming.','En el {Neolítico} se empezó a cultivar la tierra.'],['People who move from place to place are {nomads}.','Las personas que se desplazan de un lugar a otro son {nómadas}.'],['The Dolmen of {Menga} is in Antequera (Málaga).','El dolmen de {Menga} está en Antequera (Málaga).'],['In the Metal Ages people used copper, bronze and {iron}.','En la Edad de los Metales se usaban cobre, bronce y {hierro}.']],
+  qa:[['What are the three stages of Prehistory?','Palaeolithic, Neolithic and Metal Ages.','¿Cuáles son las tres etapas de la Prehistoria?','Paleolítico, Neolítico y Edad de los Metales.'],['How did people get food in the Palaeolithic?','They hunted, fished and gathered fruit.','¿Cómo conseguían alimento en el Paleolítico?','Cazando, pescando y recolectando frutos.'],['What changed in the Neolithic?','People started farming, keeping animals and living in villages.','¿Qué cambió en el Neolítico?','Se empezó a cultivar, criar animales y vivir en poblados.'],['When does Prehistory end?','When writing was invented.','¿Cuándo termina la Prehistoria?','Con la invención de la escritura.'],['What is a dolmen?','A large stone monument used as a tomb.','¿Qué es un dolmen?','Un gran monumento de piedra que servía de tumba.']],
+  gr:{en:{'Palaeolithic':['nomads','hunting','cave paintings','stone tools'],'Neolithic':['farming','villages','pottery','keeping animals'],'Metal Ages':['bronze','iron','copper tools','trade']},es:{'Paleolítico':['nómadas','caza','pinturas rupestres','útiles de piedra'],'Neolítico':['agricultura','poblados','cerámica','ganadería'],'Edad de los Metales':['bronce','hierro','útiles de cobre','comercio']}},
+  ev:[[-1000000,'First humans arrive in the Iberian Peninsula (Palaeolithic)','Llegan los primeros humanos a la península ibérica (Paleolítico)'],[-15000,'Altamira cave paintings','Pinturas de la cueva de Altamira'],[-5000,'Farming arrives in the Peninsula (Neolithic)','Llega la agricultura a la península (Neolítico)'],[-3700,'Dolmen of Menga is built','Se construye el dolmen de Menga'],[-3200,'Writing is invented in Mesopotamia (end of Prehistory)','Se inventa la escritura en Mesopotamia (fin de la Prehistoria)']]},
+ {id:'soc_antigua', en:'Ancient History: Hispania', es:'La Edad Antigua: Hispania', lv:[4,6],
+  g:[{en:['Iberians','People who lived in the east and south of the Peninsula.'],es:['íberos','Pueblo que vivía en el este y el sur de la península.'],p:''},
+     {en:['Celts','People who lived in the centre and north of the Peninsula.'],es:['celtas','Pueblo que vivía en el centro y el norte de la península.'],p:''},
+     {en:['Phoenicians','Traders from the east of the Mediterranean who founded Gadir (Cádiz).'],es:['fenicios','Comerciantes del Mediterráneo oriental que fundaron Gadir (Cádiz).'],p:'⛵'},
+     {en:['Romans','People from Rome who conquered the Peninsula and called it Hispania.'],es:['romanos','Pueblo de Roma que conquistó la península y la llamó Hispania.'],p:'🏛️'},
+     {en:['Hispania','The Roman name for the Iberian Peninsula.'],es:['Hispania','Nombre romano de la península ibérica.'],p:'🗺️'},
+     {en:['aqueduct','A Roman construction that carried water to cities, like in Segovia.'],es:['acueducto','Construcción romana para llevar agua a las ciudades, como en Segovia.'],p:''},
+     {en:['Latin','The language of the Romans; Spanish comes from it.'],es:['latín','Lengua de los romanos; de ella procede el castellano.'],p:'📜'},
+     {en:['Itálica','A Roman city near Seville.'],es:['Itálica','Ciudad romana cerca de Sevilla.'],p:''}],
+  tf:[['The Romans called the Peninsula Hispania.','Los romanos llamaron Hispania a la península.',true],['Spanish comes from Latin.','El castellano procede del latín.',true],['The Phoenicians founded Gadir, today Cádiz.','Los fenicios fundaron Gadir, la actual Cádiz.',true],['The Celts lived in the south and the east.','Los celtas vivían en el sur y el este.',false,'The Iberians lived there; the Celts lived in the centre and north.','Allí vivían los íberos; los celtas vivían en el centro y el norte.'],['Aqueducts carried people from one city to another.','Los acueductos llevaban personas de una ciudad a otra.',false,'They carried water.','Llevaban agua.']],
+  cz:[['The Romans called the Peninsula {Hispania}.','Los romanos llamaron a la península {Hispania}.'],['Spanish comes from {Latin}.','El castellano procede del {latín}.'],['The {Phoenicians} founded the city of Gadir.','Los {fenicios} fundaron la ciudad de Gadir.'],['The Roman city of {Itálica} is near Seville.','La ciudad romana de {Itálica} está cerca de Sevilla.'],['The Romans built an {aqueduct} in Segovia.','Los romanos construyeron un {acueducto} en Segovia.']],
+  qa:[['Which peoples lived in the Peninsula before the Romans?','Iberians and Celts (and colonisers like Phoenicians and Greeks).','¿Qué pueblos vivían en la península antes de los romanos?','Íberos y celtas (y colonizadores como fenicios y griegos).'],['What did the Romans call the Peninsula?','Hispania.','¿Cómo llamaban los romanos a la península?','Hispania.'],['Name two things the Romans left us.','For example: Latin, roads, bridges, aqueducts, theatres.','Nombra dos cosas que nos dejaron los romanos.','Por ejemplo: el latín, calzadas, puentes, acueductos, teatros.'],['What was an aqueduct for?','To carry water to the cities.','¿Para qué servía un acueducto?','Para llevar agua a las ciudades.'],['Which city did the Phoenicians found?','Gadir (Cádiz).','¿Qué ciudad fundaron los fenicios?','Gadir (Cádiz).']],
+  gr:{en:{'Peoples before Rome':['Iberians','Celts','Phoenicians','Greeks'],'Roman legacy':['Latin','aqueducts','roads','theatres']},es:{'Pueblos anteriores a Roma':['íberos','celtas','fenicios','griegos'],'Legado romano':['latín','acueductos','calzadas','teatros']}},
+  ev:[[-1100,'The Phoenicians found Gadir (Cádiz)','Los fenicios fundan Gadir (Cádiz)'],[-218,'The Romans arrive in the Peninsula','Los romanos llegan a la península'],[-206,'The Romans found Itálica','Los romanos fundan Itálica'],[-19,'The Romans complete the conquest of Hispania','Los romanos completan la conquista de Hispania'],[476,'End of the Western Roman Empire','Fin del Imperio romano de Occidente']]},
+ {id:'soc_media', en:'The Middle Ages', es:'La Edad Media', lv:[5,6],
+  g:[{en:['Middle Ages','The period from the year 476 to 1492.'],es:['Edad Media','Periodo que va desde el año 476 hasta 1492.'],p:'🏰'},
+     {en:['Visigoths','Germanic people who ruled Hispania after the Romans.'],es:['visigodos','Pueblo germánico que gobernó Hispania tras los romanos.'],p:''},
+     {en:['Al-Andalus','The Muslim territory in the Peninsula from 711 to 1492.'],es:['al-Ándalus','Territorio musulmán en la península entre 711 y 1492.'],p:'🕌'},
+     {en:['Christian kingdoms','Kingdoms in the north, like Castile and Aragon.'],es:['reinos cristianos','Reinos del norte, como Castilla y Aragón.'],p:'👑'},
+     {en:['Reconquista','The long process in which Christian kingdoms took land from Al-Andalus.'],es:['Reconquista','Largo proceso por el que los reinos cristianos ocuparon el territorio de al-Ándalus.'],p:''},
+     {en:['Alhambra','A palace and fortress in Granada built by the Nasrids.'],es:['Alhambra','Palacio y fortaleza de Granada construido por los nazaríes.'],p:''},
+     {en:['Mezquita of Córdoba','A famous mosque built in Al-Andalus.'],es:['Mezquita de Córdoba','Famosa mezquita construida en al-Ándalus.'],p:'🕌'},
+     {en:['feudalism','A system where lords owned land and peasants worked it.'],es:['feudalismo','Sistema en el que los señores tenían la tierra y los campesinos la trabajaban.'],p:''}],
+  tf:[['The Muslims arrived in the Peninsula in 711.','Los musulmanes llegaron a la península en el año 711.',true],['The Alhambra is in Córdoba.','La Alhambra está en Córdoba.',false,'It is in Granada.','Está en Granada.'],['Castile and Aragon were Christian kingdoms.','Castilla y Aragón eran reinos cristianos.',true],['The Middle Ages ended in 1492.','La Edad Media terminó en 1492.',true],['The Visigoths arrived after the Muslims.','Los visigodos llegaron después de los musulmanes.',false,'They arrived before, after the Romans.','Llegaron antes, después de los romanos.']],
+  cz:[['The Muslims called their territory {Al-Andalus}.','Los musulmanes llamaron a su territorio {al-Ándalus}.'],['The {Alhambra} is a palace in Granada.','La {Alhambra} es un palacio de Granada.'],['The {Visigoths} ruled Hispania after the Romans.','Los {visigodos} gobernaron Hispania tras los romanos.'],['Castile and Aragon were {Christian} kingdoms.','Castilla y Aragón eran reinos {cristianos}.'],['The Middle Ages lasted from 476 to {1492}.','La Edad Media duró desde el año 476 hasta {1492}.']],
+  qa:[['When did the Muslims arrive in the Peninsula?','In 711.','¿Cuándo llegaron los musulmanes a la península?','En el año 711.'],['What was Al-Andalus?','The Muslim territory in the Peninsula.','¿Qué era al-Ándalus?','El territorio musulmán de la península.'],['Name two Christian kingdoms.','For example: Castile and Aragon (also León, Navarre, Portugal).','Nombra dos reinos cristianos.','Por ejemplo: Castilla y Aragón (también León, Navarra, Portugal).'],['Name a monument from Al-Andalus in Andalusia.','The Alhambra (Granada) or the Mezquita (Córdoba).','Nombra un monumento andalusí de Andalucía.','La Alhambra (Granada) o la Mezquita (Córdoba).'],['What happened in 1492?','The Catholic Monarchs took Granada and Columbus reached America.','¿Qué pasó en 1492?','Los Reyes Católicos tomaron Granada y Colón llegó a América.']],
+  gr:{en:{'Al-Andalus':['Alhambra','Mezquita of Córdoba','Caliphate','Nasrids'],'Christian kingdoms':['Castile','Aragon','León','Navarre']},es:{'Al-Ándalus':['Alhambra','Mezquita de Córdoba','Califato','nazaríes'],'Reinos cristianos':['Castilla','Aragón','León','Navarra']}},
+  ev:[[476,'End of the Roman Empire: the Middle Ages begin','Fin del Imperio romano: comienza la Edad Media'],[711,'The Muslims arrive in the Peninsula','Los musulmanes llegan a la península'],[929,'The Caliphate of Córdoba is created','Se crea el Califato de Córdoba'],[1212,'Battle of Las Navas de Tolosa','Batalla de las Navas de Tolosa'],[1248,'Ferdinand III takes Seville','Fernando III conquista Sevilla'],[1492,'The Catholic Monarchs take Granada','Los Reyes Católicos toman Granada']]},
+ {id:'soc_moderna', en:'The Modern Age', es:'La Edad Moderna', lv:[5,6],
+  g:[{en:['Modern Age','The period from 1492 to 1789.'],es:['Edad Moderna','Periodo que va desde 1492 hasta 1789.'],p:''},
+     {en:['Catholic Monarchs','Isabella of Castile and Ferdinand of Aragon.'],es:['Reyes Católicos','Isabel de Castilla y Fernando de Aragón.'],p:'👑'},
+     {en:['Christopher Columbus','The sailor who reached America in 1492.'],es:['Cristóbal Colón','Navegante que llegó a América en 1492.'],p:'⛵'},
+     {en:['Habsburgs','The royal family that ruled Spain in the 16th and 17th centuries.'],es:['Austrias','Familia real que gobernó España en los siglos XVI y XVII.'],p:''},
+     {en:['Charles I','The first Habsburg king of Spain; he was also emperor.'],es:['Carlos I','Primer rey de la dinastía de los Austrias; también fue emperador.'],p:''},
+     {en:['Philip II','King of an empire "where the sun never set".'],es:['Felipe II','Rey de un imperio «donde nunca se ponía el sol».'],p:''},
+     {en:['Bourbons','The royal family that ruled from 1700, starting with Philip V.'],es:['Borbones','Familia real que gobernó desde 1700, empezando por Felipe V.'],p:''},
+     {en:['Golden Age','A time of great art and literature, like Cervantes and Velázquez.'],es:['Siglo de Oro','Época de gran arte y literatura, como Cervantes y Velázquez.'],p:'🎨'}],
+  tf:[['Columbus reached America in 1492.','Colón llegó a América en 1492.',true],['The Catholic Monarchs were Charles I and Philip II.','Los Reyes Católicos fueron Carlos I y Felipe II.',false,'They were Isabella and Ferdinand.','Fueron Isabel y Fernando.'],['The Bourbons arrived in 1700.','Los Borbones llegaron en 1700.',true],['Cervantes wrote Don Quixote.','Cervantes escribió el Quijote.',true],['Velázquez was a famous writer.','Velázquez fue un escritor famoso.',false,'He was a painter.','Fue pintor.']],
+  cz:[['The {Catholic Monarchs} were Isabella and Ferdinand.','Los {Reyes Católicos} fueron Isabel y Fernando.'],['{Columbus} reached America in 1492.','{Colón} llegó a América en 1492.'],['Philip II was a {Habsburg} king.','Felipe II fue un rey de la dinastía de los {Austrias}.'],['The {Bourbons} ruled from 1700.','Los {Borbones} gobernaron desde 1700.'],['Cervantes and Velázquez lived in the {Golden Age}.','Cervantes y Velázquez vivieron en el {Siglo de Oro}.']],
+  qa:[['Who were the Catholic Monarchs?','Isabella of Castile and Ferdinand of Aragon.','¿Quiénes fueron los Reyes Católicos?','Isabel de Castilla y Fernando de Aragón.'],['Name two important events of 1492.','The conquest of Granada and Columbus reaching America.','Nombra dos acontecimientos importantes de 1492.','La toma de Granada y la llegada de Colón a América.'],['Which royal family ruled Spain in the 16th and 17th centuries?','The Habsburgs (los Austrias).','¿Qué familia real gobernó España en los siglos XVI y XVII?','Los Austrias.'],['Who was the first Bourbon king?','Philip V.','¿Quién fue el primer rey Borbón?','Felipe V.'],['What was the Golden Age?','A period of great art and literature.','¿Qué fue el Siglo de Oro?','Una época de gran arte y literatura.']],
+  gr:{en:{'Habsburgs':['Charles I','Philip II','Philip III','Charles II'],'Golden Age artists':['Cervantes','Velázquez','Murillo','Lope de Vega']},es:{'Austrias':['Carlos I','Felipe II','Felipe III','Carlos II'],'Artistas del Siglo de Oro':['Cervantes','Velázquez','Murillo','Lope de Vega']}},
+  ev:[[1492,'Columbus reaches America','Colón llega a América'],[1516,'Charles I becomes king','Carlos I llega al trono'],[1556,'Philip II becomes king','Felipe II llega al trono'],[1605,'Cervantes publishes Don Quixote','Cervantes publica el Quijote'],[1700,'Philip V, the first Bourbon king','Felipe V, primer rey Borbón']]},
+ {id:'soc_contemp', en:'The Contemporary Age', es:'La Edad Contemporánea', lv:[6,6],
+  g:[{en:['Contemporary Age','The period from 1789 to today.'],es:['Edad Contemporánea','Periodo que va desde 1789 hasta hoy.'],p:''},
+     {en:['War of Independence','The war against Napoleon\'s army (1808–1814).'],es:['Guerra de la Independencia','Guerra contra el ejército de Napoleón (1808–1814).'],p:''},
+     {en:['La Pepa','The Constitution of Cádiz of 1812, the first Spanish constitution.'],es:['La Pepa','La Constitución de Cádiz de 1812, la primera de España.'],p:'📜'},
+     {en:['Second Republic','The government system in Spain from 1931 to 1939.'],es:['Segunda República','Forma de gobierno de España entre 1931 y 1939.'],p:''},
+     {en:['Civil War','The war in Spain from 1936 to 1939.'],es:['Guerra Civil','Guerra en España entre 1936 y 1939.'],p:''},
+     {en:['dictatorship','A government where one person has all the power, like Franco\'s (1939–1975).'],es:['dictadura','Gobierno en el que una persona tiene todo el poder, como la de Franco (1939–1975).'],p:''},
+     {en:['Transition','The change from dictatorship to democracy after 1975.'],es:['Transición','Paso de la dictadura a la democracia tras 1975.'],p:''},
+     {en:['democracy','A system where citizens choose their government by voting.'],es:['democracia','Sistema en el que los ciudadanos eligen a sus gobernantes votando.'],p:'🗳️'}],
+  tf:[['The first Spanish constitution was approved in Cádiz in 1812.','La primera constitución española se aprobó en Cádiz en 1812.',true],['The Civil War lasted from 1936 to 1939.','La Guerra Civil duró de 1936 a 1939.',true],['Spain became a democracy in 1939.','España se convirtió en una democracia en 1939.',false,'It happened after 1975, with the Transition.','Ocurrió después de 1975, con la Transición.'],['The current Constitution is from 1978.','La Constitución actual es de 1978.',true],['Spain joined the European Union in 1986.','España entró en la Comunidad Europea en 1986.',true]],
+  cz:[['The Constitution of 1812 was nicknamed {La Pepa}.','La Constitución de 1812 se conoce como {La Pepa}.'],['The {Civil War} lasted from 1936 to 1939.','La {Guerra Civil} duró de 1936 a 1939.'],['After 1975, the {Transition} brought democracy.','Después de 1975, la {Transición} trajo la democracia.'],['The current Constitution was approved in {1978}.','La Constitución actual se aprobó en {1978}.'],['Spain joined the European Community in {1986}.','España entró en la Comunidad Europea en {1986}.']],
+  qa:[['What was La Pepa?','The Constitution of Cádiz of 1812.','¿Qué fue La Pepa?','La Constitución de Cádiz de 1812.'],['Against whom was the War of Independence?','Against Napoleon\'s French army.','¿Contra quién fue la Guerra de la Independencia?','Contra el ejército francés de Napoleón.'],['When was the Civil War?','From 1936 to 1939.','¿Cuándo fue la Guerra Civil?','De 1936 a 1939.'],['What was the Transition?','The change from dictatorship to democracy after 1975.','¿Qué fue la Transición?','El paso de la dictadura a la democracia después de 1975.'],['When did Spain join the European Community?','In 1986.','¿Cuándo entró España en la Comunidad Europea?','En 1986.']],
+  gr:{en:{'19th century':['War of Independence','La Pepa (1812)','First Republic','railways'],'20th century':['Second Republic','Civil War','Transition','Constitution of 1978']},es:{'Siglo XIX':['Guerra de la Independencia','La Pepa (1812)','Primera República','ferrocarril'],'Siglo XX':['Segunda República','Guerra Civil','Transición','Constitución de 1978']}},
+  ev:[[1808,'The War of Independence begins','Empieza la Guerra de la Independencia'],[1812,'The Constitution of Cádiz (La Pepa)','Constitución de Cádiz (La Pepa)'],[1931,'The Second Republic begins','Comienza la Segunda República'],[1936,'The Civil War begins','Comienza la Guerra Civil'],[1978,'The Spanish Constitution is approved','Se aprueba la Constitución española'],[1986,'Spain joins the European Community','España entra en la Comunidad Europea']]},
+ {id:'soc_geo', en:'Geography of Spain', es:'Geografía de España', lv:[4,6],
+  g:[{en:['Meseta Central','A large high plain in the centre of the Peninsula.'],es:['Meseta Central','Gran llanura elevada en el centro de la península.'],p:''},
+     {en:['Pyrenees','Mountains between Spain and France.'],es:['Pirineos','Montañas entre España y Francia.'],p:'🏔️'},
+     {en:['Teide','A volcano in Tenerife, the highest peak in Spain.'],es:['Teide','Volcán de Tenerife, el pico más alto de España.'],p:'🌋'},
+     {en:['Mulhacén','The highest peak in the Peninsula, in Sierra Nevada.'],es:['Mulhacén','Pico más alto de la península, en Sierra Nevada.'],p:'⛰️'},
+     {en:['Tagus','The longest river in the Iberian Peninsula.'],es:['Tajo','Río más largo de la península ibérica.'],p:'🏞️'},
+     {en:['Ebro','The river that flows into the Mediterranean Sea through Zaragoza.'],es:['Ebro','Río que desemboca en el Mediterráneo y pasa por Zaragoza.'],p:''},
+     {en:['autonomous community','One of the 17 regions of Spain with its own government.'],es:['comunidad autónoma','Una de las 17 regiones de España con gobierno propio.'],p:'🗺️'},
+     {en:['Mediterranean climate','Hot, dry summers and mild winters.'],es:['clima mediterráneo','Veranos calurosos y secos e inviernos suaves.'],p:'☀️'}],
+  tf:[['Spain has 17 autonomous communities.','España tiene 17 comunidades autónomas.',true],['The Teide is in the Pyrenees.','El Teide está en los Pirineos.',false,'It is in Tenerife (Canary Islands).','Está en Tenerife (Canarias).'],['The Ebro flows into the Mediterranean Sea.','El Ebro desemboca en el Mediterráneo.',true],['The Guadalquivir flows into the Mediterranean Sea.','El Guadalquivir desemboca en el Mediterráneo.',false,'It flows into the Atlantic Ocean.','Desemboca en el océano Atlántico.'],['Spain has two autonomous cities: Ceuta and Melilla.','España tiene dos ciudades autónomas: Ceuta y Melilla.',true]],
+  cz:[['Spain has {17} autonomous communities.','España tiene {17} comunidades autónomas.'],['The highest peak in Spain is the {Teide}.','El pico más alto de España es el {Teide}.'],['The {Tagus} is the longest river in the Peninsula.','El {Tajo} es el río más largo de la península.'],['The {Pyrenees} separate Spain from France.','Los {Pirineos} separan España de Francia.'],['Spain has {50} provinces.','España tiene {50} provincias.']],
+  qa:[['How many autonomous communities does Spain have?','Seventeen (and two autonomous cities).','¿Cuántas comunidades autónomas tiene España?','Diecisiete (y dos ciudades autónomas).'],['What is the highest peak in Spain?','The Teide, in Tenerife.','¿Cuál es el pico más alto de España?','El Teide, en Tenerife.'],['Name a river that flows into the Atlantic and one that flows into the Mediterranean.','Atlantic: Guadalquivir, Tagus, Duero; Mediterranean: Ebro.','Nombra un río que desemboque en el Atlántico y otro en el Mediterráneo.','Atlántico: Guadalquivir, Tajo, Duero; Mediterráneo: Ebro.'],['What is the Meseta Central?','A large high plain in the centre of the Peninsula.','¿Qué es la Meseta Central?','Una gran llanura elevada en el centro de la península.'],['What is the Mediterranean climate like?','Hot, dry summers and mild winters.','¿Cómo es el clima mediterráneo?','Veranos calurosos y secos e inviernos suaves.']],
+  gr:{en:{'Rivers to the Atlantic':['Guadalquivir','Tagus','Duero','Guadiana'],'Rivers to the Mediterranean':['Ebro','Júcar','Segura','Turia']},es:{'Ríos de la vertiente atlántica':['Guadalquivir','Tajo','Duero','Guadiana'],'Ríos de la vertiente mediterránea':['Ebro','Júcar','Segura','Turia']}},
+  ev:[]},
+ {id:'soc_ciud', en:'Citizenship', es:'Ciudadanía y convivencia', lv:[3,6],
+  g:[{en:['town council','The group of people who govern a town.'],es:['ayuntamiento','Institución que gobierna un municipio.'],p:'🏛️'},
+     {en:['mayor','The person in charge of the town council.'],es:['alcalde / alcaldesa','Persona que dirige el ayuntamiento.'],p:''},
+     {en:['councillor','A person who helps the mayor govern the town.'],es:['concejal / concejala','Persona que ayuda al alcalde a gobernar el municipio.'],p:''},
+     {en:['rights','Things that everybody can have or do, like going to school.'],es:['derechos','Lo que todas las personas pueden tener o hacer, como ir a la escuela.'],p:'✅'},
+     {en:['duties','Things that everybody must do, like respecting others.'],es:['deberes','Lo que todas las personas deben hacer, como respetar a los demás.'],p:''},
+     {en:['public services','Services for everyone, like schools, hospitals and parks.'],es:['servicios públicos','Servicios para todos, como colegios, hospitales y parques.'],p:'🏥'},
+     {en:['taxes','Money citizens pay to pay for public services.'],es:['impuestos','Dinero que pagan los ciudadanos para costear los servicios públicos.'],p:'💶'},
+     {en:['elections','When citizens vote to choose their representatives.'],es:['elecciones','Momento en que los ciudadanos votan para elegir a sus representantes.'],p:'🗳️'}],
+  tf:[['The mayor is in charge of the town council.','El alcalde dirige el ayuntamiento.',true],['Taxes pay for public services.','Los impuestos pagan los servicios públicos.',true],['In Spain, people can vote from the age of 16.','En España se puede votar desde los 16 años.',false,'From the age of 18.','Desde los 18 años.'],['Going to school is a right of all children.','Ir a la escuela es un derecho de todos los niños.',true],['Respecting others is a duty.','Respetar a los demás es un deber.',true]],
+  cz:[['The {mayor} is in charge of the town council.','El {alcalde} dirige el ayuntamiento.'],['Schools and hospitals are {public services}.','Los colegios y hospitales son {servicios públicos}.'],['Citizens pay {taxes} for public services.','Los ciudadanos pagan {impuestos} para los servicios públicos.'],['In Spain you can vote from the age of {18}.','En España se puede votar desde los {18} años.'],['Going to school is a {right}.','Ir a la escuela es un {derecho}.']],
+  qa:[['Who governs a town?','The town council, led by the mayor.','¿Quién gobierna un municipio?','El ayuntamiento, dirigido por el alcalde o la alcaldesa.'],['Name two public services.','For example: schools, hospitals, libraries, parks.','Nombra dos servicios públicos.','Por ejemplo: colegios, hospitales, bibliotecas, parques.'],['What are taxes for?','To pay for public services.','¿Para qué sirven los impuestos?','Para pagar los servicios públicos.'],['Write a right and a duty of children.','Right: to go to school; duty: to respect others.','Escribe un derecho y un deber de los niños.','Derecho: ir a la escuela; deber: respetar a los demás.'],['From what age can people vote in Spain?','From 18.','¿A partir de qué edad se puede votar en España?','A partir de los 18 años.']],
+  gr:{en:{'Rights':['education','health care','play','freedom of speech'],'Duties':['respect others','follow the rules','look after public things','pay taxes']},es:{'Derechos':['educación','sanidad','jugar','libertad de expresión'],'Deberes':['respetar a los demás','cumplir las normas','cuidar lo público','pagar impuestos']}},
+  ev:[]},
+ {id:'soc_const', en:'The Spanish Constitution', es:'La Constitución española', lv:[5,6],
+  g:[{en:['Constitution','The most important law of a country.'],es:['Constitución','La ley más importante de un país.'],p:'📜'},
+     {en:['parliamentary monarchy','The system of government in Spain: there is a king and a parliament.'],es:['monarquía parlamentaria','Forma de gobierno de España: hay un rey y un parlamento.'],p:'👑'},
+     {en:['King','The Head of State in Spain.'],es:['Rey','Jefe del Estado en España.'],p:''},
+     {en:['Cortes Generales','The Spanish parliament: the Congress and the Senate.'],es:['Cortes Generales','El parlamento español: el Congreso y el Senado.'],p:'🏛️'},
+     {en:['legislative power','The power to make laws (the Cortes).'],es:['poder legislativo','Poder de hacer las leyes (las Cortes).'],p:''},
+     {en:['executive power','The power to govern (the Government and its President).'],es:['poder ejecutivo','Poder de gobernar (el Gobierno y su presidente).'],p:''},
+     {en:['judicial power','The power to apply the laws (judges and courts).'],es:['poder judicial','Poder de aplicar las leyes (jueces y tribunales).'],p:'⚖️'},
+     {en:['Statute of Autonomy','The basic law of an autonomous community, like Andalusia.'],es:['Estatuto de Autonomía','Ley básica de una comunidad autónoma, como Andalucía.'],p:''}],
+  tf:[['The Spanish Constitution was approved in 1978.','La Constitución española se aprobó en 1978.',true],['Constitution Day is on 6th December.','El Día de la Constitución es el 6 de diciembre.',true],['The Cortes Generales are the Congress and the Senate.','Las Cortes Generales son el Congreso y el Senado.',true],['Judges make the laws.','Los jueces hacen las leyes.',false,'The Cortes make the laws; judges apply them.','Las Cortes hacen las leyes; los jueces las aplican.'],['Spain is a republic.','España es una república.',false,'It is a parliamentary monarchy.','Es una monarquía parlamentaria.']],
+  cz:[['The Constitution was approved in {1978}.','La Constitución se aprobó en {1978}.'],['Constitution Day is on 6th {December}.','El Día de la Constitución es el 6 de {diciembre}.'],['Spain is a {parliamentary monarchy}.','España es una {monarquía parlamentaria}.'],['The {Cortes Generales} make the laws.','Las {Cortes Generales} hacen las leyes.'],['The Head of State is the {King}.','El jefe del Estado es el {Rey}.']],
+  qa:[['What is a constitution?','The most important law of a country.','¿Qué es una constitución?','La ley más importante de un país.'],['When was the Spanish Constitution approved?','In 1978 (Constitution Day: 6th December).','¿Cuándo se aprobó la Constitución española?','En 1978 (Día de la Constitución: 6 de diciembre).'],['What are the three powers of the State?','Legislative, executive and judicial.','¿Cuáles son los tres poderes del Estado?','Legislativo, ejecutivo y judicial.'],['Which two chambers form the Cortes Generales?','The Congress of Deputies and the Senate.','¿Qué dos cámaras forman las Cortes Generales?','El Congreso de los Diputados y el Senado.'],['What is the Statute of Autonomy of Andalusia?','The basic law of the autonomous community of Andalusia.','¿Qué es el Estatuto de Autonomía de Andalucía?','La ley básica de la comunidad autónoma de Andalucía.']],
+  gr:{en:{'Legislative power':['Congress','Senate','making laws','Cortes Generales'],'Executive power':['Government','President','ministers','governing'],'Judicial power':['judges','courts','applying laws','trials']},es:{'Poder legislativo':['Congreso','Senado','hacer leyes','Cortes Generales'],'Poder ejecutivo':['Gobierno','presidente','ministros','gobernar'],'Poder judicial':['jueces','tribunales','aplicar las leyes','juicios']}},
+  ev:[[1812,'First Spanish constitution (Cádiz)','Primera constitución española (Cádiz)'],[1975,'End of the dictatorship','Fin de la dictadura'],[1977,'First democratic elections','Primeras elecciones democráticas'],[1978,'The Constitution is approved (6th December)','Se aprueba la Constitución (6 de diciembre)'],[1981,'The Statute of Autonomy of Andalusia is approved','Se aprueba el Estatuto de Autonomía de Andalucía']]}
+];
+const SOCT = Object.fromEntries(SOC.map(t=>[t.id,t]));
+/* make the Social topics look like Science topics in the chosen language */
+function registerSoc(lang){
+  const L = lang==='es' ? 1 : 0;
+  SOC.forEach(t=>{
+    SCT[t.id] = {id:t.id, en: lang==='es'?t.es:t.en, es:t.es, area:'Social', lv:t.lv,
+      glossary: t.g.map(g=>{ const a=g[lang]||g.en, o=lang==='es'?g.en:g.es; return [a[0],a[1],o[0],g.p||'']; }),
+      tf: t.tf.map(x=>[x[L],x[2],x[3+L]||'']),
+      cloze: t.cz.map(x=>x[L]),
+      groups: t.gr[lang]||t.gr.en};
+    SC_QA[t.id] = t.qa.map(x=> lang==='es' ? [x[2],x[3]] : [x[0],x[1]]);
+  });
+}
+const fmtYear = (y,lang) => y<0 ? (lang==='es' ? `${fmtN(-y)} a. C.` : `${fmtN(-y)} BC`) : String(y);
+const SORDER = {id:'sorder', es:'Ordenar en el tiempo', def:5, on:true, en:'Put the events in order (1 = the oldest).', esI:'Ordena los acontecimientos (1 = el más antiguo).',
+  gen(ctx,n){ const lang=ctx.lang||'en'; let ev=[]; ctx.topics.forEach(id=>{ const T=SOCT[id]; if(T) T.ev.forEach(e=>ev.push(e)); });
+    const years=new Set(); ev=shuffle(ev,ctx.rng).filter(e=>{ if(years.has(e[0])) return false; years.add(e[0]); return true; }).slice(0,Math.min(n,8)); if(ev.length<3) return null;
+    const sorted=[...ev].sort((a,b)=>a[0]-b[0]); const shown=shuffle(ev,ctx.rng);
+    const body=`<ol class="items ord">${shown.map(e=>`<li><span class="obox"></span> ${esc(lang==='es'?e[2]:e[1])}</li>`).join('')}</ol>`;
+    const key=sorted.map((e,i)=>`${i+1}. ${esc(lang==='es'?e[2]:e[1])} (${fmtYear(e[0],lang)})`);
+    return {body, key:[key.join('<br>')], pts:ev.length, one:true}; }};
+
+/* ---------- Spanish instructions for Science-style activities ---------- */
+Object.assign(ES_INS,{sqa:['Responde a las preguntas.'],scloze:['Completa las frases con las palabras del recuadro.'],stf:['¿Verdadero (V) o falso (F)? Corrige las frases falsas.'],sclassify:['Clasifica las palabras. Escríbelas en la columna correcta.'],sodd:['Rodea la palabra que sobra y explica por qué.'],sdef:['Escribe la definición de cada palabra.'],sorder:['Ordena los acontecimientos (1 = el más antiguo).'],vodd:['Rodea la palabra que sobra en cada grupo.']});
+const ES_INS_DEF={vmatch:['Une cada definición con su palabra.'],vwrite:['Lee la definición y escribe la palabra.'],vchoose:['Lee la definición y rodea la palabra correcta.'],vmissing:['Lee y completa las palabras.'],vcross:['Lee las pistas y completa el crucigrama.']};
+const ES_INS_TR={vmatch:['Une cada palabra con su traducción.'],vwrite:['Escribe la palabra que corresponde.'],vchoose:['Rodea la palabra correcta.']};
+
+/* =========================================================
+   SOCIALES panel
+   ========================================================= */
+const SOC_ACT_IDS=['sqa','scloze','stf','sorder','vmatch','sclassify','sodd','sdef','vwrite','vcross','vsearch'];
+const SOC_ON={sqa:1,scloze:1,stf:1,sorder:1};
+const socAct = id => id==='sorder'?SORDER:(SACTS_EXTRA.find(a=>a.id===id)||VACTS.find(a=>a.id===id));
+function socPanelHTML(){
+  const groups=[['Historia de España',['soc_prehist','soc_antigua','soc_media','soc_moderna','soc_contemp']],['Geografía',['soc_geo']],['Ciudadanía',['soc_ciud','soc_const']]];
+  const lab={vmatch:'Unir palabra y definición',vwrite:'Leer y escribir la palabra'};
+  return `<div id="socPanel" style="display:none">
+    ${box('Idioma de la ficha','',`<select id="socLang"><option value="es">Español</option><option value="en">English (bilingüe)</option></select>`)}
+    ${box('Curso','',LEVEL_SEL('socLevel'))}
+    ${box('Unidades','',`<div class="grid-opts" id="soctopics">${groups.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>{ const t=SOCT[id]; return `<label class="chk" data-lv="${t.lv[0]}-${t.lv[1]}"><input type="checkbox" value="${id}" data-key="so:${id}" ${id==='soc_media'?'checked':''}><span class="t">${t.es}<span class="note">${t.en}</span></span></label>`; }).join('')).join('')}</div><label class="chk"><input type="checkbox" id="socAll"><span class="t">Ver unidades de otros cursos</span></label>`)}
+    ${box('Pistas','',`<select id="socSupport"><option value="def" selected>Definición</option><option value="both">Dibujo + traducción</option></select>`)}
+    ${box('Actividades','',SOC_ACT_IDS.map(id=>{ const a=socAct(id); return actHTML('so',id,lab[id]||a.es,id==='sclassify'?12:a.def,!!SOC_ON[id]); }).join('')+'<div class="warn" id="socWarn"></div>')}
+  </div>`;
+}
+function renderSoc(){
+  const lang=$('socLang').value; registerSoc(lang);
+  { const sub=$('subtitle').value.trim(); if(!sub||['Ciencias Sociales','Social Science practice'].includes(sub)) $('subtitle').value = lang==='es'?'Ciencias Sociales':'Social Science practice'; }
+  const lv=+$('socLevel').value, all=$('socAll').checked;
+  document.querySelectorAll('#soctopics label').forEach(l=>{ const [a,b]=l.dataset.lv.split('-').map(Number); l.style.display= all||(lv>=a&&lv<=b)?'':'none'; });
+  document.querySelectorAll('#soctopics .grp').forEach(g=>{ let n=g.nextElementSibling, vis=false; while(n&&!n.classList.contains('grp')){ if(n.style.display!=='none') vis=true; n=n.nextElementSibling; } g.style.display=vis?'':'none'; });
+  const ts=[...document.querySelectorAll('#soctopics label')].filter(l=>l.style.display!=='none').map(l=>l.querySelector('input')).filter(c=>c.checked).map(c=>c.value);
+  const acts=SOC_ACT_IDS.filter(id=>isOn('soa:'+id)).map(id=>({a:socAct(id),n:numOf('son:'+id,8)}));
+  if(!titleEdited) $('title').value = ts.length ? ts.map(t=>lang==='es'?SOCT[t].es:SOCT[t].en).join(ts.length>2?', ':' & ').replace(/, ([^,]*)$/,lang==='es'?' y $1':' & $1') : (lang==='es'?'Ciencias Sociales':'Social Science');
+  $('socWarn').textContent = ts.length?'':'Elige al menos una unidad.';
+  return ts.length ? versionsHtml((seed,label)=>buildVocabVersion({vtopics:ts,vacts:acts,seed,label,lv,mode:$('socSupport').value,subject:'sci',lang})) : '';
+}
+
+/* =========================================================
+   MIS LISTAS (own content, no codes)
+   ========================================================= */
+const MY_KEY = () => 'lt-lists-'+(ME?ME.u:'x');
+const MY_PH = {vocab:'dog = perro 🐶\ncat = gato 🐱\nbird = pájaro',def:'root = the part of the plant that takes in water\nstem = it holds the plant up',gaps:'She [goes] to school by bus.\nWe [are playing] in the park now.\nEl perro [ladra] mucho.'};
+const MY_ACT_IDS={vocab:['vmatch','vwrite','vchoose','vmissing','vscramble','vsearch','vcross'],def:['vmatch','vwrite','vchoose','vcross','vsearch'],gaps:['mgaps','mscr']};
+const MGAPS={id:'mgaps',es:'Completar con el recuadro',def:8,en:'Complete the sentences with the words in the box.',esI:'',gen(ctx,n){ const it=ctx.pick(n); if(!it.length) return null; const ans=[]; const rows=it.map(x=>x.text.replace(/\[([^\]]+)\]/g,(m,a)=>{ ans.push(a.trim()); return GAP; })); return {body:`<div class="bank">${shuffle([...new Set(ans)],ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div><ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:it.map(x=>[...x.text.matchAll(/\[([^\]]+)\]/g)].map(m=>`<b>${esc(m[1])}</b>`).join(' · ')), pts:ans.length}; }};
+const MSCR={id:'mscr',es:'Ordenar las palabras',def:6,en:'Put the words in order to make sentences.',esI:'',gen(ctx,n){ const it=ctx.pick(n); if(!it.length) return null; const rows=it.map(x=>{ const full=x.text.replace(/\[([^\]]+)\]/g,'$1'); const p=/[.?!]$/.test(full)?full.slice(-1):''; const w=full.replace(/[.?!]$/,'').split(/\s+/); let sh=shuffle(w,ctx.rng),t=0; while(sh.join(' ')===w.join(' ')&&t++<8) sh=shuffle(w,ctx.rng); return `<span class="words">${sh.map(esc).join(' / ')}</span>${p?` <span class="hint">( ${p} )</span>`:''}<div class="wline"></div>`; }); return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:it.map(x=>esc(x.text.replace(/\[([^\]]+)\]/g,'$1'))), pts:it.length, one:true}; }};
+const MY_INS = {
+  es:{mgaps:['Completa las frases con las palabras del recuadro.'],mscr:['Ordena las palabras para formar frases.'],vmissing:['Completa las palabras con las letras que faltan.'],vscramble:['Ordena las letras y escribe la palabra.'],vsearch:['Busca las palabras en la sopa de letras.'],vcross:['Completa el crucigrama.']},
+  fr:{mgaps:['Complète les phrases avec les mots de l\'encadré.','Completa las frases con las palabras del recuadro.'],mscr:['Remets les mots dans l\'ordre.','Ordena las palabras.']}
+};
+function myListsGet(){ return lsGet(MY_KEY())||[]; }
+function myListsSet(v){ lsSet(MY_KEY(),v); }
+function minePanelHTML(){
+  return `<div id="minePanel" style="display:none">
+    ${box('Tipo de lista','',`<select id="myType"><option value="vocab">Palabras con traducción</option><option value="def">Palabras con definición</option><option value="gaps">Frases con huecos</option></select>`)}
+    ${box('Tu lista','Una por línea.',`<input type="text" id="myName" placeholder="Nombre de la lista (p. ej. Unidad 3 – Animals)"><textarea id="myText" rows="7"></textarea><p class="note" id="myHelp"></p><div class="mybtns"><button class="btn secondary" id="mySave">Guardar lista</button></div>`)}
+    ${box('Mis listas guardadas','',`<select id="mySaved"><option value="">— Elige una lista —</option></select><div class="mybtns"><button class="linkbtn" id="myDel">Borrar esta lista</button></div>`)}
+    ${box('Idioma de las instrucciones','',`<select id="myLang"><option value="en">Inglés</option><option value="es">Español</option><option value="fr">Francés</option></select>`)}
+    ${box('Actividades','',`<div id="myacts">${[...new Set([...MY_ACT_IDS.vocab,...MY_ACT_IDS.def,...MY_ACT_IDS.gaps])].map(id=>{ const a=id==='mgaps'?MGAPS:id==='mscr'?MSCR:VACTS.find(v=>v.id===id); return actHTML('my',id,a.es,a.def,['vmatch','vwrite','vsearch','mgaps','mscr'].includes(id),` data-id="${id}"`); }).join('')}</div><div class="warn" id="myWarn"></div>`)}
+  </div>`;
+}
+function refreshMineUI(){
+  const type=$('myType').value;
+  $('myText').placeholder=MY_PH[type];
+  $('myHelp').innerHTML = type==='vocab' ? 'Escribe <b>palabra = traducción</b>. Puedes añadir un emoji como dibujo.' : type==='def' ? 'Escribe <b>palabra = definición</b>.' : 'Escribe cada frase y pon entre <b>[corchetes]</b> lo que el alumno tiene que completar.';
+  document.querySelectorAll('#myacts .act-row').forEach(r=>r.style.display = MY_ACT_IDS[type].includes(r.dataset.id)?'':'none');
+  const lists=myListsGet(), cur=$('mySaved').value;
+  $('mySaved').innerHTML='<option value="">— Elige una lista —</option>'+lists.map((l,i)=>`<option value="${i}" ${String(i)===cur?'selected':''}>${esc(l.name)} · ${({vocab:'traducción',def:'definición',gaps:'frases'})[l.type]}</option>`).join('');
+}
+function initMine(){
+  $('myType').addEventListener('change',refreshMineUI);
+  $('mySave').onclick=()=>{ const name=$('myName').value.trim()||'Mi lista', text=$('myText').value.trim(); if(!text){ toast('Escribe al menos una línea.'); return; }
+    const lists=myListsGet(); const i=lists.findIndex(l=>l.name===name); const item={name,type:$('myType').value,text};
+    if(i>=0) lists[i]=item; else lists.unshift(item); myListsSet(lists); refreshMineUI(); toast('Lista guardada ✓'); render(); };
+  $('mySaved').addEventListener('change',()=>{ const l=myListsGet()[+$('mySaved').value]; if(!l) return; $('myName').value=l.name; $('myType').value=l.type; $('myText').value=l.text; refreshMineUI(); render(); });
+  $('myDel').onclick=()=>{ const i=$('mySaved').value; if(i==='') return; const lists=myListsGet(); if(!confirmBox('¿Borrar la lista «'+lists[+i].name+'»?')) return; lists.splice(+i,1); myListsSet(lists); $('mySaved').value=''; refreshMineUI(); };
+  $('myText').addEventListener('input',debounce(()=>render(),700));
+  refreshMineUI();
+}
+const EMOJI_RE=/\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic})*/u;
+function parseMine(type,text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(type==='gaps') return lines.filter(l=>/\[[^\]]+\]/.test(l)).map(l=>({text:l,topic:'mine'}));
+  return lines.map(l=>{ const m=l.match(EMOJI_RE), pic=m?m[0]:''; const clean=l.replace(EMOJI_RE,'').trim(); const [a,...b]=clean.split(/\s*[=:–-]\s+|\s*=\s*/); const right=b.join(' ').trim();
+    return type==='def' ? {en:a.trim(),def:right,es:'',pic,topic:'mine'} : {en:a.trim(),es:right,pic,topic:'mine'}; }).filter(w=>w.en);
+}
+function renderMine(){
+  const type=$('myType').value, lang=$('myLang').value, items=parseMine(type,$('myText').value);
+  const acts=MY_ACT_IDS[type].filter(id=>isOn('mya:'+id)).map(id=>({a:id==='mgaps'?MGAPS:id==='mscr'?MSCR:VACTS.find(v=>v.id===id),n:numOf('myn:'+id,6)}));
+  if(!titleEdited) $('title').value=$('myName').value.trim()||'Mi ficha';
+  $('myWarn').textContent = !items.length ? (type==='gaps'?'Escribe frases con [corchetes].':'Escribe tu lista: palabra = '+(type==='def'?'definición':'traducción')+'.') : '';
+  if(type==='gaps' && items.length && items.length < acts.reduce((t,x)=>t+x.n,0)) $('myWarn').textContent='Tu lista tiene '+items.length+' frases: algunas se repetirán entre actividades. Añade más frases para que no se repitan.';
+  if(!items.length||!acts.length) return '';
+  return versionsHtml((seed,label)=>{
+    const rng=mulberry(seed), mode=type==='def'?'def':(items.some(w=>w.pic)?'both':'es');
+    const ctx={rng,all:items,lv:4,mode,topics:['mine'],lang,pick:makePicker(rng,items,['mine'],(a,b)=>(a.en||a.text)===(b.en||b.text),{reuse:true})};
+    const over = lang==='es' ? Object.assign({}, type==='def'?ES_INS_DEF:ES_INS_TR, MY_INS.es) : lang==='fr' ? MY_INS.fr : null;
+    const {body,keyHtml}=runActs(acts,ctx,lang==='fr'?'fr':lang==='es'?'es':'en',over);
+    let bank='';
+    if($('optGrammar').checked && type!=='gaps') bank=`<div class="sect">${icon('book')}${lang==='es'?'Palabras':lang==='fr'?'Mots':'Word bank'}</div><div class="wbank">${items.slice(0,40).map(w=>`<div class="wcard">${w.pic?`<span class="pic">${w.pic}</span>`:''}<b>${esc(w.en)}</b><span class="es-w">${esc(w.es||w.def||'')}</span></div>`).join('')}</div>`;
+    return assemblePages({body,keyHtml,seed,label,theory:bank,lang:lang==='fr'?'fr':lang==='es'?'es':'en'});
+  });
+}
+
+/* =========================================================
+   HISTORIAL Y FAVORITAS
+   ========================================================= */
+const HIST_KEY = () => 'lt-hist-'+(ME?ME.u:'x');
+function snapshot(){
+  const st={}; document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||k==='vcText') return; st[k]=el.type==='checkbox'?el.checked:el.value; });
+  return {id:Date.now()+''+Math.floor(Math.random()*1000), t:Date.now(), title:$('title').value, mode:mode(), seed:$('seed').value, s:st, te:titleEdited};
+}
+function histGet(){ return lsGet(HIST_KEY())||[]; }
+function histSet(v){ lsSet(HIST_KEY(),v.slice(0,60)); }
+function sameSheet(a,b){ return a.title===b.title && a.seed===b.seed && a.mode===b.mode; }
+function recordHistory(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ s.fav=h[i].fav; h.splice(i,1); } h.unshift(s); const favs=h.filter(x=>x.fav), rest=h.filter(x=>!x.fav).slice(0,30); histSet([...favs,...rest].sort((a,b)=>b.t-a.t)); }
+function toggleFavCurrent(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ h[i].fav=!h[i].fav; histSet(h); toast(h[i].fav?'★ Guardada en favoritas':'Quitada de favoritas'); } else { s.fav=true; h.unshift(s); histSet(h); toast('★ Guardada en favoritas'); } }
+const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas'};
+function renderHist(){
+  const h=histGet(); const favs=h.filter(x=>x.fav), rec=h.filter(x=>!x.fav);
+  const row=x=>`<div class="hrow"><div class="hinfo"><b>${esc(x.title)}</b><span>${SUBJ_NAME[x.mode]||''} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div><div class="uact"><button class="pill" data-h="open" data-id="${x.id}">Abrir</button><button class="pill" data-h="fav" data-id="${x.id}">${x.fav?'★':'☆'}</button><button class="pill danger" data-h="del" data-id="${x.id}">Borrar</button></div></div>`;
+  $('hlist').innerHTML = (favs.length?`<h4>Favoritas</h4>${favs.map(row).join('')}`:'') + `<h4>Recientes</h4>` + (rec.length?rec.map(row).join(''):'<p class="note">Aquí aparecerán las fichas que guardes en PDF.</p>');
+}
+function restoreSnapshot(x){
+  setMode(x.mode);
+  document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||!(k in x.s)) return; if(el.type==='checkbox') el.checked=x.s[k]; else el.value=x.s[k]; });
+  $('seed').value=x.seed; $('title').value=x.title; titleEdited=!!x.te;
+  if(x.mode==='mine') refreshMineUI();
+  render(); toast('Ficha recuperada ✓');
+  if(window.innerWidth<900) setTimeout(()=>$('preview').scrollIntoView({behavior:'smooth'}),300);
+}
+function initHist(){
+  $('histBtn').onclick=()=>{ renderHist(); $('histModal').classList.add('on'); };
+  $('hclose').onclick=()=>$('histModal').classList.remove('on');
+  $('favBtn').onclick=toggleFavCurrent;
+  $('hlist').onclick=e=>{ const b=e.target.closest('button[data-h]'); if(!b) return; const h=histGet(), i=h.findIndex(x=>x.id===b.dataset.id); if(i<0) return;
+    if(b.dataset.h==='open'){ $('histModal').classList.remove('on'); restoreSnapshot(h[i]); }
+    if(b.dataset.h==='fav'){ h[i].fav=!h[i].fav; histSet(h); renderHist(); }
+    if(b.dataset.h==='del'){ h.splice(i,1); histSet(h); renderHist(); } };
+}
+
+/* =========================================================
+   ACCESS: users with password (managed by the admin)
+   Note: this keeps the app private from casual visitors. The
+   list of users lives in users.json in the repository.
+   ========================================================= */
+const DEFAULT_USERS = {version:1, users:[{u:'admin',n:'Administradora',salt:'9e000130978dc8728571f8aef3d9ec8f',h:'6e50826c7b03d4bd57fd8980cc68ebeb3ebb512d205e355856847220726feb02',role:'admin',on:true,temp:true}]};
+const AUTH_KEY='lt-session', USERS_KEY='lt-users';
+let USERS = DEFAULT_USERS, ME = null, USERS_DIRTY = false;
+const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex = s => new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
+async function hashPw(pw, saltHex){
+  const key=await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:unhex(saltHex), iterations:100000}, key, 256));
+}
+const newSalt = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+const lsGet = k => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+async function loadUsers(){
+  let remote=null;
+  try{ const r=await fetch('users.json',{cache:'no-store'}); if(r.ok) remote=await r.json(); }catch(e){}
+  const local=lsGet(USERS_KEY);
+  const cands=[DEFAULT_USERS, remote, local].filter(x=>x&&Array.isArray(x.users));
+  USERS = cands.reduce((a,b)=> (b.version||0) >= (a.version||0) ? b : a);
+  if(remote && (!local || (remote.version||0) >= (local.version||0))) lsSet(USERS_KEY, remote);
+}
+function findUser(u){ return USERS.users.find(x=>x.u.toLowerCase()===String(u).trim().toLowerCase()); }
+function showLogin(msg){
+  document.body.classList.remove('authed');
+  $('login').classList.add('on'); $('lgErr').textContent=msg||'';
+}
+function enterApp(user){
+  ME=user; document.body.classList.add('authed'); $('login').classList.remove('on');
+  $('meName').textContent=user.n||user.u; $('adminBtn').style.display = user.role==='admin' ? '' : 'none';
+  if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
+}
+async function initAuth(){
+  await loadUsers();
+  const s=lsGet(AUTH_KEY);
+  const u = s && findUser(s.u);
+  if(u && u.on && s.h===u.h && Date.now()-s.t < 1000*60*60*24*30) enterApp(u);
+  else { if(s) localStorage.removeItem(AUTH_KEY); showLogin(u&&!u.on?'Tu acceso está desactivado. Habla con la administradora.':''); }
+  $('lgForm').onsubmit = async e => {
+    e.preventDefault();
+    const u=findUser($('lgUser').value), pw=$('lgPass').value;
+    if(!u){ $('lgErr').textContent='Usuario o contraseña incorrectos.'; return; }
+    if(!window.crypto||!crypto.subtle){ $('lgErr').textContent='Abre la app desde su dirección web segura (https).'; return; }
+    const h=await hashPw(pw,u.salt);
+    if(h!==u.h){ $('lgErr').textContent='Usuario o contraseña incorrectos.'; return; }
+    if(!u.on){ $('lgErr').textContent='Tu acceso está desactivado. Habla con la administradora.'; return; }
+    lsSet(AUTH_KEY,{u:u.u,h:u.h,t:Date.now()}); $('lgPass').value=''; enterApp(u);
+  };
+  $('logoutBtn').onclick=()=>{ localStorage.removeItem(AUTH_KEY); ME=null; showLogin(); };
+  $('adminBtn').onclick=openAdmin;
+}
+/* ---------- admin panel ---------- */
+function saveUsersLocal(){ USERS={...USERS, version:(USERS.version||1)+1}; lsSet(USERS_KEY,USERS); USERS_DIRTY=true; renderAdmin(); }
+function renderAdmin(){
+  const rows=USERS.users.map((x,i)=>`<div class="urow ${x.on?'':'off'}">
+     <div class="uinfo"><b>${esc(x.n||x.u)}</b><span>${esc(x.u)} · ${x.role==='admin'?'Administradora':'Profe'}${x.temp?' · clave provisional':''}</span></div>
+     <div class="uact">
+       ${x.u===ME.u?'<span class="ume">Tú</span>':`<button data-i="${i}" data-a="toggle" class="pill ${x.on?'ok':'no'}">${x.on?'Puede entrar':'Bloqueada'}</button>`}
+       <button data-i="${i}" data-a="pw" class="pill">Clave</button>
+       ${x.u===ME.u?'':`<button data-i="${i}" data-a="del" class="pill danger">Eliminar</button>`}
+     </div></div>`).join('');
+  $('ulist').innerHTML=rows;
+  $('usave').style.display = USERS_DIRTY ? '' : 'none';
+}
+function openAdmin(){ renderAdmin(); $('adminModal').classList.add('on'); }
+const randPw = () => { const w=['sol','luna','mar','flor','nube','rio','pino','lago','tiza','libro','gato','pez']; const r=()=>w[crypto.getRandomValues(new Uint32Array(1))[0]%w.length]; return cap(r())+'-'+r()+'-'+(10+crypto.getRandomValues(new Uint32Array(1))[0]%90); };
+function initAdmin(){
+  $('uclose').onclick=()=>$('adminModal').classList.remove('on');
+  $('ugen').onclick=()=>{ $('uPass').value=randPw(); $('uPass').type='text'; };
+  $('uadd').onclick=async()=>{
+    const n=$('uName').value.trim(), u=$('uUser').value.trim().toLowerCase().replace(/\s+/g,''), pw=$('uPass').value, role=$('uRole').value;
+    if(!n||!u||pw.length<6){ toast('Rellena nombre, usuario y una clave de 6 caracteres o más.'); return; }
+    if(findUser(u)){ toast('Ese usuario ya existe.'); return; }
+    const salt=newSalt(); USERS.users.push({u,n,salt,h:await hashPw(pw,salt),role,on:true});
+    $('uName').value=$('uUser').value=$('uPass').value=''; saveUsersLocal();
+    toast(`Usuaria creada. Pásale su usuario «${u}» y su clave.`,5000);
+  };
+  $('ulist').onclick=async e=>{
+    const b=e.target.closest('button[data-a]'); if(!b) return; const x=USERS.users[+b.dataset.i];
+    if(b.dataset.a==='toggle'){ x.on=!x.on; saveUsersLocal(); }
+    if(b.dataset.a==='del'){ if(confirmBox(`¿Eliminar a ${x.n||x.u}?`)){ USERS.users.splice(+b.dataset.i,1); saveUsersLocal(); } }
+    if(b.dataset.a==='pw') openPwBox(x);
+  };
+  $('usave').onclick=exportUsers;
+  $('pwCancel').onclick=()=>$('pwBox').classList.remove('on');
+  $('pwGen').onclick=()=>{ $('pwNew').value=randPw(); $('pwNew').type='text'; };
+  $('pwOk').onclick=async()=>{
+    const x=PW_TARGET, pw=$('pwNew').value; if(pw.length<6){ toast('La clave debe tener 6 caracteres o más.'); return; }
+    x.salt=newSalt(); x.h=await hashPw(pw,x.salt); delete x.temp; $('pwBox').classList.remove('on'); saveUsersLocal();
+    if(x.u===ME.u){ lsSet(AUTH_KEY,{u:x.u,h:x.h,t:Date.now()}); ME=x; }
+    toast('Clave cambiada.');
+  };
+}
+let PW_TARGET=null;
+function openPwBox(x){ PW_TARGET=x; $('pwWho').textContent=x.n||x.u; $('pwNew').value=''; $('pwNew').type='password'; $('pwBox').classList.add('on'); }
+function confirmBox(msg){ return window.confirm ? window.confirm(msg) : true; }
+async function exportUsers(){
+  const data=JSON.stringify(USERS,null,1), file=new File([data],'users.json',{type:'application/json'});
+  try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'users.json'}); USERS_DIRTY=false; renderAdmin(); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download='users.json'; document.body.appendChild(a); a.click(); a.remove();
+  USERS_DIRTY=false; renderAdmin();
+}
+
+/* =========================================================
+   VOICE: say the topic and the app builds the sheet
+   ========================================================= */
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[º°ª]/g,'').replace(/[^a-z0-9ñ/ ]+/g,' ').replace(/\s+/g,' ').trim();
+function buildVoiceIndex(){
+  const I=[]; const add=(mode,topic,keys,kind='topic')=>keys.forEach(k=>I.push({k:norm(k),mode,topic,kind}));
+  // English grammar
+  add('gram','ps',['presente simple','present simple']); add('gram','pc',['presente continuo','present continuous','presente progresivo']);
+  add('gram','pas',['pasado simple','past simple']); add('gram','pac',['pasado continuo','past continuous']);
+  add('gram','pp',['presente perfecto','present perfect']); add('gram','ppc',['presente perfecto continuo','present perfect continuous']);
+  add('gram','wil',['will','futuro con will']); add('gram','gon',['going to','futuro con going to']);
+  add('gram','cu',['contables','incontables','countable','uncountable','some any','much many']);
+  add('gram','c0',['condicional cero','zero conditional','condicional 0']); add('gram','c1',['primer condicional','first conditional','condicional 1']); add('gram','c2',['segundo condicional','second conditional','condicional 2']);
+  I.push({k:'condicionales',mode:'gram',topic:['c0','c1','c2'],kind:'topic'}); I.push({k:'conditionals',mode:'gram',topic:['c0','c1','c2'],kind:'topic'});
+  I.push({k:'futuro',mode:'gram',topic:['wil','gon'],kind:'topic'});
+  // vocabulary
+  VTOPICS.forEach(t=>add('vocab',t.id,[t.en,t.es]));
+  add('vocab','wild',['animales salvajes','animales de la selva']); add('vocab','pets',['mascotas','animales de granja','granja']); add('vocab','fruit',['frutas','verduras','fruta']); add('vocab','food',['comida','bebidas']); add('vocab','clothes',['ropa']);
+  add('vocab','colours',['colores']); add('vocab','school',['material escolar','objetos de clase']); add('vocab','weather',['el tiempo atmosferico','tiempo atmosferico','meteorologia']); add('vocab','sports',['deportes','aficiones']); add('vocab','jobs',['profesiones','trabajos']); add('vocab','town',['la ciudad','lugares']); add('vocab','transport',['transportes','medios de transporte']); add('vocab','feelings',['sentimientos','emociones']); add('vocab','toys',['juguetes']); add('vocab','house',['la casa','partes de la casa']); add('vocab','days',['dias de la semana']); add('vocab','months',['meses','estaciones']);
+  add('vocab','num20',['numeros del 1 al 20','numeros hasta 20']); add('vocab','num100',['numeros hasta 100','numeros hasta el 100']); add('vocab','ordinals',['ordinales']);
+  // science
+  SCTOPICS.forEach(t=>add('sci',t.id,[t.en,t.es]));
+  add('sci','living',['seres vivos','ser vivo']); add('sci','animals',['vertebrados','invertebrados','animales vertebrados','mamiferos']); add('sci','body',['cuerpo humano','esqueleto','huesos','musculos']); add('sci','senses',['sentidos','cinco sentidos']);
+  add('sci','health',['salud','habitos saludables']); add('sci','ecosystems',['ecosistema','ecosistemas','cadena alimentaria']); add('sci','matter',['materia','estados de la materia','materiales']); add('sci','energy',['energia','energias renovables']);
+  add('sci','forces',['fuerzas','maquinas','maquinas simples']);
+  SOC.forEach(t=>add('soc',t.id,[t.en,t.es])); add('soc','soc_prehist',['prehistoria','paleolitico','neolitico']); add('soc','soc_antigua',['romanos','edad antigua','hispania','iberos']); add('soc','soc_media',['edad media','al andalus','reconquista','visigodos']); add('soc','soc_moderna',['edad moderna','reyes catolicos','descubrimiento de america','austrias','borbones','siglo de oro']); add('soc','soc_contemp',['edad contemporanea','guerra civil','transicion','la pepa']); add('soc','soc_geo',['geografia de espana','rios de espana','comunidades autonomas','relieve de espana']); add('soc','soc_ciud',['ciudadania','ayuntamiento','convivencia','derechos y deberes']); add('soc','soc_const',['constitucion','constitucion espanola','poderes del estado']); add('sci','space',['sistema solar','planetas','universo']); add('sci','landscapes',['paisajes','ciclo del agua','relieve']); add('sci','andalucia',['andalucia']);
+  // maths
+  MTOPICS.forEach(t=>add('math',t.id,[t.es]));
+  add('math','m_sumas',['sumas','sumar']); add('math','m_restas',['restas','restar']); add('math','m_mult',['multiplicaciones','multiplicar']); add('math','m_div',['divisiones','dividir']); add('math','m_tablas',['tablas','tablas de multiplicar']); add('math','m_frac',['fracciones']); add('math','m_dec',['decimales']); add('math','m_romanos',['romanos','numeros romanos']); add('math','m_medidas',['medidas','unidades de medida','longitud','masa','capacidad']); add('math','m_porc',['porcentajes','tanto por ciento']); add('math','m_problemas',['problemas']); add('math','m_mental',['calculo mental']); add('math','m_redondeo',['redondear','redondeo']);
+  // lengua
+  LTOPICS.forEach(t=>add('len',t.id,[t.es]));
+  add('len','l_bv',['b y v','la b y la v','b v']); add('len','l_gj',['g y j','la g y la j']); add('len','l_h',['la h','palabras con h']); add('len','l_lly',['ll y y','la ll y la y']); add('len','l_rr',['r y rr','la r y la rr']);
+  add('len','l_may',['mayusculas']); add('len','l_acc',['agudas','llanas','esdrujulas','acentuacion']); add('len','l_tilde',['tildes','acentos']); add('len','l_dict',['dictado']);
+  add('len','l_tipos',['sustantivos','adjetivos','clases de palabras']); add('len','l_gn',['genero y numero','masculino y femenino','singular y plural']); add('len','l_det',['determinantes','articulos']); add('len','l_pron',['pronombres']);
+  add('len','l_verbo',['el verbo','tiempos verbales','conjugar']); add('len','l_conj',['conjugacion']); add('len','l_suj',['sujeto','predicado','sujeto y predicado']);
+  add('len','l_sin',['sinonimos']); add('len','l_ant',['antonimos','contrarios']); add('len','l_fam',['familias de palabras']); add('len','l_afij',['prefijos','sufijos']); add('len','l_comp',['palabras compuestas']); add('len','l_alfa',['orden alfabetico']);
+  add('len','l_read',['comprension lectora','lectura','comprension']); add('len','l_write',['redaccion','escritura','escribir un cuento','expresion escrita']);
+  // french
+  Object.entries(FRG_TOPICS).forEach(([id,t])=>add('frg',id,[t.en]));
+  add('frg','fr_etre',['verbo etre','etre']); add('frg','fr_avoir',['verbo avoir','avoir']); add('frg','fr_er',['verbos en er']); add('frg','fr_aller',['verbo aller','aller']); add('frg','fr_neg',['negacion en frances']);
+  FRTOPICS.forEach(t=>add('frv',t.id,[t.en]));
+  // B1 & PT
+  ['b1','cambridge','preliminary','pet'].forEach(k=>I.push({k,mode:'b1',topic:null,kind:'subject'}));
+  ['pt','pedagogia terapeutica','silabas','atencion','grafomotricidad','lectoescritura'].forEach(k=>I.push({k:norm(k),mode:'pt',topic:null,kind:'subject'}));
+  return I.sort((a,b)=>b.k.length-a.k.length);
+}
+let VOICE_INDEX=null;
+const SUBJ_WORDS = [['soc',['sociales','ciencias sociales','historia','social science']],['sci',['science','ciencias','naturales','natural science']],['math',['matematicas','mates']],['len',['lengua','castellano']],['fr',['frances','francais','french']],['vocab',['vocabulario','vocabulary','palabras en ingles']],['gram',['gramatica','grammar']],['b1',['b1','cambridge']],['pt',['pt','pedagogia terapeutica']]];
+const LEVEL_WORDS = {1:['primero','primer','1 de primaria','1 primaria'],2:['segundo','2 de primaria','2 primaria'],3:['tercero','tercer','3 de primaria','3 primaria'],4:['cuarto','4 de primaria','4 primaria'],5:['quinto','5 de primaria','5 primaria'],6:['sexto','6 de primaria','6 primaria']};
+function parseRequest(text){
+  if(!VOICE_INDEX) VOICE_INDEX=buildVoiceIndex();
+  let t=' '+norm(text)+' ';
+  const has = k => t.includes(' '+k+' ');
+  const subj = (SUBJ_WORDS.find(([m,ws])=>ws.some(w=>has(norm(w))))||[])[0] || null;
+  const isFr = subj==='fr' || has('frances') || has('francais');
+  const found=[];
+  for(const e of VOICE_INDEX){
+    if(has(e.k)){ found.push(e); t=t.replace(' '+e.k+' ',' · '); }
+  }
+  let level=null;
+  for(const [lv,ws] of Object.entries(LEVEL_WORDS)) if(ws.some(w=>has(norm(w)))) { level=+lv; break; }
+  const m=t.match(/ ([1-6]) (de )?primaria /)||t.match(/ ([1-6]) /); if(!level&&m) level=+m[1];
+  // choose mode
+  let cand=found;
+  if(isFr) cand=found.filter(e=>e.mode==='frg'||e.mode==='frv').concat(found.filter(e=>e.mode==='vocab').map(e=>({...e,mode:'frv',topic:(FRTOPICS.find(f=>norm(f.es)===norm((VT[e.topic]||{}).es||''))||{}).id})).filter(e=>e.topic));
+  else if(subj==='sci') cand=found.filter(e=>e.mode==='sci');
+  else if(subj==='soc') cand=found.filter(e=>e.mode==='soc');
+  else if(subj==='math') cand=found.filter(e=>e.mode==='math');
+  else if(subj==='len') cand=found.filter(e=>e.mode==='len');
+  else if(subj==='vocab') cand=found.filter(e=>e.mode==='vocab');
+  else if(subj==='gram') cand=found.filter(e=>e.mode==='gram');
+  if(!cand.length && found.length) cand=found;
+  const subjOnly = cand.find(e=>e.kind==='subject');
+  let mode = subjOnly ? subjOnly.mode : cand.length ? cand[0].mode : ({b1:'b1',pt:'pt',sci:'sci',math:'math',len:'len',vocab:'vocab',gram:'gram',fr:'frv'}[subj]||null);
+  // prefer the mode with most matches
+  if(cand.length){ const cnt={}; cand.forEach(e=>cnt[e.mode]=(cnt[e.mode]||0)+1); const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0]; if(!subjOnly) mode=best; }
+  const topics=[...new Set(cand.filter(e=>e.mode===mode&&e.topic).flatMap(e=>Array.isArray(e.topic)?e.topic:[e.topic]))];
+  const acts={sopa:has('sopa de letras'),cruci:has('crucigrama'),dictado:has('dictado')};
+  const adapt = has('dislexia')?'dys': (t.includes('dificultad')?'da': t.includes('altas capacidades')?'ac':null);
+  const versions = t.includes(' dos versiones ')||t.includes(' examen ')?2: t.includes(' tres versiones ')?3:null;
+  return {mode,topics,level,acts,adapt,versions};
+}
+let LAST_REQ='';
+function applyRequest(req){
+  if(!req.mode){ toast('No he encontrado ese tema. Prueba, por ejemplo: «fracciones para quinto» o «present simple y present continuous».',6000); return false; }
+  setMode(req.mode);
+  const setLv=(id)=>{ if(req.level&&$(id)) $(id).value=String(req.level); };
+  const pick=(sel,ids)=>{ if(!ids.length) return; document.querySelectorAll(sel).forEach(c=>c.checked=ids.includes(c.value)); };
+  if(req.mode==='gram'){ document.querySelectorAll('#tenses input, #topics input').forEach(c=>c.checked=req.topics.includes(c.value)); }
+  if(req.mode==='vocab'){ setLv('vLevel'); if(req.topics.length){ $('vAll').checked=true; pick('#vtopics input',req.topics); } if(req.acts.sopa) document.querySelector('[data-vact="vsearch"]').checked=true; if(req.acts.cruci) document.querySelector('[data-vact="vcross"]').checked=true; }
+  if(req.mode==='sci'){ setLv('sLevel'); if(req.topics.length){ $('sAll').checked=true; pick('#stopics input',req.topics); } if(req.acts.cruci) document.querySelector('[data-sact="vcross"]').checked=true; if(req.acts.sopa) document.querySelector('[data-sact="vsearch"]').checked=true; }
+  if(req.mode==='soc'){ setLv('socLevel'); if(req.topics.length){ $('socAll').checked=true; pick('#soctopics input',req.topics); } if(/ en ingles | in english /.test(' '+norm(LAST_REQ)+' ')) $('socLang').value='en'; }
+  if(req.mode==='math'){ setLv('mLevel'); if(req.topics.length) document.querySelectorAll('#mlist .act-row input[type=checkbox]').forEach(c=>{ const id=c.dataset.key.slice(3); c.checked=req.topics.includes(id); }); }
+  if(req.mode==='len'){ setLv('lLevel'); const ids=req.topics.concat(req.acts.dictado?['l_dict']:[]); if(ids.length) document.querySelectorAll('#llist .act-row input[type=checkbox]').forEach(c=>{ const id=c.dataset.key.slice(3); c.checked=ids.includes(id); }); }
+  if(req.mode==='frg'){ if(req.topics.length) document.querySelectorAll('#frgPanel .grid-opts input').forEach(c=>c.checked=req.topics.includes(c.value)); }
+  if(req.mode==='frv'){ if(req.topics.length) document.querySelectorAll('#frvPanel .grid-opts input').forEach(c=>c.checked=req.topics.includes(c.value)); }
+  if(req.adapt) $('adapt').value=req.adapt;
+  if(req.versions) $('versions').value=String(req.versions);
+  $('seed').value=Math.floor(Math.random()*90000)+10000;
+  titleEdited=false; render();
+  const names = req.topics.map(t=>(SOCT[t]&&SOCT[t].es)||(NAMES[t]&&NAMES[t].en)||(VT[t]&&VT[t].en)||(SCT[t]&&SCT[t].en)||(MT[t]&&MT[t].es)||(LT[t]&&LT[t].es)||(FRT[t]&&FRT[t].en)||t);
+  toast('✓ Ficha creada'+(names.length?': '+names.slice(0,3).join(', '):'')+(req.level?' · '+req.level+'.º':''),4500);
+  if(window.innerWidth<900) setTimeout(()=>$('preview').scrollIntoView({behavior:'smooth'}),300);
+  return true;
+}
+function initVoice(){
+  const go=()=>{ const v=$('vcText').value.trim(); if(!v){ toast('Di o escribe el tema de la ficha.'); return; } LAST_REQ=v; applyRequest(parseRequest(v)); };
+  $('vcGo').onclick=go;
+  $('vcText').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  $('vcMic').onclick=()=>{
+    if(!SR){ $('vcText').focus(); toast('Pulsa el micrófono 🎤 del teclado para dictar el tema.',5000); return; }
+    try{
+      const r=new SR(); r.lang='es-ES'; r.interimResults=true; r.maxAlternatives=1;
+      $('vcMic').classList.add('rec'); $('vcText').placeholder='Te escucho…';
+      r.onresult=e=>{ let s=''; for(const res of e.results) s+=res[0].transcript; $('vcText').value=s; };
+      r.onerror=()=>{ $('vcMic').classList.remove('rec'); toast('No he podido escucharte. Puedes usar el micrófono del teclado.',5000); };
+      r.onend=()=>{ $('vcMic').classList.remove('rec'); $('vcText').placeholder='Ej.: fracciones para quinto'; if($('vcText').value.trim()) go(); };
+      r.start();
+    }catch(e){ $('vcMic').classList.remove('rec'); $('vcText').focus(); toast('Pulsa el micrófono 🎤 del teclado para dictar el tema.',5000); }
+  };
+}
+
 buildDynPanels(); buildVocabUI(); buildSciUI();
 loadSettings();
 setMode($('mode').value||'gram');
 $('dynPanels').addEventListener('change',e=>{ render(); });
 try{ titleEdited=!!JSON.parse(localStorage.getItem(STORE)||'{}').__titleEdited; }catch(e){}
 document.querySelectorAll('#vocabPanel input, #vocabPanel select, #sciPanel input, #sciPanel select').forEach(el=>el.addEventListener('change',render));
-initPdfHelp(); fitPreview(); render();
+initPdfHelp(); initVoice(); initAdmin(); initHist(); initMine(); initAuth(); fitPreview(); render();
 
 </script>
 </body>

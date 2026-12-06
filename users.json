@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "users": [
+  {
+   "u": "admin",
+   "n": "Administradora",
+   "salt": "9e000130978dc8728571f8aef3d9ec8f",
+   "h": "6e50826c7b03d4bd57fd8980cc68ebeb3ebb512d205e355856847220726feb02",
+   "role": "admin",
+   "on": true,
+   "temp": true
+  }
+ ]
+}
