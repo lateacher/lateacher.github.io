@@ -736,12 +736,13 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 10</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
   <p class="lsub"><b>Primera vez.</b> Este será tu código de administradora. Apúntalo en un lugar seguro.</p>
-  <div class="bigcode" id="lgSCode"></div>
-  <button type="button" class="linkbtn" id="lgSCopy">Copiar código</button>
+  <input type="text" id="lgSCode" class="codein" inputmode="numeric" maxlength="7" autocomplete="off">
+  <p class="lnote">Puedes dejar este o escribir otro de 6 números.</p>
   <input type="text" id="lgSName" placeholder="Tu nombre">
   <div class="lerr" id="lgSErr"></div>
   <button type="button" class="btn primary" id="lgSGo">Crear y entrar</button>
@@ -3622,7 +3623,7 @@ function fbView(v,msg){
   $(v).style.display='';
   if(v==='lgCodeForm') $('lgCErr').textContent=msg||'';
   if(v==='lgPending') $('lgPendMsg').textContent=msg||'';
-  if(v==='lgSetup'){ $('lgSCode').textContent=fmtCode(FB.setupCode=FB.setupCode||newCode()); $('lgSErr').textContent=msg||''; }
+  if(v==='lgSetup'){ if(!$('lgSCode').value) $('lgSCode').value=FB.setupCode=FB.setupCode||newCode(); $('lgSErr').textContent=msg||''; }
 }
 async function fbCheckAccess(user){
   let snap; try{ snap=await FB.db.collection('users').doc(user.uid).get(); }catch(e){
@@ -3639,7 +3640,7 @@ async function initFbAuth(){
   fbView('lgCodeForm','');
   try{ await loadFirebase(); }catch(e){
     const c=lsGet(FB_CACHE); if(c){ enterApp({u:c.uid,n:c.n,role:c.role}); toast('Sin conexión: usando tu último acceso.',4000); return; }
-    $('lgCErr').textContent='Necesitas internet para entrar la primera vez.'; return; }
+    $('lgCErr').textContent='No se ha podido cargar Firebase ('+((e&&e.message)||e)+'). Revisa la conexión y vuelve a abrir la app.'; return; }
   const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
   FB = {app, auth:firebase.auth(), db:firebase.firestore()};
   try{ FB.db.enablePersistence && FB.db.enablePersistence().catch(()=>{}); }catch(e){}
@@ -3649,14 +3650,14 @@ async function initFbAuth(){
     if(code.length!==6){ $('lgCErr').textContent='El código tiene 6 números.'; return; }
     $('lgCErr').textContent='Comprobando…';
     try{ await FB.auth.signInWithEmailAndPassword(codeEmail(code),codePw(code)); $('lgCode').value=''; }catch(err){ $('lgCErr').textContent=fbErr(err); } };
-  $('lgSGo').onclick=async()=>{ const name=$('lgSName').value.trim()||'Administradora', code=FB.setupCode;
+  $('lgSGo').onclick=async()=>{ const name=$('lgSName').value.trim()||'Administradora', code=$('lgSCode').value.replace(/\D/g,'');
+    if(code.length!==6){ $('lgSErr').textContent='El código tiene que tener 6 números.'; return; }
     $('lgSErr').textContent='Creando…';
     try{ const cred=await FB.auth.createUserWithEmailAndPassword(codeEmail(code),codePw(code)); const uid=(cred&&cred.user&&cred.user.uid)||FB.auth.currentUser.uid;
       await FB.db.collection('users').doc(uid).set({name,role:'admin',status:'active',code,created:Date.now()});
       await FB.db.collection('meta').doc('setup').set({done:true,at:Date.now()});
       setupDone=true; fbCheckAccess(FB.auth.currentUser);
     }catch(err){ $('lgSErr').textContent=fbErr(err)+' Revisa los pasos de Firebase.'; } };
-  $('lgSCopy').onclick=()=>copyText(FB.setupCode);
   $('logoutBtn').onclick=()=>{ localStorage.removeItem(FB_CACHE); FB.auth.signOut(); };
   $('adminBtn').onclick=openFbAdmin;
 }
@@ -3672,20 +3673,20 @@ async function fbLoadUsers(){ const q=await FB.db.collection('users').get(); FB_
 function renderFbAdmin(){
   $('ulist').innerHTML = FB_USERS.map((x,i)=>`<div class="urow ${x.status==='blocked'?'off':''}">
      <div class="uinfo"><b>${esc(x.name||'Sin nombre')}</b><span>${x.role==='admin'?'Administradora':'Profe'} · <em class="st ${x.status==='active'?'approved':'blocked'}">${x.status==='active'?'Puede entrar':'Bloqueada'}</em>${x.code?` · código ${fmtCode(x.code)}`:''}</span></div>
-     <div class="uact">${x.id===ME.u?'<span class="ume">Tú</span>':`
+     <div class="uact">${x.id===ME.u?`<span class="ume">Tú</span><button class="pill" data-i="${i}" data-a="mycode">Cambiar mi código</button>`:`
        <button class="pill ${x.status==='active'?'no':'ok'}" data-i="${i}" data-a="toggle">${x.status==='active'?'Bloquear':'Desbloquear'}</button>
        ${x.code?`<button class="pill" data-i="${i}" data-a="share">Enviar código</button>`:''}
        <button class="pill" data-i="${i}" data-a="newcode">Nuevo código</button>
        <button class="pill" data-i="${i}" data-a="role">${x.role==='admin'?'Quitar admin':'Hacer admin'}</button>
        <button class="pill danger" data-i="${i}" data-a="del">Eliminar</button>`}</div></div>`).join('') || '<p class="note">Todavía no hay nadie más.</p>';
 }
-async function fbCreateAccount(name,role){
+async function fbCreateAccount(name,role,fixed){
   for(let t=0;t<4;t++){
-    const code=newCode();
+    const code=fixed||newCode();
     const sec = (firebase.apps||[]).find(a=>a&&a.name==='lt-sec') || firebase.initializeApp(FIREBASE_CONFIG,'lt-sec');
     try{ const cred=await sec.auth().createUserWithEmailAndPassword(codeEmail(code),codePw(code)); const uid=(cred&&cred.user&&cred.user.uid)||sec.auth().currentUser.uid; await sec.auth().signOut();
       await FB.db.collection('users').doc(uid).set({name,role,status:'active',code,created:Date.now()}); return code;
-    }catch(e){ if(e&&e.code==='auth/email-already-in-use') continue; throw e; }
+    }catch(e){ if(e&&e.code==='auth/email-already-in-use'){ if(fixed){ const x=new Error('taken'); x.code='taken'; throw x; } continue; } throw e; }
   }
   throw new Error('no-code');
 }
@@ -3704,10 +3705,24 @@ async function openFbAdmin(){
       if(b.dataset.a==='toggle') await ref.update({status:x.status==='active'?'blocked':'active'});
       if(b.dataset.a==='role') await ref.update({role:x.role==='admin'?'teacher':'admin'});
       if(b.dataset.a==='share'){ shareCode(x.name,x.code); return; }
+      if(b.dataset.a==='mycode'){ await changeMyCode(x); return; }
       if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role); await ref.delete(); showNewCode(x.name,code); }
       if(b.dataset.a==='del'){ if(!confirmBox(`¿Eliminar a ${x.name}? Su código dejará de funcionar.`)) return; await ref.delete(); }
       await fbLoadUsers(); renderFbAdmin();
     }catch(err){ toast('No se ha podido guardar el cambio.'); } };
+}
+async function changeMyCode(x){
+  const v=window.prompt('Escribe tu nuevo código (6 números):','');
+  if(v==null) return; const code=v.replace(/\D/g,'');
+  if(code.length!==6){ toast('El código tiene que tener 6 números.'); return; }
+  if(code===x.code){ toast('Ese ya es tu código.'); return; }
+  try{
+    await fbCreateAccount(x.name,x.role,code);
+    await FB.auth.signInWithEmailAndPassword(codeEmail(code),codePw(code));
+    await FB.db.collection('users').doc(x.id).delete();
+    $('adminModal').classList.remove('on');
+    toast('Listo. Tu nuevo código es '+fmtCode(code)+'. El antiguo ya no funciona.',6000);
+  }catch(e){ toast(e&&e.code==='taken'?'Ese código ya lo tiene otra persona. Prueba con otro.':'No se ha podido cambiar el código. Revisa la conexión.',5000); }
 }
 function showNewCode(name,code){
   $('fbNewCode').style.display=''; $('fbNCName').textContent=name; $('fbNCCode').textContent=fmtCode(code);
