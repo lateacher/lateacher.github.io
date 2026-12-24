@@ -621,6 +621,59 @@ body.family .app,body.family .mbar,body.family .fab{display:none !important}
 #fmKey .page{box-shadow:0 1px 4px rgba(0,0,0,.08)}
 @media print{ .reader,.board,.claustro,.family-v{display:none !important} }
 
+
+/* ===== Apple.com look (v12) ===== */
+:root{--sysd:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{padding-top:44px;background:#fff}
+.userbar{position:fixed;top:0;left:0;right:0;z-index:60;height:44px;margin:0 !important;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);box-sizing:content-box;display:flex;align-items:center;gap:20px;background:rgba(250,250,252,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);font-family:var(--sys);font-size:12px;letter-spacing:-.01em;color:#1d1d1f}
+.userbar span{flex:none}
+.userbar .gn-brand{font-weight:600;font-size:14px;letter-spacing:-.02em;margin-right:auto;color:#1d1d1f}
+.userbar .gn-me{color:#6e6e73;font-size:12px}
+.userbar .gn-me b{font-weight:400}
+.userbar .linkbtn{font-size:12px;color:#1d1d1f;opacity:.88;padding:0;text-decoration:none;font-weight:400}
+.userbar .linkbtn:hover{opacity:1;color:var(--blue)}
+.clbadge{top:-9px;right:-12px}
+body:not(.authed) .userbar{display:none}
+.controls{padding-top:28px !important;border-right:1px solid #f0f0f2}
+.controls h1.brand{justify-content:center;margin:18px 0 4px !important}
+.controls .sub{text-align:center;font-size:21px !important;font-weight:400 !important;color:#1d1d1f !important;letter-spacing:.004em;margin:6px 0 26px !important}
+.controls .sub::after{content:"";display:block}
+/* hero tile: dark like an Apple product tile */
+.voice{background:#000 !important;color:#f5f5f7;border-radius:28px !important;padding:34px 22px 26px !important;text-align:center;margin:0 0 44px !important}
+.voice .vc-h{font-family:var(--sysd);font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:#f5f5f7;margin-bottom:6px}
+.voice .vc-h::after{content:"Di el tema y la ficha está lista.";display:block;font-size:17px;font-weight:400;letter-spacing:-.01em;color:#a1a1a6;margin-top:8px}
+.voice .vc-row{margin-top:20px}
+.voice input#vcText{background:#1d1d1f;color:#f5f5f7;border-color:#424245}
+.voice input#vcText::placeholder{color:#86868b}
+.voice .mic{background:#f5f5f7 !important;color:#000 !important}
+.voice .vc-go{background:var(--blue) !important;color:#fff !important;border-radius:980px}
+.voice .vc-ex{color:#86868b !important;font-size:13px;margin-top:14px}
+/* section headings, Apple two-tone */
+.step-h{text-align:center;font-family:var(--sysd);font-size:32px !important;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:8px 0 22px !important}
+.step-h span{display:block;font-weight:600}
+/* subject tiles */
+.subjects{gap:12px !important}
+.subjects button{align-items:center;text-align:center;background:#f5f5f7;border-radius:22px !important;padding:24px 12px 20px !important;min-height:112px;justify-content:center}
+.subjects button .si{display:none}
+.subjects button b{font-family:var(--sysd);font-size:21px !important;font-weight:600;letter-spacing:-.02em}
+.subjects button small{font-size:13px !important;color:#6e6e73;margin-top:4px}
+.subjects button.on{background:#fff;box-shadow:0 0 0 2px var(--blue),0 8px 24px rgba(0,0,0,.06)}
+.subjects button.on b::after{content:"Seleccionada";display:block;font-family:var(--sys);font-size:12px;font-weight:400;letter-spacing:0;color:var(--blue);margin-top:6px}
+.modes{justify-content:center}
+.box h2{font-family:var(--sysd);font-size:21px !important;letter-spacing:-.02em}
+.btn{border-radius:980px !important}
+.btn.primary{font-size:17px;padding:14px 22px}
+.controls::after{content:"La Teacher App · Hecha para las profes de primaria.";display:block;margin:30px -26px -40px;padding:18px 26px calc(22px + env(safe-area-inset-bottom));background:#f5f5f7;color:#86868b;font-size:12px;border-top:1px solid #e8e8ed;text-align:center}
+@media screen and (max-width:900px){
+  .userbar{gap:16px}
+  .userbar .gn-me{display:none}
+  .step-h{font-size:28px !important}
+  .voice .vc-h{font-size:28px}
+  .controls::after{margin:30px -20px 0}
+}
+.fab{top:calc(58px + env(safe-area-inset-top)) !important}
+@media print{ body{padding-top:0} .userbar{display:none !important} }
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -642,8 +695,8 @@ body.family .app,body.family .mbar,body.family .fab{display:none !important}
 <div class="app">
 <aside class="controls">
   <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
-  <p class="sub">Tus fichas, listas en segundos ✦</p>
-  <div class="userbar"><span>👤 <b id="meName"></b></span><button id="clBtn" class="linkbtn clb" style="display:none">💬 Claustro<span class="clbadge" id="clBadge" style="display:none"></span></button><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
+  <p class="sub">Tus fichas, listas en segundos.</p>
+  <div class="userbar"><span class="gn-brand">La Teacher App</span><span class="gn-me"><b id="meName"></b></span><button id="clBtn" class="linkbtn clb" style="display:none">Claustro<span class="clbadge" id="clBadge" style="display:none"></span></button><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
   <div class="voice">
     <div class="vc-h">Dime qué ficha quieres</div>
     <div class="vc-row"><button id="vcMic" class="mic" aria-label="Hablar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input type="text" id="vcText" placeholder="Ej.: fracciones para quinto" autocomplete="off"><button id="vcGo" class="vc-go">Crear</button></div>
@@ -786,8 +839,8 @@ body.family .app,body.family .mbar,body.family .fab{display:none !important}
   </div>
 
   <button class="btn primary" id="print">Guardar o enviar PDF</button>
-  <button class="btn secondary" id="favBtn">☆ Guardar en favoritas</button>
-  <button class="btn secondary" id="boardBtn">📺 Mostrar en la pizarra digital</button>
+  <button class="btn secondary" id="favBtn">Guardar en favoritas</button>
+  <button class="btn secondary" id="boardBtn">Mostrar en la pizarra digital</button>
     <p class="note" style="margin-top:8px">Si activas «Editar el texto», puedes tocar cualquier frase de la ficha para cambiarla antes de descargar (los cambios se pierden si tocas otra opción). La app recuerda tus últimas opciones.</p>
 </aside>
 
@@ -813,7 +866,7 @@ body.family .app,body.family .mbar,body.family .fab{display:none !important}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 11</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 12</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -5160,7 +5213,7 @@ function dictPanelHTML(){
       <div class="field" id="dNBox" style="margin-top:8px"><span>Número de frases</span><input type="number" id="dN" min="3" max="12" value="6"></div>`)}
     ${box('Tu propio texto','Opcional: si escribes aquí, se usa este.',`<textarea id="dCustom" placeholder="Pega o escribe el texto del dictado…"></textarea>`)}
     ${box('Lectura en voz alta','',`<div class="grid2"><div class="field"><span>Velocidad</span><select id="dRate"><option value="0.7">Lenta</option><option value="0.85" selected>Normal</option><option value="1">Rápida</option></select></div><div class="field"><span>&nbsp;</span><label class="chk" style="margin:0"><input type="checkbox" id="dPunct" checked> Decir los signos</label></div></div>
-      <button class="btn primary" id="dPlay" type="button" style="margin-top:6px">🔊 Leer el dictado</button>
+      <button class="btn primary" id="dPlay" type="button" style="margin-top:6px">Leer el dictado</button>
       <p class="note">Lee cada frase entera, luego a trozos despacio y otra vez entera. Funciona sin internet con la voz del iPhone.</p>`)}
     ${box('Hoja','',`<label class="chk"><input type="checkbox" id="dCheck" checked> Lista para revisar al final</label><label class="chk"><input type="checkbox" id="dWords" checked> Marcar en negrita las palabras de la norma (soluciones)</label><div class="warn" id="dWarn"></div>`)}
   </div>`;
