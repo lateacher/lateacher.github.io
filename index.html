@@ -638,16 +638,6 @@ body:not(.authed) .userbar{display:none}
 .controls h1.brand{justify-content:center;margin:18px 0 4px !important}
 .controls .sub{text-align:center;font-size:21px !important;font-weight:400 !important;color:#1d1d1f !important;letter-spacing:.004em;margin:6px 0 26px !important}
 .controls .sub::after{content:"";display:block}
-/* hero tile: dark like an Apple product tile */
-.voice{background:#000 !important;color:#f5f5f7;border-radius:28px !important;padding:34px 22px 26px !important;text-align:center;margin:0 0 44px !important}
-.voice .vc-h{font-family:var(--sysd);font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:#f5f5f7;margin-bottom:6px}
-.voice .vc-h::after{content:"Di el tema y la ficha está lista.";display:block;font-size:17px;font-weight:400;letter-spacing:-.01em;color:#a1a1a6;margin-top:8px}
-.voice .vc-row{margin-top:20px}
-.voice input#vcText{background:#1d1d1f;color:#f5f5f7;border-color:#424245}
-.voice input#vcText::placeholder{color:#86868b}
-.voice .mic{background:#f5f5f7 !important;color:#000 !important}
-.voice .vc-go{background:var(--blue) !important;color:#fff !important;border-radius:980px}
-.voice .vc-ex{color:#86868b !important;font-size:13px;margin-top:14px}
 /* section headings, Apple two-tone */
 .step-h{text-align:center;font-family:var(--sysd);font-size:32px !important;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:8px 0 22px !important}
 .step-h span{display:block;font-weight:600}
@@ -866,7 +856,7 @@ body:not(.authed) .userbar{display:none}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 12</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 13</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -877,6 +867,17 @@ body:not(.authed) .userbar{display:none}
   <div class="lerr" id="lgSErr"></div>
   <button type="button" class="btn primary" id="lgSGo">Crear y entrar</button>
 </div>
+<div class="lcard" id="lgInvite" style="display:none">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <p class="lsub" id="lgIMsg">Te han invitado a probar la app. Escribe tu nombre para entrar.</p>
+  <div id="lgIForm"><input type="text" id="lgIName" placeholder="Tu nombre (p. ej. Carmen López)" autocomplete="name">
+  <div class="lerr" id="lgIErr"></div>
+  <button type="button" class="btn primary" id="lgIGo">Entrar</button></div>
+  <div id="lgIDone" style="display:none"><p class="lsub">Este es tu código para entrar. <b>Apúntalo</b>: con él entras desde cualquier móvil.</p>
+  <div class="bigcode" id="lgICode"></div>
+  <button type="button" class="linkbtn" id="lgICopy">Copiar código</button>
+  <button type="button" class="btn primary" id="lgIStart">Empezar</button></div>
+</div>
 <div class="lcard" id="lgPending" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
   <p class="lsub" id="lgPendMsg"></p>
@@ -884,8 +885,14 @@ body:not(.authed) .userbar{display:none}
 <div class="modal" id="adminModal"><div class="mcard wide">
   <div class="mhead"><h3>Usuarios</h3><button class="linkbtn" id="uclose">Cerrar</button></div>
   <div id="ulist"></div>
+  <div class="uadd" id="fbInv" style="display:none">
+    <h4>Invitar a una compañera</h4>
+    <p class="note">Le mandas un enlace por WhatsApp. Sirve <b>una sola vez</b> y caduca en 7 días: ella pone su nombre y la app le da su propio código.</p>
+    <button class="btn primary" id="fbInvite">Invitar por WhatsApp</button>
+    <div id="invList"></div>
+  </div>
   <div class="uadd" id="fbAdd" style="display:none">
-    <h4>Dar acceso a una compañera</h4>
+    <h4>Crear un código a mano</h4>
     <input type="text" id="fbName" placeholder="Nombre (p. ej. Carmen López)">
     <select id="fbRole"><option value="teacher">Profe</option><option value="admin">Administradora</option></select>
     <button class="btn secondary" id="fbCreate">Crear código</button>
@@ -3798,7 +3805,7 @@ function fbErr(e){
 }
 function fbView(v,msg){
   document.body.classList.remove('authed'); $('login').classList.add('on');
-  ['lgForm','lgCodeForm','lgSetup','lgPending'].forEach(id=>$(id).style.display='none');
+  ['lgForm','lgCodeForm','lgSetup','lgPending','lgInvite'].forEach(id=>$(id).style.display='none');
   $(v).style.display='';
   if(v==='lgCodeForm') $('lgCErr').textContent=msg||'';
   if(v==='lgPending') $('lgPendMsg').textContent=msg||'';
@@ -3846,6 +3853,58 @@ async function shareCode(name,code){
   try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   copyText(text);
 }
+
+/* ---------- invitaciones de un solo uso ---------- */
+const appBase = () => `${location.origin}${location.pathname.replace(/index\.html$/,'')}`;
+function fbInvite(){
+  const tok=newPubId()+newPubId(), now=Date.now();
+  const w=FB.db.collection('invites').doc(tok).set({by:FB.auth.currentUser.uid, byName:ME.n||'', created:now, expires:now+7*864e5, used:false});
+  const text=`¡Hola! Te invito a probar La Teacher App, para crear fichas de clase en segundos. Entra con este enlace (sirve una sola vez y caduca en 7 días): ${appBase()}?inv=${tok}`;
+  (async()=>{ try{ if(navigator.share){ await navigator.share({text}); } else { window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); } }catch(e){ if(!(e&&e.name==='AbortError')) copyText(text); } })();
+  w.then(()=>fbLoadInvites()).catch(()=>toast('No se ha podido crear la invitación. Revisa la conexión o las reglas de Firebase.',5000));
+}
+async function fbLoadInvites(){
+  try{
+    const q=await FB.db.collection('invites').get(); const now=Date.now();
+    const list=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.used&&x.expires>now).sort((a,b)=>b.created-a.created);
+    $('invList').innerHTML = list.length ? `<p class="note" style="margin-top:10px">Invitaciones sin usar:</p>`+list.map(x=>`<div class="urow"><div class="uinfo"><span>Enviada el ${new Date(x.created).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · caduca el ${new Date(x.expires).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div><div class="uact"><button class="pill danger" data-inv="${x.id}">Anular</button></div></div>`).join('') : '';
+    $('invList').querySelectorAll('[data-inv]').forEach(b=>b.onclick=async()=>{ try{ await FB.db.collection('invites').doc(b.dataset.inv).delete(); fbLoadInvites(); }catch(e){ toast('No se ha podido anular.'); } });
+  }catch(e){ $('invList').innerHTML=''; }
+}
+async function initInvite(tok){
+  document.body.classList.remove('authed'); $('login').classList.add('on');
+  ['lgForm','lgCodeForm','lgSetup','lgPending','lgInvite'].forEach(id=>$(id).style.display='none'); $('lgInvite').style.display='';
+  const fail=m=>{ $('lgIMsg').textContent=m; $('lgIForm').style.display='none'; };
+  try{ await loadFirebase(); }catch(e){ fail('Necesitas internet para abrir la invitación.'); return; }
+  const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+  FB = {app, auth:firebase.auth(), db:firebase.firestore()};
+  let inv=null; try{ const sn=await FB.db.collection('invites').doc(tok).get(); inv=sn.exists?sn.data():null; }catch(e){}
+  if(!inv){ fail('Esta invitación no existe o ya se ha anulado. Pide otra.'); return; }
+  if(inv.used){ fail('Esta invitación ya se ha usado. Si ya tienes código, entra en la app normalmente.'); return; }
+  if(inv.expires<Date.now()){ fail('Esta invitación ha caducado. Pide otra.'); return; }
+  if(inv.byName) $('lgIMsg').textContent=`${inv.byName} te ha invitado a probar la app. Escribe tu nombre para entrar.`;
+  $('lgIGo').onclick=async()=>{
+    const name=$('lgIName').value.trim(); if(!name){ $('lgIErr').textContent='Escribe tu nombre.'; return; }
+    $('lgIGo').disabled=true; $('lgIErr').textContent='Creando tu acceso…';
+    try{
+      let code=null, uid=null;
+      for(let t=0;t<5&&!uid;t++){ code=newCode(); try{ const c=await FB.auth.createUserWithEmailAndPassword(codeEmail(code),codePw(code)); uid=(c&&c.user&&c.user.uid)||FB.auth.currentUser.uid; }catch(e){ if(!(e&&e.code==='auth/email-already-in-use')) throw e; } }
+      if(!uid) throw new Error('no-code');
+      const b=FB.db.batch(), now=Date.now();
+      b.set(FB.db.collection('users').doc(uid),{name,role:'teacher',status:'active',code,created:now,invite:tok});
+      b.update(FB.db.collection('invites').doc(tok),{used:true,usedBy:uid,usedAt:now});
+      await b.commit();
+      $('lgIForm').style.display='none'; $('lgIDone').style.display=''; $('lgICode').textContent=fmtCode(code);
+      $('lgIMsg').textContent=`¡Bienvenida, ${name}!`;
+      $('lgICopy').onclick=()=>copyText(code);
+      $('lgIStart').onclick=()=>location.replace(appBase());
+    }catch(e){
+      try{ if(FB.auth.currentUser) await FB.auth.currentUser.delete(); }catch(_){}
+      try{ await FB.auth.signOut(); }catch(_){}
+      $('lgIGo').disabled=false; $('lgIErr').textContent=fbErr(e)==='No se ha podido entrar. Inténtalo de nuevo.'?'No se ha podido usar la invitación. Puede que ya esté usada o caducada.':fbErr(e);
+    }
+  };
+}
 /* ---------- admin panel (Firebase, codes) ---------- */
 let FB_USERS=[];
 async function fbLoadUsers(){ const q=await FB.db.collection('users').get(); FB_USERS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1)||(a.name||'').localeCompare(b.name||'','es')); }
@@ -3872,7 +3931,8 @@ async function fbCreateAccount(name,role,fixed){
 async function openFbAdmin(){
   $('adminModal').classList.add('on'); $('ulist').innerHTML='<p class="note">Cargando…</p>';
   document.querySelector('#adminModal .uadd').style.display='none'; $('usave').style.display='none'; $('fbAdd').style.display='';
-  $('fbNewCode').style.display='none';
+  $('fbNewCode').style.display='none'; $('fbInv').style.display='';
+  $('fbInvite').onclick=fbInvite; fbLoadInvites();
   try{ await fbLoadUsers(); renderFbAdmin(); }catch(e){ $('ulist').innerHTML='<p class="note">No se ha podido cargar la lista. Revisa la conexión o las reglas de Firebase.</p>'; }
   $('fbCreate').onclick=async()=>{ const name=$('fbName').value.trim(); if(!name){ toast('Escribe el nombre.'); return; }
     $('fbCreate').disabled=true; $('fbCreate').textContent='Creando…';
@@ -5771,7 +5831,9 @@ initReader(); initBoard(); initClaustro();
 $('dynPanels').addEventListener('click',e=>{ if(e.target.closest('#dPlay')) openReader(DICT_CUR); });
 $('dynPanels').addEventListener('input',debounce(()=>{ const a=document.activeElement; if(a&&(a.id==='dCustom'||a.id==='eNames')) render(); },700));
 const FAMILY_ID = new URLSearchParams(location.search).get('f');
+const INVITE_ID = new URLSearchParams(location.search).get('inv');
 if(FAMILY_ID && fbOn()){ initFamily(FAMILY_ID); }
+else if(INVITE_ID && fbOn()){ initVoice(); initHist(); initMine(); fitPreview(); render(); initInvite(INVITE_ID); }
 else { initPdfHelp(); initVoice(); initAdmin(); initHist(); initMine(); initAuth(); fitPreview(); render(); }
 
 </script>
