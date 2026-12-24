@@ -549,6 +549,78 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .newcode{margin-top:16px;background:#eef6ff;border-radius:16px;padding:14px}
 .newcode p{margin:0 0 8px}
 
+/* ---- new: dictados, registro, currículo, pasos, QR, pizarra, claustro, familias ---- */
+.items.dictl li{margin-bottom:6px}
+.items.ckl{list-style:none;padding-left:0}
+.items.ckl li{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ckbox{display:inline-block;width:16px;height:16px;border:1.6px solid #1d1d1f;border-radius:4px;flex:none}
+.dtext{line-height:1.7}
+.stp{display:block;font-size:.82em;color:#555;margin-top:2px;line-height:1.35}
+.divop .stp,.colop .stp{letter-spacing:0;font-family:var(--sys,sans-serif);flex-basis:100%;font-size:9.5pt;text-align:left;white-space:normal;margin-top:6px}
+.sec.cur{border-top:1.5px dashed #bbb;margin-top:14px;padding-top:8px;font-size:10pt}
+.sec.cur p{margin:4px 0}.sec.cur .ce{display:block}
+.qrbox{float:right;display:flex;align-items:center;gap:6px;font-size:8pt;color:#555;max-width:62mm;text-align:left}
+.qrbox .qr{width:19mm;height:19mm;flex:none}
+footer.f:has(.qrbox){display:flow-root}
+.page.reg .regt{width:100%;border-collapse:collapse;font-size:9pt}
+.page.reg .regt th,.page.reg .regt td{border:1px solid #1d1d1f;height:7.2mm;text-align:center;padding:0 2px}
+.page.reg .regt .nm{width:52mm;text-align:left}.page.reg .regt .ob{width:38mm}
+.userbar .clb{position:relative}
+.clbadge{position:absolute;top:-6px;right:-10px;background:#ff3b30;color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px;line-height:16px}
+/* reader */
+.reader{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
+.reader.on{display:flex}
+.rdcard{background:#fff;border-radius:24px;max-width:560px;width:100%;padding:22px;text-align:center;font-family:var(--sys)}
+.rdcard h3{margin:0 0 6px;font-size:22px}
+#rdNum{font-size:15px;color:var(--t2)}
+#rdText{font-size:22px;line-height:1.4;margin:14px 0;min-height:2.8em}
+.rdbtns{display:flex;justify-content:center;gap:12px;margin:10px 0}
+.rdbtns button{width:64px;height:64px;border-radius:50%;border:1px solid var(--ln);background:#f5f5f7;font-size:24px;cursor:pointer}
+.rdbtns #rdPlay{background:var(--blue);color:#fff;border:none;width:76px;height:76px;font-size:30px}
+#rdState{color:var(--t2);font-size:14px;min-height:1.3em}
+.rdopts{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rdopts select{width:auto}
+/* board */
+.board{position:fixed;inset:0;z-index:85;background:#2b2b2e;display:none;flex-direction:column}
+.board.on{display:flex}
+#bdStage{flex:1;overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.bdpage{background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.bdbar{display:flex;gap:8px;align-items:center;justify-content:center;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));background:#1d1d1f;flex-wrap:wrap}
+.bdbar button{background:#3a3a3c;color:#fff;border:none;border-radius:980px;padding:10px 16px;font-size:16px;cursor:pointer}
+.bdbar button.on{background:var(--blue)}
+#bdNum{color:#ddd;font-size:14px;min-width:120px;text-align:center}
+/* claustro */
+.claustro{position:fixed;inset:0;z-index:80;background:var(--bg2,#f5f5f7);display:none;flex-direction:column;font-family:var(--sys)}
+.claustro.on{display:flex}
+.clhead{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.clhead h2{margin:0;font-size:24px;letter-spacing:-.02em}
+#clMain{flex:1;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;box-sizing:border-box}
+.clchips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.clchips button{border:1px solid var(--ln);background:#fff;border-radius:980px;padding:7px 14px;font-size:14px;white-space:nowrap;cursor:pointer}
+.clchips button.on{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.cllist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.clpost{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:none;border-radius:16px;padding:14px 16px;font-size:16px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cltag{font-size:12px;color:var(--t2)}
+.clmeta{font-size:13px;color:var(--t2)}
+.clop,.clr{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0}
+.clop h3{margin:4px 0;font-size:21px}
+.clr{margin-left:14px}
+.clr p,.clop p{margin:6px 0 0;line-height:1.45}
+.clreply{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#clMain input,#clMain select,#clMain textarea{margin:6px 0}
+#clMain textarea{min-height:120px}
+.linkbtn.danger{color:#d70015}
+/* family page */
+.family-v{display:none}
+body.family .family-v.on{display:block}
+body.family .app,body.family .mbar,body.family .fab{display:none !important}
+.family-v{max-width:820px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 40px;font-family:var(--sys)}
+.family-v h1{font-size:30px;letter-spacing:-.02em;margin:6px 0 2px}
+.fmcard{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.fmcard p{color:var(--t2);margin:4px 0 12px}
+#fmKey .page{box-shadow:0 1px 4px rgba(0,0,0,.08)}
+@media print{ .reader,.board,.claustro,.family-v{display:none !important} }
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -571,11 +643,11 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 <aside class="controls">
   <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
   <p class="sub">Tus fichas, listas en segundos ✦</p>
-  <div class="userbar"><span>👤 <b id="meName"></b></span><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
+  <div class="userbar"><span>👤 <b id="meName"></b></span><button id="clBtn" class="linkbtn clb" style="display:none">💬 Claustro<span class="clbadge" id="clBadge" style="display:none"></span></button><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
   <div class="voice">
     <div class="vc-h">Dime qué ficha quieres</div>
     <div class="vc-row"><button id="vcMic" class="mic" aria-label="Hablar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input type="text" id="vcText" placeholder="Ej.: fracciones para quinto" autocomplete="off"><button id="vcGo" class="vc-go">Crear</button></div>
-    <div class="vc-ex">Prueba: «present simple y continuous» · «el cuerpo humano en inglés» · «b y v para tercero» · «sopa de letras de animales»</div>
+    <div class="vc-ex">Prueba: «present simple y continuous» · «el cuerpo humano en inglés» · «b y v para tercero» · «dictado de tildes para sexto» · «evaluación inicial de mates para quinto»</div>
   </div>
 
   <div class="step-h">Asignatura. <span>¿Qué vas a trabajar hoy?</span></div>
@@ -585,6 +657,8 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
     <button data-subj="soc"><span class="si">🏛️</span><b>Sociales</b><small>Historia, geografía y ciudadanía · ES/EN</small></button>
     <button data-subj="math"><span class="si">➗</span><b>Matemáticas</b><small>De 1.º a 6.º</small></button>
     <button data-subj="len"><span class="si">📖</span><b>Lengua</b><small>De 1.º a 6.º</small></button>
+    <button data-subj="dict"><span class="si">🎧</span><b>Dictados</b><small>Con audio · ES / EN / FR</small></button>
+    <button data-subj="eval"><span class="si">🩺</span><b>Evaluación inicial</b><small>Prueba y hoja de registro</small></button>
     <button data-subj="fr"><span class="si">🇫🇷</span><b>Français</b><small>Vocabulaire et grammaire</small></button>
     <button data-subj="b1"><span class="si">🎓</span><b>Cambridge B1</b><small>Preliminary</small></button>
     <button data-subj="pt"><span class="si">🧩</span><b>PT</b><small>Pedagogía Terapéutica</small></button>
@@ -685,6 +759,8 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
     <label class="chk"><input type="checkbox" id="optDots" checked> Fondo de libreta (puntos)</label>
     <label class="chk"><input type="checkbox" id="optStudent" checked> Nombre / clase / fecha</label>
     <label class="chk"><input type="checkbox" id="optKey" checked> Solucionario (página aparte)</label>
+    <label class="chk"><input type="checkbox" id="optCrit" checked> Criterios de Andalucía en las soluciones</label>
+    <label class="chk" id="optQRRow"><input type="checkbox" id="optQR" checked> QR para familias (soluciones y audio en casa)</label>
     <label class="chk"><input type="checkbox" id="optEdit"> Editar el texto tocando la ficha</label>
   </div>
 
@@ -711,6 +787,7 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 
   <button class="btn primary" id="print">Guardar o enviar PDF</button>
   <button class="btn secondary" id="favBtn">☆ Guardar en favoritas</button>
+  <button class="btn secondary" id="boardBtn">📺 Mostrar en la pizarra digital</button>
     <p class="note" style="margin-top:8px">Si activas «Editar el texto», puedes tocar cualquier frase de la ficha para cambiarla antes de descargar (los cambios se pierden si tocas otra opción). La app recuerda tus últimas opciones.</p>
 </aside>
 
@@ -736,7 +813,7 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 10</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 11</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -779,6 +856,29 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
     <button class="btn primary" id="usave2" onclick="exportUsers()">Guardar users.json</button>
   </div>
 </div></div>
+<div class="reader" id="reader"><div class="rdcard">
+  <h3>🔊 Dictado</h3><div id="rdVers"></div>
+  <div id="rdNum"></div>
+  <div id="rdText"></div>
+  <div class="rdbtns"><button id="rdPrev" aria-label="Anterior">⏮</button><button id="rdPlay" aria-label="Leer">▶</button><button id="rdNext" aria-label="Siguiente">⏭</button></div>
+  <div id="rdState"></div>
+  <div class="rdopts"><button class="linkbtn" id="rdAgain">↻ Repetir frase</button><select id="rdRate"><option value="0.7">Lenta</option><option value="0.85">Normal</option><option value="1">Rápida</option></select><label class="chk" style="margin:0"><input type="checkbox" id="rdShowTxt"> Ver texto</label></div>
+  <button class="btn secondary" id="rdClose" style="margin-top:14px">Cerrar</button>
+</div></div>
+<div class="board" id="board">
+  <div id="bdStage"></div>
+  <div class="bdbar"><button id="bdPrev">◀</button><span id="bdNum"></span><button id="bdNext">▶</button><button id="bdMinus">−</button><button id="bdPlus">＋</button><button id="bdKey">Soluciones</button><button id="bdDict">🔊 Dictado</button><button id="bdClose">✕ Salir</button></div>
+</div>
+<div class="claustro" id="claustro">
+  <div class="clhead"><h2>Claustro</h2><button class="linkbtn" id="clClose">Cerrar</button></div>
+  <div id="clMain"></div>
+</div>
+<div class="family-v" id="family">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <h1 id="fmTitle">Cargando…</h1>
+  <p class="note">Para las familias: escuchad el dictado y comprobad la ficha en casa.</p>
+  <div id="fmBody"></div>
+</div>
 <div class="modal" id="histModal"><div class="mcard wide">
   <div class="mhead"><h3>Historial</h3><button class="linkbtn" id="hclose">Cerrar</button></div>
   <div id="hlist"></div>
@@ -1598,13 +1698,17 @@ function autoTitle(ts){
 
 function render(){
   SHORT_ACTS = new Set();
+  try{ CUR_NOW=curriculumFor(); }catch(e){ CUR_NOW=null; }
+  KEYS_ACC=[]; QR_ID = qrWanted() ? newPubId() : null;
+  if($('optQRRow')) $('optQRRow').style.display = fbOn() ? '' : 'none';
+  if(mode()!=='dict') DICT_CUR=null;
   _render();
   const W={gram:'actWarn',frg:'fgWarn',b1:'b1Warn'}[mode()];
   if(W && SHORT_ACTS.size){ const el=$(W); el.textContent=(el.textContent?el.textContent+' ':'')+'No hay suficientes frases distintas para: '+[...SHORT_ACTS].join(', ')+'. Hay menos ítems para que no se repitan; añade otro tema o baja el número.'; }
 }
 function _render(){
   document.body.classList.toggle('color', $('theme').value==='color');
-  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen,soc:renderSoc,mine:renderMine};
+  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen,soc:renderSoc,mine:renderMine,dict:renderDict,eval:renderEval};
   if(DYN[mode()]){ const h=DYN[mode()](); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige el contenido de la ficha.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='sci'){ const h=renderSci(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige una unidad de Science.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='vocab'){ const h=renderVocab(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige un tema de vocabulario.</p></div>'; fitPreview(); saveSettings(); return; }
@@ -1738,7 +1842,7 @@ function buildVersion({tenses,topics,acts,custom,seed,label,lang='en'}){
 
 function buildMathVersion({items,lv,seed,label}){
   const rng=mulberry(seed);
-  const ctx={rng,lv};
+  const ctx={rng,lv,steps:!!($('mSteps')&&$('mSteps').checked)};
   const acts=items.map(({t,n})=>({a:{id:t.id,es:t.es,ins:t.ins,en:t.ins,esI:'',gen:t.gen},n}));
   const {body,keyHtml}=runActs(acts,ctx,'es');
   let theory='';
@@ -1782,8 +1886,9 @@ function assemblePages({body,keyHtml,seed,label,theory,lang='en'}){
   const student=$('optStudent').checked?`<div class="student"><div>${Lb.name}</div><div>${Lb.cls}</div><div>${Lb.date}</div></div>`:'';
   const practise=body?`<div class="sect">${icon('pencil')}${Lb.practise}</div>`:'';
   const ed=$('optEdit').checked;
-  const ws=`<div class="${pg}" contenteditable="${ed}" spellcheck="false"><div class="ws">${head}${student}${theory||''}${practise}${body}<footer class="f">Code ${seed}</footer></div></div>`;
-  const key=`<div class="${pg}" contenteditable="${ed}" spellcheck="false"><div class="ws key"><div class="hd"><div><h1><span class="mark">${Lb.key}${label?' · '+label:''}</span></h1><div class="subt">${esc(title)}</div></div></div>${keyHtml}<footer class="f">Code ${seed}</footer></div></div>`;
+  const ws=`<div class="${pg}" contenteditable="${ed}" spellcheck="false"><div class="ws">${head}${student}${theory||''}${practise}${body}<footer class="f">${qrFooter(lang)}Code ${seed}</footer></div></div>`;
+  const key=`<div class="${pg}" contenteditable="${ed}" spellcheck="false"><div class="ws key"><div class="hd"><div><h1><span class="mark">${Lb.key}${label?' · '+label:''}</span></h1><div class="subt">${esc(title)}</div></div></div>${keyHtml}${curriculumBox()}<footer class="f">Code ${seed}</footer></div></div>`;
+  KEYS_ACC.push(key.replace(/contenteditable="true"/,''));
   return {ws,key};
 }
 
@@ -2331,13 +2436,31 @@ function esNum(n){
 }
 
 /* vertical operation renderer */
-function colOpHtml(a,b,op,key,ans){
+function colOpHtml(a,b,op,key,ans,st){
   const A=fmtN(a), B=fmtN(b);
-  return `<div class="colop"><div class="n">${A}</div><div class="n u"><span class="sg">${op}</span>${B}</div><div class="n r">${key?fmtN(ans):''}</div></div>`;
+  return `<div class="colop"><div class="n">${A}</div><div class="n u"><span class="sg">${op}</span>${B}</div><div class="n r">${key?fmtN(ans):''}</div>${st?`<div class="stp">${st}</div>`:''}</div>`;
 }
-function divHtml(a,b,key,q,r){
-  return `<div class="divop"><div class="dd">${fmtN(a)}</div><div class="dv"><div class="ds">${fmtN(b)}</div><div class="dq">${key?fmtN(q):''}</div></div>${key?`<div class="dr">resto: ${r}</div>`:''}</div>`;
+function divHtml(a,b,key,q,r,st){
+  return `<div class="divop"><div class="dd">${fmtN(a)}</div><div class="dv"><div class="ds">${fmtN(b)}</div><div class="dq">${key?fmtN(q):''}</div></div>${key?`<div class="dr">resto: ${r}</div>`:''}${st?`<div class="stp">${st}</div>`:''}</div>`;
 }
+const stp = s => `<span class="stp">${s}</span>`;
+function romanParts(n){ const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; const out=[]; for(const [v,r] of m) while(n>=v){ out.push(`${r} (${fmtN(v)})`); n-=v; } return out.join(' + '); }
+function multSteps(a,b){
+  if(b<10) return `Prueba: ${fmtN(a*b)} : ${b} = ${fmtN(a)}`;
+  const ds=String(b).split('').reverse(); const parts=ds.map((d,i)=>({d:+d,v:+d*10**i})).filter(x=>x.d);
+  if(parts.length===1) return `${fmtN(a)} × ${fmtN(b)}: multiplica por ${parts[0].d} y añade ${String(parts[0].v).length-1===1?'un 0':'los ceros'}`;
+  return parts.map(x=>`${fmtN(a)} × ${fmtN(x.v)} = ${fmtN(a*x.v)}`).join('<br>')+`<br>${parts.map(x=>fmtN(a*x.v)).join(' + ')} = ${fmtN(a*b)}`;
+}
+const TAB_BLOCKS = {all:{es:'Todas (2–10)',f:[2,3,4,5,6,7,8,9,10]}, b1:{es:'Bloque 1: del 2, 5 y 10',f:[2,5,10]}, b2:{es:'Bloque 2: del 3, 6 y 9',f:[3,6,9]}, b3:{es:'Bloque 3: del 4 y 8',f:[4,8]}, b4:{es:'Bloque 4: del 7',f:[7]}, b5:{es:'Del 11 al 15',f:[11,12,13,14,15]}, b6:{es:'Del 16 al 20',f:[16,17,18,19,20]}};
+const TAB_TIPS = {
+  b1:'La tabla del <b>2</b> es el doble. La del <b>5</b> siempre acaba en 0 o en 5. La del <b>10</b> es añadir un 0.',
+  b2:'La del <b>6</b> es el doble de la del 3. En la del <b>9</b>, las cifras del resultado suman 9 (9 × 4 = 36 → 3 + 6 = 9) y la decena es una menos que el número (9 × 7 = 6…).',
+  b3:'La del <b>4</b> es el doble del doble. La del <b>8</b> es el doble de la del 4: 8 × 6 = 2 × 24 = 48.',
+  b4:'La del <b>7</b> es la más difícil: apóyate en las que ya sabes. 7 × 8 = 8 × 7 = 56 (5, 6, 7, 8). 7 × 6 = 6 × 7 = 42.',
+  b5:'Del 11 al 15: separa en 10 + lo que queda. 13 × 4 = 10 × 4 + 3 × 4 = 40 + 12 = 52.',
+  b6:'Del 16 al 20: 18 × 3 = 20 × 3 − 2 × 3 = 60 − 6 = 54. Redondea a 20 y quita lo que sobra.',
+  all:'Las tablas se pueden <b>dar la vuelta</b>: 7 × 8 = 8 × 7 = 56. La tabla del 5 siempre acaba en 0 o en 5; la del 10, en 0.'
+};
 function fracHtml(n,d){ return `<span class="frac"><span>${n}</span><span>${d}</span></span>`; }
 function fracShape(n,d,rng){
   const W=120,H=34, w=W/d;
@@ -2360,23 +2483,23 @@ const MTOPICS = [
   rec:'Colocamos las cifras en columna: unidades debajo de unidades, decenas debajo de decenas… Empezamos por la derecha. Si una columna pasa de 9, <b>nos llevamos</b> 1.',
   gen(ctx,n){ const [da,db]=LV_ADD[ctx.lv]; const it=[],k=[]; for(let i=0;i<n;i++){ let a=ndig(ctx.rng,da), b=ndig(ctx.rng,db);
       if(ctx.lv===1){ a=rint(ctx.rng,10,79); b=rint(ctx.rng,1,9); if((a%10)+b>9) b=9-(a%10)||1; }
-      it.push(colOpHtml(a,b,'+',false)); k.push(colOpHtml(a,b,'+',true,a+b)); }
+      it.push(colOpHtml(a,b,'+',false)); k.push(colOpHtml(a,b,'+',true,a+b,ctx.steps?`Prueba: ${fmtN(a+b)} − ${fmtN(b)} = ${fmtN(a)}`:'')); }
     return {body:grid(it), keyHtml:grid(k,'opgrid key'), pts:n}; }},
  {id:'m_restas', es:'Restas', lv:[1,6], def:8, ins:'Resuelve las restas.',
   rec:'El número mayor va arriba (minuendo). Si la cifra de arriba es menor, le <b>pedimos</b> una decena y sumamos 1 a la cifra de abajo de la columna siguiente. Prueba: resta + sustraendo = minuendo.',
   gen(ctx,n){ const [da,db]=LV_ADD[ctx.lv]; const it=[],k=[]; for(let i=0;i<n;i++){ let a=ndig(ctx.rng,da), b=ndig(ctx.rng,db); if(b>a)[a,b]=[b,a]; if(a===b)a+=1;
       if(ctx.lv===1){ a=rint(ctx.rng,20,99); b=rint(ctx.rng,1,a%10||1); }
-      it.push(colOpHtml(a,b,'−',false)); k.push(colOpHtml(a,b,'−',true,a-b)); }
+      it.push(colOpHtml(a,b,'−',false)); k.push(colOpHtml(a,b,'−',true,a-b,ctx.steps?`Prueba: ${fmtN(a-b)} + ${fmtN(b)} = ${fmtN(a)}`:'')); }
     return {body:grid(it), keyHtml:grid(k,'opgrid key'), pts:n}; }},
  {id:'m_mult', es:'Multiplicaciones', lv:[2,6], def:8, ins:'Resuelve las multiplicaciones.',
   rec:'Multiplicamos cada cifra del número de arriba por el de abajo, empezando por la derecha. Si el número de abajo tiene dos cifras, el segundo producto se escribe <b>dejando un hueco</b> a la derecha.',
   gen(ctx,n){ const [da,db]=LV_MUL[ctx.lv]||[2,1]; const it=[],k=[]; for(let i=0;i<n;i++){ const a=ndig(ctx.rng,da), b=db===1?rint(ctx.rng,2,9):ndig(ctx.rng,db);
-      it.push(colOpHtml(a,b,'×',false)); k.push(colOpHtml(a,b,'×',true,a*b)); }
+      it.push(colOpHtml(a,b,'×',false)); k.push(colOpHtml(a,b,'×',true,a*b,ctx.steps?multSteps(a,b):'')); }
     return {body:grid(it), keyHtml:grid(k,'opgrid key'), pts:n}; }},
  {id:'m_div', es:'Divisiones', lv:[3,6], def:6, ins:'Resuelve las divisiones y escribe el resto.',
   rec:'<b>Dividendo</b> = divisor × cociente + resto. El resto siempre es <b>menor</b> que el divisor. Prueba de la división: multiplica el cociente por el divisor y súmale el resto.',
   gen(ctx,n){ const [dd,dv]=LV_DIV[ctx.lv]||[2,1]; const it=[],k=[]; for(let i=0;i<n;i++){ const b=dv===1?rint(ctx.rng,2,9):rint(ctx.rng,11,dv===2?49:99); let a=ndig(ctx.rng,dd); if(ctx.lv===3) a=b*rint(ctx.rng,2,9)+ (ctx.rng()<.3?rint(ctx.rng,0,b-1):0); const q=Math.floor(a/b), r=a%b;
-      it.push(divHtml(a,b,false)); k.push(divHtml(a,b,true,q,r)); }
+      it.push(divHtml(a,b,false)); k.push(divHtml(a,b,true,q,r,ctx.steps?`Prueba: ${fmtN(b)} × ${fmtN(q)}${r?` + ${r}`:''} = ${fmtN(a)}`:'')); }
     return {body:grid(it,'opgrid div'), keyHtml:grid(k,'opgrid div key'), pts:n}; }},
  {id:'m_mental', es:'Cálculo mental', lv:[1,6], def:16, ins:'Calcula mentalmente.',
   rec:'Trucos: para sumar 9, suma 10 y quita 1. Para multiplicar por 10, añade un 0; por 100, dos ceros. Para restar 19, resta 20 y suma 1.',
@@ -2386,9 +2509,9 @@ const MTOPICS = [
       else { if(t<.25){const x=rint(ctx.rng,12,999); const p=[10,100,1000][rint(ctx.rng,0,2)]; q=`${fmtN(x)} × ${fmtN(p)}`; a=x*p;} else if(t<.45){const p=[10,100][rint(ctx.rng,0,1)], x=rint(ctx.rng,2,99)*p; q=`${fmtN(x)} : ${p}`; a=x/p;} else if(t<.7){const x=rint(ctx.rng,11,19),y=rint(ctx.rng,2,9); q=`${x} × ${y}`; a=x*y;} else {const x=rint(ctx.rng,100,900),y=rint(ctx.rng,99,299); q=`${x} + ${y}`; a=x+y;} }
       rows.push(`${q} = ${BL}`); k.push(fmtN(a)); }
     return {body:lineItems(rows,4), key:k, pts:n}; }},
- {id:'m_tablas', es:'Tablas de multiplicar', lv:[2,4], def:16, ins:'Completa las multiplicaciones.',
-  rec:'Las tablas se pueden <b>dar la vuelta</b>: 7 × 8 = 8 × 7 = 56. La tabla del 5 siempre acaba en 0 o en 5; la del 10, en 0.',
-  gen(ctx,n){ const rows=[],k=[]; for(let i=0;i<n;i++){ const x=rint(ctx.rng,2,10), y=rint(ctx.rng,1,10), t=ctx.rng();
+ {id:'m_tablas', es:'Tablas de multiplicar', lv:[2,6], def:16, ins:'Completa las multiplicaciones.',
+  get rec(){ const b=($('mTabBlk')&&$('mTabBlk').value)||'all'; return TAB_TIPS[b]||TAB_TIPS.all; },
+  gen(ctx,n){ const F=(TAB_BLOCKS[($('mTabBlk')&&$('mTabBlk').value)||'all']||TAB_BLOCKS.all).f; const rows=[],k=[]; for(let i=0;i<n;i++){ const x=F[rint(ctx.rng,0,F.length-1)], y=rint(ctx.rng,1,10), t=ctx.rng();
       if(t<.6){ rows.push(`${x} × ${y} = ${BL}`); k.push(x*y); } else if(t<.85){ rows.push(`${x} × ${BL} = ${x*y}`); k.push(y); } else { rows.push(`${BL} × ${y} = ${x*y}`); k.push(x); } }
     return {body:lineItems(rows,4), key:k, pts:n}; }},
  {id:'m_series', es:'Series numéricas', lv:[1,5], def:6, ins:'Completa las series.',
@@ -2418,31 +2541,31 @@ const MTOPICS = [
  {id:'m_redondeo', es:'Redondeo', lv:[3,6], def:8, ins:'Redondea cada número.',
   rec:'Miramos la cifra de la <b>derecha</b> de la que queremos redondear: si es 0, 1, 2, 3 o 4 se queda igual; si es 5, 6, 7, 8 o 9, sube una.',
   gen(ctx,n){ const rows=[],k=[]; const opts=ctx.lv<=3?[[10,'a las decenas']]:[[10,'a las decenas'],[100,'a las centenas'],[1000,'a los millares']]; for(let i=0;i<n;i++){ const [p,t]=opts[rint(ctx.rng,0,opts.length-1)], x=rint(ctx.rng,p+1,p*99);
-      rows.push(`${fmtN(x)} <span class="hint">(${t})</span> → ${BL}`); k.push(fmtN(Math.round(x/p)*p)); }
+      rows.push(`${fmtN(x)} <span class="hint">(${t})</span> → ${BL}`); { const dg=Math.floor(x/(p/10))%10; k.push(fmtN(Math.round(x/p)*p)+(ctx.steps?stp(`Miramos la cifra de ${p===10?'las unidades':p===100?'las decenas':'las centenas'}: ${dg} → ${dg>=5?'sube una':'se queda igual'}`):'')); } }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_frac', es:'Fracciones', lv:[3,6], def:8, ins:'Resuelve los ejercicios de fracciones.',
   rec:'El <b>denominador</b> (abajo) dice en cuántas partes iguales dividimos. El <b>numerador</b> (arriba), cuántas cogemos. Para calcular la fracción de un número: dividimos entre el denominador y multiplicamos por el numerador.',
   gen(ctx,n){ const rows=[],k=[]; const NM={2:'medios',3:'tercios',4:'cuartos',5:'quintos',6:'sextos',7:'séptimos',8:'octavos',9:'novenos',10:'décimos'}; const NUMW=['','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
     for(let i=0;i<n;i++){ const t=i%(ctx.lv>=5?5:3);
-      if(t===0){ const d=rint(ctx.rng,2,8), nn=rint(ctx.rng,1,d-1); rows.push(`${fracShape(nn,d)} → ${BL}`); k.push(`${nn}/${d}`); }
+      if(t===0){ const d=rint(ctx.rng,2,8), nn=rint(ctx.rng,1,d-1); rows.push(`${fracShape(nn,d)} → ${BL}`); k.push(`${nn}/${d}`+(ctx.steps?stp(`${nn} partes coloreadas de ${d}`):'')); }
       else if(t===1){ const d=rint(ctx.rng,2,10), nn=rint(ctx.rng,1,d-1); const nm=nn===1?NM[d].replace(/s$/,'').replace('medio','medio'):NM[d]; rows.push(`${fracHtml(nn,d)} se lee: <span class="wline" style="display:inline-block;width:55%"></span>`); k.push(`${NUMW[nn]} ${nn===1?(d===2?'medio':NM[d].slice(0,-1)):NM[d]}`); }
-      else if(t===2){ const d=rint(ctx.rng,2,ctx.lv<=4?5:10), nn=rint(ctx.rng,1,d-1), q=d*rint(ctx.rng,2,ctx.lv<=4?6:12); rows.push(`${fracHtml(nn,d)} de ${q} = ${BL}`); k.push(q/d*nn); }
+      else if(t===2){ const d=rint(ctx.rng,2,ctx.lv<=4?5:10), nn=rint(ctx.rng,1,d-1), q=d*rint(ctx.rng,2,ctx.lv<=4?6:12); rows.push(`${fracHtml(nn,d)} de ${q} = ${BL}`); k.push(q/d*nn+(ctx.steps?stp(`${q} : ${d} = ${q/d} → ${q/d} × ${nn} = ${q/d*nn}`):'')); }
       else if(t===3){ const d=rint(ctx.rng,3,12), a=rint(ctx.rng,1,d-1), b=rint(ctx.rng,1,d-1), plus=a+b<=d&&ctx.rng()<.6; const [x,y]=plus?[a,b]:[Math.max(a,b),Math.min(a,b)];
-        rows.push(`${fracHtml(x,d)} ${plus?'+':'−'} ${fracHtml(y,d)} = ${BL}`); k.push(`${plus?x+y:x-y}/${d}`); }
-      else { const d=rint(ctx.rng,2,6), nn=rint(ctx.rng,1,d-1), m=rint(ctx.rng,2,5); rows.push(`${fracHtml(nn,d)} = ${fracHtml('<span class="gap xs"></span>',d*m)}`); k.push(`${nn*m}/${d*m}`); } }
+        rows.push(`${fracHtml(x,d)} ${plus?'+':'−'} ${fracHtml(y,d)} = ${BL}`); k.push(`${plus?x+y:x-y}/${d}`+(ctx.steps?stp(`Mismo denominador: ${x} ${plus?'+':'−'} ${y} = ${plus?x+y:x-y}, el ${d} se queda igual`):'')); }
+      else { const d=rint(ctx.rng,2,6), nn=rint(ctx.rng,1,d-1), m=rint(ctx.rng,2,5); rows.push(`${fracHtml(nn,d)} = ${fracHtml('<span class="gap xs"></span>',d*m)}`); k.push(`${nn*m}/${d*m}`+(ctx.steps?stp(`Arriba y abajo × ${m}: ${nn} × ${m} = ${nn*m} · ${d} × ${m} = ${d*m}`):'')); } }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_dec', es:'Números decimales', lv:[4,6], def:8, ins:'Resuelve las operaciones con decimales.',
   rec:'La <b>coma</b> separa la parte entera de la decimal: décimas (1 cifra), centésimas (2), milésimas (3). Al sumar o restar, colocamos <b>coma debajo de coma</b>. Para multiplicar por 10, 100 o 1.000, movemos la coma a la derecha 1, 2 o 3 lugares.',
   gen(ctx,n){ const rows=[],k=[]; for(let i=0;i<n;i++){ const t=ctx.rng(), dec=ctx.lv===4?1:2;
-      if(t<.35){ const a=rint(ctx.rng,10,999)/10**dec, b=rint(ctx.rng,10,999)/10**dec; rows.push(`${fmtD(a,dec)} + ${fmtD(b,dec)} = ${BL}`); k.push(fmtD(a+b,dec)); }
-      else if(t<.6){ let a=rint(ctx.rng,100,999)/10**dec, b=rint(ctx.rng,10,99)/10**dec; rows.push(`${fmtD(a,dec)} − ${fmtD(b,dec)} = ${BL}`); k.push(fmtD(a-b,dec)); }
-      else if(t<.85){ const a=rint(ctx.rng,11,999)/100, p=[10,100,1000][rint(ctx.rng,0,ctx.lv===4?1:2)]; rows.push(`${fmtD(a,2)} × ${fmtN(p)} = ${BL}`); k.push(fmtD(a*p,2)); }
-      else { const a=rint(ctx.rng,11,999), p=[10,100][rint(ctx.rng,0,1)]; rows.push(`${fmtN(a)} : ${p} = ${BL}`); k.push(fmtD(a/p,3)); } }
+      if(t<.35){ const a=rint(ctx.rng,10,999)/10**dec, b=rint(ctx.rng,10,999)/10**dec; rows.push(`${fmtD(a,dec)} + ${fmtD(b,dec)} = ${BL}`); k.push(fmtD(a+b,dec)+(ctx.steps?stp('Coma debajo de coma y sumamos como siempre.'):'')); }
+      else if(t<.6){ let a=rint(ctx.rng,100,999)/10**dec, b=rint(ctx.rng,10,99)/10**dec; rows.push(`${fmtD(a,dec)} − ${fmtD(b,dec)} = ${BL}`); k.push(fmtD(a-b,dec)+(ctx.steps?stp('Coma debajo de coma y restamos como siempre.'):'')); }
+      else if(t<.85){ const a=rint(ctx.rng,11,999)/100, p=[10,100,1000][rint(ctx.rng,0,ctx.lv===4?1:2)]; rows.push(`${fmtD(a,2)} × ${fmtN(p)} = ${BL}`); k.push(fmtD(a*p,2)+(ctx.steps?stp(`× ${fmtN(p)}: la coma se mueve ${String(p).length-1} ${p===10?'lugar':'lugares'} a la derecha.`):'')); }
+      else { const a=rint(ctx.rng,11,999), p=[10,100][rint(ctx.rng,0,1)]; rows.push(`${fmtN(a)} : ${p} = ${BL}`); k.push(fmtD(a/p,3)+(ctx.steps?stp(`: ${p}: la coma se mueve ${String(p).length-1} ${p===10?'lugar':'lugares'} a la izquierda.`):'')); } }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_romanos', es:'Números romanos', lv:[4,6], def:8, ins:'Escribe en números romanos o en números decimales.',
   rec:'<b>I</b>=1 · <b>V</b>=5 · <b>X</b>=10 · <b>L</b>=50 · <b>C</b>=100 · <b>D</b>=500 · <b>M</b>=1.000. Una letra a la derecha de otra mayor <b>suma</b>; a la izquierda, <b>resta</b> (IV = 4). No se repite una letra más de tres veces.',
   gen(ctx,n){ const max=ctx.lv===4?100:ctx.lv===5?1000:3999; const rows=[],k=[]; for(let i=0;i<n;i++){ const x=rint(ctx.rng,4,max);
-      if(i%2===0){ rows.push(`${fmtN(x)} → ${BL}`); k.push(toRoman(x)); } else { rows.push(`${toRoman(x)} → ${BL}`); k.push(fmtN(x)); } }
+      if(i%2===0){ rows.push(`${fmtN(x)} → ${BL}`); k.push(toRoman(x)+(ctx.steps?stp(romanParts(x)):'')); } else { rows.push(`${toRoman(x)} → ${BL}`); k.push(fmtN(x)+(ctx.steps?stp(romanParts(x)):'')); } }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_medidas', es:'Unidades de medida', lv:[3,6], def:8, ins:'Completa las equivalencias.',
   rec:'km · hm · dam · <b>m</b> · dm · cm · mm. Para pasar a una unidad <b>menor</b> multiplicamos por 10 en cada escalón; a una <b>mayor</b>, dividimos. Igual con los gramos (g) y los litros (l).',
@@ -2450,25 +2573,25 @@ const MTOPICS = [
     for(let i=0;i<n;i++){ let a,b; if(ctx.lv<=4){ [a,b]=basic[rint(ctx.rng,0,basic.length-1)]; if(ctx.rng()<.4)[a,b]=[b,a]; } else { const fam=['m','g','l'][rint(ctx.rng,0,2)], L=U[fam]; const x=rint(ctx.rng,0,6); let y=rint(ctx.rng,0,6); if(y===x)y=(x+2)%7; a=L[x]; b=L[y]; }
       const fam=Object.keys(U).find(f=>U[f].includes(a)), L=U[fam], diff=L.indexOf(b)-L.indexOf(a);
       let v=diff>0 ? rint(ctx.rng,1,ctx.lv<=4?20:99) : rint(ctx.rng,1,99)*10**(-diff);
-      const r=v*10**diff; rows.push(`${fmtN(v)} ${a} = ${BL} ${b}`); k.push(fmtN(Number(r.toFixed(6)))+' '+b); }
+      const r=v*10**diff; rows.push(`${fmtN(v)} ${a} = ${BL} ${b}`); k.push(fmtN(Number(r.toFixed(6)))+' '+b+(ctx.steps?stp(diff>0?`De ${a} a ${b} bajamos ${diff} ${diff===1?'escalón':'escalones'}: × ${fmtN(10**diff)}`:`De ${a} a ${b} subimos ${-diff} ${diff===-1?'escalón':'escalones'}: : ${fmtN(10**-diff)}`):'')); }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_porc', es:'Porcentajes', lv:[6,6], def:8, ins:'Calcula los porcentajes.',
   rec:'El <b>25 %</b> de 80 = 80 × 25 : 100 = 20. Trucos: 50 % es la mitad, 25 % es la cuarta parte, 10 % es dividir entre 10.',
-  gen(ctx,n){ const P=[10,20,25,50,75,5,30,40]; const rows=[],k=[]; for(let i=0;i<n;i++){ const p=P[rint(ctx.rng,0,P.length-1)], q=rint(ctx.rng,1,20)*20; rows.push(`${p} % de ${fmtN(q)} = ${BL}`); k.push(fmtN(q*p/100)); }
+  gen(ctx,n){ const P=[10,20,25,50,75,5,30,40]; const rows=[],k=[]; for(let i=0;i<n;i++){ const p=P[rint(ctx.rng,0,P.length-1)], q=rint(ctx.rng,1,20)*20; rows.push(`${p} % de ${fmtN(q)} = ${BL}`); k.push(fmtN(q*p/100)+(ctx.steps?stp(`${fmtN(q)} × ${p} : 100 = ${fmtN(q*p)} : 100 = ${fmtN(q*p/100)}`):'')); }
     return {body:lineItems(rows,2), key:k, pts:n}; }},
  {id:'m_problemas', es:'Problemas', lv:[1,6], def:4, ins:'Lee y resuelve los problemas.',
   rec:'1) Lee el problema dos veces. 2) Subraya los <b>datos</b>. 3) Piensa la <b>operación</b>. 4) Resuelve. 5) Escribe la <b>solución</b> con una frase completa.',
   gen(ctx,n){ const rows=[],k=[]; const big=[0,20,100,1000,5000,10000,50000][ctx.lv];
     const T=[
-      r=>{const a=rint(r,5,big),b=rint(r,5,big),nm=NAMES_ES[rint(r,0,15)]; return [`${nm} tiene ${fmtN(a)} cromos y su prima le regala ${fmtN(b)}. ¿Cuántos cromos tiene ahora?`, `${fmtN(a+b)} cromos`];},
-      r=>{const a=rint(r,Math.ceil(big/2),big),b=rint(r,2,Math.ceil(big/2)); return [`En una biblioteca había ${fmtN(a)} libros. Se han prestado ${fmtN(b)}. ¿Cuántos libros quedan?`, `${fmtN(a-b)} libros`];},
-      r=>{const a=rint(r,2,ctx.lv<=2?5:12),b=rint(r,3,ctx.lv<=2?10:ctx.lv<=4?50:250); return [`Una caja tiene ${b} lápices. ¿Cuántos lápices hay en ${a} cajas?`, `${fmtN(a*b)} lápices`];},
-      r=>{const b=rint(r,2,9),q=rint(r,3,ctx.lv<=3?10:60); return [`Queremos repartir ${fmtN(b*q)} caramelos entre ${b} niños por igual. ¿Cuántos caramelos recibe cada uno?`, `${fmtN(q)} caramelos`];},
-      r=>{const p=rint(r,2,ctx.lv<=3?9:30),c=rint(r,2,6),pay=Math.ceil(p*c/10)*10+10; return [`Compramos ${c} libretas a ${p} € cada una y pagamos con ${pay} €. ¿Cuánto nos devuelven?`, `${pay-p*c} €`];},
-      r=>{const a=rint(r,100,900),b=rint(r,100,900),c=rint(r,50,a+b-10); return [`Un tren lleva ${a} pasajeros. En la primera parada suben ${b} y en la segunda bajan ${c}. ¿Cuántos pasajeros hay ahora?`, `${fmtN(a+b-c)} pasajeros`];}
+      r=>{const a=rint(r,5,big),b=rint(r,5,big),nm=NAMES_ES[rint(r,0,15)]; return [`${nm} tiene ${fmtN(a)} cromos y su prima le regala ${fmtN(b)}. ¿Cuántos cromos tiene ahora?`, `${fmtN(a+b)} cromos`, `${fmtN(a)} + ${fmtN(b)} = ${fmtN(a+b)}`];},
+      r=>{const a=rint(r,Math.ceil(big/2),big),b=rint(r,2,Math.ceil(big/2)); return [`En una biblioteca había ${fmtN(a)} libros. Se han prestado ${fmtN(b)}. ¿Cuántos libros quedan?`, `${fmtN(a-b)} libros`, `${fmtN(a)} − ${fmtN(b)} = ${fmtN(a-b)}`];},
+      r=>{const a=rint(r,2,ctx.lv<=2?5:12),b=rint(r,3,ctx.lv<=2?10:ctx.lv<=4?50:250); return [`Una caja tiene ${b} lápices. ¿Cuántos lápices hay en ${a} cajas?`, `${fmtN(a*b)} lápices`, `${b} × ${a} = ${fmtN(a*b)}`];},
+      r=>{const b=rint(r,2,9),q=rint(r,3,ctx.lv<=3?10:60); return [`Queremos repartir ${fmtN(b*q)} caramelos entre ${b} niños por igual. ¿Cuántos caramelos recibe cada uno?`, `${fmtN(q)} caramelos`, `${fmtN(b*q)} : ${b} = ${fmtN(q)}`];},
+      r=>{const p=rint(r,2,ctx.lv<=3?9:30),c=rint(r,2,6),pay=Math.ceil(p*c/10)*10+10; return [`Compramos ${c} libretas a ${p} € cada una y pagamos con ${pay} €. ¿Cuánto nos devuelven?`, `${pay-p*c} €`, `${c} × ${p} = ${p*c} € · ${pay} − ${p*c} = ${pay-p*c} €`];},
+      r=>{const a=rint(r,100,900),b=rint(r,100,900),c=rint(r,50,a+b-10); return [`Un tren lleva ${a} pasajeros. En la primera parada suben ${b} y en la segunda bajan ${c}. ¿Cuántos pasajeros hay ahora?`, `${fmtN(a+b-c)} pasajeros`, `${a} + ${b} = ${a+b} · ${a+b} − ${c} = ${fmtN(a+b-c)}`];}
     ];
     const pool=ctx.lv<=1?[0,1]:ctx.lv===2?[0,1,2]:ctx.lv===3?[0,1,2,3,4]:[0,1,2,3,4,5];
-    for(let i=0;i<n;i++){ const [q,a]=T[pool[i%pool.length]](ctx.rng); rows.push(`${q}<div class="probbox"><div><span>Datos</span></div><div><span>Operación</span></div></div><div class="wline lbl">Solución:</div>`); k.push(a); }
+    for(let i=0;i<n;i++){ const [q,a,op]=T[pool[i%pool.length]](ctx.rng); rows.push(`${q}<div class="probbox"><div><span>Datos</span></div><div><span>Operación</span></div></div><div class="wline lbl">Solución:</div>`); k.push(a+(ctx.steps&&op?stp('Operación: '+op):'')); }
     return {body:`<ol class="items">${rows.map(r=>`<li>${r}</li>`).join('')}</ol>`, key:k, pts:n, one:true}; }}
 ];
 const MT = Object.fromEntries(MTOPICS.map(t=>[t.id,t]));
@@ -2942,10 +3065,10 @@ Object.values(FRG).forEach(g=>g.plain=true); Object.values(B1GRAMMAR).forEach(g=
    MODES (grammar / vocabulary)
    ========================================================= */
 const mode = () => $('mode').value;
-const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], sci:[['sci','Science']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], soc:[['soc','Sociales']], mine:[['mine','Mis listas']]};
-const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'sci',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'soc',mine:'mine'};
-const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel'};
-const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha'};
+const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], sci:[['sci','Science']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], soc:[['soc','Sociales']], mine:[['mine','Mis listas']], dict:[['dict','Dictados']], eval:[['eval','Evaluación inicial']]};
+const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'sci',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'soc',mine:'mine',dict:'dict',eval:'eval'};
+const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel',dict:'dictPanel',eval:'evalPanel'};
+const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha',dict:'Dictado',eval:'Lo que ya sé'};
 function setMode(m){
   if(!PANEL[m]) m='gram';
   $('mode').value=m;
@@ -2973,6 +3096,8 @@ function buildDynPanels(){
   const A=id=>ACTS.find(a=>a.id===id), V=id=>VACTS.find(a=>a.id===id);
   const math=`<div id="mathPanel" style="display:none">
     ${box('Curso','',LEVEL_SEL('mLevel'))}
+    ${box('Soluciones','',`<label class="chk"><input type="checkbox" id="mSteps" checked> Soluciones explicadas paso a paso</label>`)}
+    ${box('Tablas de multiplicar','Por bloques, con trucos en la teoría.',`<select id="mTabBlk">${Object.entries(TAB_BLOCKS).map(([k,b])=>`<option value="${k}">${b.es}</option>`).join('')}</select>`)}
     ${box('Ejercicios','Elige y ajusta cuántos.',`<div class="opts-list" id="mlist">${MTOPICS.map(t=>actHTML('m',t.id,t.es,t.def,['m_sumas','m_restas','m_mental','m_problemas'].includes(t.id),` data-lv="${t.lv[0]}-${t.lv[1]}"`)).join('')}</div><div class="warn" id="mWarn"></div>`)}
   </div>`;
   const frg=`<div id="frgPanel" style="display:none">
@@ -3003,7 +3128,7 @@ function buildDynPanels(){
     ${box('Curso','',LEVEL_SEL('lLevel'))}
     ${box('Ejercicios','Elige y ajusta cuántos.',`<div id="llist">${LTOPICS.map(t=>{ const h=t.blk!==lastBlk?`<div class="grp">${t.blk}</div>`:''; lastBlk=t.blk; return h+actHTML('l',t.id,t.es,t.def,['l_bv','l_tipos','l_sin','l_read'].includes(t.id),` data-lv="${t.lv[0]}-${t.lv[1]}"`); }).join('')}</div><div class="warn" id="lWarn"></div>`)}
   </div>`;
-  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt+socPanelHTML()+minePanelHTML();
+  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt+socPanelHTML()+minePanelHTML()+dictPanelHTML()+evalPanelHTML();
 }
 function versionsHtml(build){
   const versions=+$('versions').value, seed=+$('seed').value||1; let html='';
@@ -3186,7 +3311,7 @@ function loadSettings(){
 
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function fileName(){ return ($('title').value||'Ficha').replace(/[\\/:*?"<>|]/g,'').trim()+' - '+$('seed').value; }
-function doPrint(){ try{ recordHistory(); }catch(e){} const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
+function doPrint(){ try{ recordHistory(); }catch(e){} try{ publishPub(); }catch(e){} const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
 function onPdf(){
   if(window.self!==window.top){ toast('Abre la app desde su icono o en Safari para guardar el PDF.'); return; }
   let skip=false; try{ skip=localStorage.getItem('pdfHelpSeen')==='1'; }catch(e){}
@@ -3452,7 +3577,7 @@ function renderMine(){
    ========================================================= */
 const HIST_KEY = () => 'lt-hist-'+(ME?ME.u:'x');
 function snapshot(){
-  const st={}; document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||k==='vcText') return; st[k]=el.type==='checkbox'?el.checked:el.value; });
+  const st={}; document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||k==='vcText'||k==='eNames') return; st[k]=el.type==='checkbox'?el.checked:el.value; });
   return {id:Date.now()+''+Math.floor(Math.random()*1000), t:Date.now(), title:$('title').value, mode:mode(), seed:$('seed').value, s:st, te:titleEdited};
 }
 function histGet(){ return lsGet(HIST_KEY())||[]; }
@@ -3460,7 +3585,7 @@ function histSet(v){ lsSet(HIST_KEY(),v.slice(0,60)); }
 function sameSheet(a,b){ return a.title===b.title && a.seed===b.seed && a.mode===b.mode; }
 function recordHistory(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ s.fav=h[i].fav; h.splice(i,1); } h.unshift(s); const favs=h.filter(x=>x.fav), rest=h.filter(x=>!x.fav).slice(0,30); histSet([...favs,...rest].sort((a,b)=>b.t-a.t)); }
 function toggleFavCurrent(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ h[i].fav=!h[i].fav; histSet(h); toast(h[i].fav?'★ Guardada en favoritas':'Quitada de favoritas'); } else { s.fav=true; h.unshift(s); histSet(h); toast('★ Guardada en favoritas'); } }
-const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas'};
+const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',dict:'Dictados',eval:'Evaluación inicial'};
 function renderHist(){
   const h=histGet(); const favs=h.filter(x=>x.fav), rec=h.filter(x=>!x.fav);
   const row=x=>`<div class="hrow"><div class="hinfo"><b>${esc(x.title)}</b><span>${SUBJ_NAME[x.mode]||''} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div><div class="uact"><button class="pill" data-h="open" data-id="${x.id}">Abrir</button><button class="pill" data-h="fav" data-id="${x.id}">${x.fav?'★':'☆'}</button><button class="pill danger" data-h="del" data-id="${x.id}">Borrar</button></div></div>`;
@@ -3517,6 +3642,7 @@ function showLogin(msg){
 function enterApp(user){
   ME=user; document.body.classList.add('authed'); $('login').classList.remove('on');
   $('meName').textContent=user.n||user.u; $('adminBtn').style.display = user.role==='admin' ? '' : 'none';
+  try{ if(fbOn()&&FB) clStart(); }catch(e){}
   if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
 }
 async function initAuth(){
@@ -3645,7 +3771,7 @@ async function initFbAuth(){
   FB = {app, auth:firebase.auth(), db:firebase.firestore()};
   try{ FB.db.enablePersistence && FB.db.enablePersistence().catch(()=>{}); }catch(e){}
   let setupDone=true; try{ setupDone=(await FB.db.collection('meta').doc('setup').get()).exists; }catch(e){}
-  FB.auth.onAuthStateChanged(u=>{ if(u) fbCheckAccess(u); else { ME=null; fbView(setupDone?'lgCodeForm':'lgSetup', FB.msg||''); FB.msg=''; } });
+  FB.auth.onAuthStateChanged(u=>{ if(u) fbCheckAccess(u); else { ME=null; clStop(); fbView(setupDone?'lgCodeForm':'lgSetup', FB.msg||''); FB.msg=''; } });
   $('lgCodeForm').onsubmit=async e=>{ e.preventDefault(); const code=$('lgCode').value.replace(/\D/g,'');
     if(code.length!==6){ $('lgCErr').textContent='El código tiene 6 números.'; return; }
     $('lgCErr').textContent='Comprobando…';
@@ -3729,6 +3855,1727 @@ function showNewCode(name,code){
   $('fbNCCopy').onclick=()=>copyText(code); $('fbNCShare').onclick=()=>shareCode(name,code);
 }
 
+/* QRCode for JavaScript - Copyright (c) 2009 Kazuhiko Arase - MIT license. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. */
+const QRLIB=(function(){const M={};const R=function(n){n=n.split("/").pop().replace(".js","");const x=M[n];if(!x.e){const m={exports:{}};x.e=m;x.f(m,m.exports,R);}return x.e.exports;};
+M["QR8bitByte"]={f:function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+}};
+M["QRBitBuffer"]={f:function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+}};
+M["QRErrorCorrectLevel"]={f:function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+}};
+M["QRMaskPattern"]={f:function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+}};
+M["QRMath"]={f:function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+}};
+M["QRMode"]={f:function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+}};
+M["QRPolynomial"]={f:function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+}};
+M["QRRSBlock"]={f:function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+}};
+M["QRUtil"]={f:function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+}};
+M["index"]={f:function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+const Q=R("index");Q.L=R("QRErrorCorrectLevel");return Q;})();
+/* =========================================================
+   DICTADOS CON AUDIO (ES / EN / FR)
+   ========================================================= */
+const ES_DICT_TEXTS = {
+ 1:['Mi gato se llama Coco. Es pequeño y blanco. Le gusta dormir en mi cama.','Hoy hace sol. Vamos al parque con mi papá. Jugamos con la pelota.','Mi mamá hace una tarta. Tiene fresas y nata. ¡Qué rica está!','Pepa tiene una muñeca. Se llama Lola. Tiene el pelo rubio y un vestido azul.','En el cole tengo muchos amigos. Pintamos, cantamos y leemos cuentos.'],
+ 2:['El domingo fuimos al campo con mis abuelos. Vimos una vaca, dos caballos y muchas ovejas. Mi abuelo nos enseñó a coger moras.','Mi amiga Laura tiene un perro muy juguetón. Se llama Bruno y le encanta correr detrás de las palomas.','Por la tarde llovió mucho. Mi hermano y yo nos pusimos las botas y saltamos en los charcos del jardín.','La maestra nos leyó un cuento de un dragón que tenía miedo de la oscuridad. Al final, una luciérnaga le ayudó.','En verano vamos a la playa. Hacemos castillos de arena, buscamos conchas y nos bañamos con mi tía Isabel.'],
+ 3:['El invierno pasado nevó en mi pueblo. Por la mañana, los tejados estaban blancos y los niños hicimos un muñeco de nieve enorme con una bufanda roja.','Los jueves vamos a la biblioteca del barrio. Allí elegimos un libro, lo leemos en silencio y después hablamos de lo que más nos ha gustado.','Mi vecino Javier cultiva tomates, pimientos y calabazas en su huerto. Cada sábado nos regala una bolsa de verduras recién cogidas.','Ayer fuimos de excursión a un castillo antiguo. Subimos a la torre más alta y desde allí vimos el río, los olivos y las casas del pueblo.','Cuando llegó la primavera, los árboles del patio se llenaron de flores y las golondrinas volvieron a hacer sus nidos bajo el tejado.'],
+ 4:['Ayer visitamos el huerto de mi vecina Herminia. Tiene lechugas, berenjenas y una higuera gigante. Nos regaló una cesta llena de higos y una bolsa de habas.','El viaje en barco fue increíble. Vimos delfines saltando junto a nosotros y, al llegar a la isla, nos bañamos en una playa de aguas cristalinas.','Esta mañana el autobús ha llegado tarde porque había mucho tráfico. Cuando por fin hemos entrado en clase, la profesora ya estaba explicando las fracciones.','Mi abuela guarda en un baúl de madera las fotografías de cuando era joven. A veces lo abrimos juntas y me cuenta historias de su pueblo.','Durante la tormenta se fue la luz en todo el barrio. Encendimos unas velas, nos sentamos en el sofá y mi padre nos contó historias de miedo.'],
+ 5:['Aquella mañana de otoño, el viento soplaba con fuerza y las hojas amarillas giraban en el aire. Javier guardó su bufanda en la mochila y echó a correr hacia el colegio, porque llegaba tarde al examen.','La exposición sobre el universo nos impresionó. Había maquetas de los planetas, fotografías de galaxias lejanas y un telescopio enorme por el que pudimos observar la Luna.','El equipo de baloncesto del colegio ganó el campeonato provincial. Todos los jugadores se abrazaron en la pista mientras el público aplaudía emocionado.','Cuando abrimos la caja, descubrimos un viejo mapa dibujado a mano. Tenía una cruz roja junto a un árbol y una frase escrita con letra temblorosa: «Busca bajo la higuera».','Los alumnos de quinto organizaron un mercadillo solidario. Vendieron libros, juguetes y galletas caseras, y donaron todo el dinero a una asociación de su ciudad.'],
+ 6:['Hace muchos siglos, los viajeros que cruzaban el desierto se orientaban gracias a las estrellas. Sabían reconocer las constelaciones y calculaban el camino observando el cielo durante la noche.','Después de varias horas de búsqueda, los excursionistas encontraron por fin el refugio. Estaban agotados, pero la vista de las montañas nevadas les hizo olvidar el cansancio.','La científica explicó que las abejas son imprescindibles para la vida en el planeta, porque transportan el polen de unas flores a otras y hacen posible que crezcan frutas y verduras.','El viejo faro llevaba años abandonado. Sin embargo, una noche de tormenta, los pescadores vieron con asombro que su luz volvía a girar sobre el acantilado.','Antes de la invención de la imprenta, los libros se copiaban a mano. Los monjes trabajaban durante meses en cada ejemplar y adornaban las páginas con dibujos de vivos colores.']
+};
+/* frases para trabajar una norma ortográfica concreta: [nivel mínimo, frase] */
+const ES_DICT_RULES = {
+ bv:{es:'b / v', re:/\S*[bvBV]\S*/g, s:[[1,'Mi abuelo bebe agua en un vaso verde.'],[1,'La vaca vive en una granja.'],[2,'El barco navega por el río.'],[2,'Bárbara llevaba una blusa blanca.'],[2,'Los niños juegan con la nieve en invierno.'],[3,'Íbamos a la biblioteca todos los viernes.'],[3,'Vicente es un chico muy amable y divertido.'],[3,'Nos subimos al autobús para viajar a Sevilla.'],[4,'El viento sopla y las nubes se mueven hacia el norte.'],[4,'Mi hermano estaba nervioso antes del examen.'],[5,'La población del pueblo aumentó durante el verano.'],[5,'Recibimos una invitación para la fiesta de bienvenida.'],[6,'El submarino bajó a gran profundidad para observar la vida marina.'],[6,'Escribió una carta breve y la envió por correo.']]},
+ gj:{es:'g / j', re:/\S*[gjGJ]\S*/g, s:[[2,'El gato juega en el jardín.'],[2,'Mi gorra es de color naranja.'],[2,'Jorge come una galleta de jengibre.'],[3,'El viaje en tren fue muy largo.'],[3,'La jirafa tiene el cuello largo.'],[3,'Coge la goma y el lápiz.'],[4,'El general dirigió a los soldados con energía.'],[4,'Mi abuelo recoge leña en el bosque.'],[4,'El mago sacó una paloma de su sombrero.'],[5,'La ingeniera diseñó un puente gigante.'],[5,'Dijeron que el tráfico era peor que ayer.'],[6,'La biología estudia los seres vivos y su origen.'],[6,'El agente protegió el equipaje de los viajeros.']]},
+ h:{es:'h', re:/\S*[hH]\S*/g, s:[[2,'Hoy hace mucho calor en la huerta.'],[2,'El helado de fresa está muy rico.'],[2,'Mi hermana tiene hambre.'],[3,'Hay un huevo en el nido del búho.'],[3,'Hugo ha hecho los deberes.'],[3,'La hormiga trabaja todo el verano.'],[4,'El hielo se derrite con el calor.'],[4,'Ahora vamos a ahorrar agua en casa.'],[4,'El humo salía por la chimenea.'],[5,'Los hospitales necesitan buenos profesionales.'],[5,'Héctor habló con el hombre del hotel.'],[6,'La historia de la humanidad está llena de héroes anónimos.'],[6,'Hubo una gran inundación en la región hace años.']]},
+ lly:{es:'ll / y', re:/\S*(ll|LL|Ll|y|Y)\S*/g, s:[[2,'La llave está en el cajón.'],[2,'Mañana iremos a la playa.'],[2,'El pollito sale del huevo.'],[3,'Ayer llovió en mi calle.'],[3,'La ardilla subió por el tronco.'],[3,'Yo llevo una toalla amarilla.'],[4,'La estrella brilla en el cielo.'],[4,'El rey y la reina llegaron al castillo.'],[4,'Mi abuela hace una tortilla deliciosa.'],[5,'El caballo galopaba por la orilla del arroyo.'],[5,'Ya hemos leído el cuento de la gallina.'],[6,'Construyeron una muralla muy alta para defender la villa.'],[6,'El proyecto incluye un pasillo y una pantalla.']]},
+ czq:{es:'c / z / qu / k', re:/\S*(c|z|qu|k|C|Z|Qu|K)\S*/g, s:[[1,'El zapato es de color azul.'],[1,'Mi casa está cerca del parque.'],[1,'Quiero un queso pequeño.'],[2,'La cebra corre por la sabana.'],[2,'Cecilia come cerezas en el campo.'],[2,'El koala duerme en el árbol.'],[3,'Pon la taza en la mesa de la cocina.'],[3,'Los peces nadan en la pecera.'],[3,'Quique se cayó del columpio.'],[4,'Hice un kilo de mermelada de calabaza.'],[4,'La cigüeña construyó su nido en la torre.']]},
+ rr:{es:'r / rr', re:/\S*[rR]\S*/g, s:[[1,'El perro corre por la arena.'],[1,'La rana salta en el río.'],[1,'Mi tortuga es muy rara.'],[2,'Ramón come arroz con pera.'],[2,'El carro rojo tiene una rueda rota.'],[2,'La guitarra suena muy bien.'],[3,'Enrique toca el tambor en la sierra.'],[3,'Israel subió a la torre del castillo.'],[3,'La pizarra está llena de números.'],[4,'El ratón se escondió detrás del armario.']]},
+ tilde:{es:'tildes', re:/\S*[áéíóúÁÉÍÓÚ]\S*/g, s:[[3,'El camión está aparcado junto al árbol.'],[3,'Mi mamá compró un melón y un plátano.'],[3,'Lucía jugó al fútbol el miércoles.'],[4,'El búho vive en un lugar muy tranquilo.'],[4,'Ramón leyó un libro de música clásica.'],[4,'El médico examinó a la niña con atención.'],[5,'La película de animación fue un éxito rotundo.'],[5,'Mañana visitaremos el museo de ciencias.'],[5,'El esquí es un deporte de invierno.'],[6,'Los exámenes de matemáticas serán el jueves por la mañana.'],[6,'El océano Atlántico baña las costas de Huelva y Cádiz.'],[6,'¿Quién encontró el teléfono móvil que perdí ayer?']]}
+};
+const DICT_RULE_IDS = Object.keys(ES_DICT_RULES);
+const DICT_LANG = {es:{name:'Español', voice:'es-ES'}, en:{name:'English', voice:'en-GB'}, fr:{name:'Français', voice:'fr-FR'}};
+/* topics for English and French: built from the template sentences */
+function tplSentence(it){ return it.parts.map(p=>typeof p==='object'?p.a:p).join('').replace(/\s+/g,' ').trim(); }
+function dictEnTopics(){ return ['ps','pc','pas','pac','pp','wil','gon','cu','c0','c1','c2'].filter(t=>NAMES[t]); }
+function dictSentences(lang, topics, rng){
+  if(lang==='en'){
+    const out=[];
+    topics.forEach(t=>{ TPL.filter(it=>it.t===t).forEach(it=>out.push(tplSentence(it))); if(TENSES[t]) genTenseItems(t,rng,30).forEach(it=>out.push(affS(it))); BANK.filter(it=>it.t===t).forEach(it=>out.push(affS(it))); });
+    return [...new Set(out)].filter(s=>s.length<95);
+  }
+  if(lang==='fr') return [...new Set(TPL.filter(it=>topics.includes(it.t)).map(tplSentence))];
+  return [];
+}
+const splitSentences = txt => (String(txt).replace(/\s+/g,' ').trim().match(/[^.!?…]+[.!?…]+[»"”]?|[^.!?…]+$/g)||[]).map(s=>s.trim()).filter(Boolean);
+let DICT_CUR = null;
+function dictPanelHTML(){
+  return `<div id="dictPanel" style="display:none">
+    ${box('Idioma','',`<select id="dLang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option></select>`)}
+    ${box('Curso','',LEVEL_SEL('dLevel'))}
+    ${box('Qué dictar','',`<select id="dSrc"><option value="texto">Un texto del curso</option><option value="frases">Frases sueltas</option></select>
+      <div id="dFocusBox"><div class="field" style="margin-top:8px"><span>Norma que quieres trabajar</span><select id="dFocus"><option value="mix">Mezcla</option>${DICT_RULE_IDS.map(id=>`<option value="${id}">${ES_DICT_RULES[id].es}</option>`).join('')}</select></div></div>
+      <div id="dTopBox" class="grid-opts" style="margin-top:8px"></div>
+      <div class="field" id="dNBox" style="margin-top:8px"><span>Número de frases</span><input type="number" id="dN" min="3" max="12" value="6"></div>`)}
+    ${box('Tu propio texto','Opcional: si escribes aquí, se usa este.',`<textarea id="dCustom" placeholder="Pega o escribe el texto del dictado…"></textarea>`)}
+    ${box('Lectura en voz alta','',`<div class="grid2"><div class="field"><span>Velocidad</span><select id="dRate"><option value="0.7">Lenta</option><option value="0.85" selected>Normal</option><option value="1">Rápida</option></select></div><div class="field"><span>&nbsp;</span><label class="chk" style="margin:0"><input type="checkbox" id="dPunct" checked> Decir los signos</label></div></div>
+      <button class="btn primary" id="dPlay" type="button" style="margin-top:6px">🔊 Leer el dictado</button>
+      <p class="note">Lee cada frase entera, luego a trozos despacio y otra vez entera. Funciona sin internet con la voz del iPhone.</p>`)}
+    ${box('Hoja','',`<label class="chk"><input type="checkbox" id="dCheck" checked> Lista para revisar al final</label><label class="chk"><input type="checkbox" id="dWords" checked> Marcar en negrita las palabras de la norma (soluciones)</label><div class="warn" id="dWarn"></div>`)}
+  </div>`;
+}
+function dictRefreshUI(){
+  const lang=$('dLang').value, src=$('dSrc').value;
+  $('dFocusBox').style.display = lang==='es'&&src==='frases' ? '' : 'none';
+  $('dNBox').style.display = src==='frases' ? '' : 'none';
+  const tb=$('dTopBox');
+  if(lang==='es'||src!=='frases'){ tb.style.display='none'; }
+  else {
+    tb.style.display='';
+    const want = lang==='en' ? dictEnTopics().map(t=>[t,NAMES[t].en]) : Object.entries(FRG_TOPICS).map(([id,t])=>[id,t.en]);
+    const key=lang+':'+want.map(w=>w[0]).join();
+    if(tb.dataset.k!==key){ tb.dataset.k=key; tb.innerHTML=want.map(([id,n],i)=>optHTML('dt'+lang,id,n,'',i<2)).join(''); }
+  }
+  if(lang!=='es' && src==='texto'){ $('dSrc').value='frases'; return dictRefreshUI(); }
+  $('dSrc').querySelector('option[value=texto]').disabled = lang!=='es';
+}
+function dictLines(s,lang){ const per=$('size').value==='big'||ADAPT()==='dys'?34:46; return Math.max(1,Math.ceil(s.length/per)); }
+function renderDict(){
+  dictRefreshUI();
+  const lang=$('dLang').value, lvSel=+$('dLevel').value, lv=adaptLv(lvSel), src=$('dSrc').value;
+  const custom=$('dCustom').value.trim();
+  const versions=+$('versions').value, seed0=+$('seed').value||1;
+  $('dWarn').textContent='';
+  let focus=(!custom && lang==='es' && src==='frases' && $('dFocus').value!=='mix') ? $('dFocus').value : null, html=''; const all=[];
+  if(!titleEdited) $('title').value = lang==='es' ? (focus?'Dictado: '+ES_DICT_RULES[focus].es:'Dictado') : lang==='fr' ? 'Dictée' : 'Dictation';
+  for(let v=0;v<versions;v++){
+    const seed=seed0+v*7919, rng=mulberry(seed), label=versions>1?'Version '+'ABCD'[v]:'';
+    let sents=[], asText=false;
+    if(custom){ sents=splitSentences(custom); asText=true; }
+    else if(lang==='es' && src==='texto'){ const T=ES_DICT_TEXTS[lv]; sents=splitSentences(T[Math.floor(rng()*T.length)]); asText=true; }
+    else if(lang==='es'){
+      const n=Math.max(3,Math.min(12,+$('dN').value||6));
+      const ids=focus?[focus]:DICT_RULE_IDS;
+      let pool=[]; ids.forEach(id=>ES_DICT_RULES[id].s.forEach(([l,s])=>{ if(l<=lv+1) pool.push(s); }));
+      if(pool.length<n) ids.forEach(id=>ES_DICT_RULES[id].s.forEach(([l,s])=>{ if(!pool.includes(s)) pool.push(s); }));
+      sents=shuffle(pool,rng).slice(0,n);
+    } else {
+      const n=Math.max(3,Math.min(12,+$('dN').value||6));
+      const ts=[...document.querySelectorAll('#dTopBox input:checked')].map(c=>c.value);
+      if(!ts.length){ $('dWarn').textContent='Elige al menos un tema.'; return ''; }
+      const pool=dictSentences(lang,ts,rng); sents=shuffle(pool,rng).slice(0,n);
+    }
+    if(!sents.length){ $('dWarn').textContent='No hay frases para esta selección.'; return ''; }
+    all.push({label,sents,asText});
+    const L0=LABELS[lang]||LABELS.en;
+    const ins={es:asText?'Escucha el dictado y escríbelo con buena letra.':'Escucha cada frase y escríbela.',en:asText?'Listen and write the text.':'Listen and write each sentence.',fr:asText?'Écoute et écris le texte.':'Écoute et écris chaque phrase.'}[lang];
+    let body;
+    if(asText){ const lines=Math.ceil(sents.join(' ').length/(ADAPT()==='dys'||$('size').value==='big'?34:46))+2; body=`<ol class="items one"><li>${'<div class="wline big"></div>'.repeat(lines)}</li></ol>`; }
+    else body=`<ol class="items dictl">${sents.map(s=>`<li>${'<div class="wline big"></div>'.repeat(dictLines(s,lang))}</li>`).join('')}</ol>`;
+    body=`<section class="act"><div class="act-h"><div class="num">1</div><div class="ins">${ins}</div></div>${body}</section>`;
+    if($('dCheck').checked){
+      const CK={es:['Empiezo con mayúscula y después de cada punto.','He puesto los puntos y las comas.','He revisado las tildes.','He repasado b/v, g/j, h, ll/y.'],en:['Capital letters at the start.','Full stops and commas.','I checked the spelling of each word.'],fr:['Majuscules au début.','Points et virgules.','Accents : é, è, à, ç…']}[lang];
+      body+=`<section class="act"><div class="act-h"><div class="num">2</div><div class="ins">${lang==='es'?'Revisa tu dictado y marca ✓':lang==='fr'?'Relis ta dictée et coche ✓':'Check your dictation ✓'}</div></div><ol class="items ckl">${CK.map(c=>`<li><span class="ckbox"></span>${c}</li>`).join('')}</ol></section>`;
+      body+=`<section class="act"><div class="act-h"><div class="num">3</div><div class="ins">${lang==='es'?'Copia bien las palabras en las que te has equivocado.':lang==='fr'?'Recopie les mots avec des erreurs.':'Write again the words you got wrong.'}</div></div><div class="wline big"></div><div class="wline big"></div></section>`;
+    }
+    const re = $('dWords').checked && lang==='es' && focus ? ES_DICT_RULES[focus].re : null;
+    const mark = s => re ? esc(s).replace(re, m=>`<b>${m}</b>`) : esc(s);
+    const keyHtml = `<div class="sec"><h3>${lang==='es'?'Texto del dictado':lang==='fr'?'Texte de la dictée':'Dictation text'}</h3>${asText?`<p class="dtext">${sents.map(mark).join(' ')}</p>`:`<ol>${sents.map(s=>`<li>${mark(s)}</li>`).join('')}</ol>`}</div>`;
+    const theory = $('optGrammar').checked ? `<div class="sect">${icon('bulb')}${L0.learn}</div><div class="recs"><div class="rec">${{es:'Escucha la frase entera sin escribir. Después escribe cada trozo. Al final, vuelve a escucharla y revisa.',en:'Listen to the whole sentence first. Then write each part. Listen again and check.',fr:"Écoute la phrase entière. Puis écris chaque morceau. Écoute encore et vérifie."}[lang]}${focus?` <b>Hoy trabajamos: ${ES_DICT_RULES[focus].es}.</b>`:''}</div></div>` : '';
+    const res=assemblePages({body,keyHtml,seed,label,theory,lang});
+    html+=res.ws; if($('optKey').checked) html+=res.key;
+  }
+  DICT_CUR={lang, rate:+$('dRate').value, punct:$('dPunct').checked, versions:all};
+  return html;
+}
+/* ---------- the reader ---------- */
+const PUNCT = {
+  es:{',':' coma, ',';':' punto y coma, ',':':' dos puntos, ','.':' punto. ','?':' cierra interrogación. ','¿':' abre interrogación, ','!':' cierra exclamación. ','¡':' abre exclamación, ',end:' punto final.'},
+  en:{',':' comma, ',';':' semicolon, ',':':' colon, ','.':' full stop. ','?':' question mark. ','!':' exclamation mark. ',end:' full stop.'},
+  fr:{',':' virgule, ',';':' point-virgule, ',':':' deux points, ','.':' point. ','?':" point d'interrogation. ",'!':" point d'exclamation. ",end:' point final.'}
+};
+function speakText(s,lang,punct,last){
+  if(!punct) return s;
+  const P=PUNCT[lang]; let out=s.replace(/[«»"“”]/g,'');
+  out=out.replace(/[¿¡,;:?!]/g,c=>P[c]||c);
+  out=out.replace(/\.(?=\s+\S)/g,P['.']).replace(/\.\s*$/,last?P.end:P['.']);
+  return out;
+}
+function chunks(s){
+  const parts=s.split(/(?<=[,;:])\s+/); const out=[];
+  parts.forEach(p=>{ const w=p.split(/\s+/); for(let i=0;i<w.length;i+=5){ out.push(w.slice(i,i+5).join(' ')); } });
+  // avoid a last chunk of a single word
+  for(let i=out.length-1;i>0;i--) if(out[i].split(' ').length===1 && out[i-1].split(' ').length<6){ out[i-1]+=' '+out[i]; out.splice(i,1); }
+  return out;
+}
+const Reader = { list:[], i:0, lang:'es', rate:.85, punct:true, run:0, voices:[] };
+function pickVoice(lang){
+  const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[]; const code=DICT_LANG[lang].voice;
+  return vs.find(v=>v.lang===code) || vs.find(v=>v.lang&&v.lang.slice(0,2)===lang) || null;
+}
+function say(text,lang,rate){
+  return new Promise(res=>{
+    if(!window.speechSynthesis){ res(); return; }
+    const u=new SpeechSynthesisUtterance(text); u.lang=DICT_LANG[lang].voice; u.rate=rate; const v=pickVoice(lang); if(v) u.voice=v;
+    u.onend=()=>res(); u.onerror=()=>res(); speechSynthesis.speak(u);
+  });
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+async function readSentence(){
+  const R=Reader, my=++R.run; if(!window.speechSynthesis){ toast('Este dispositivo no puede leer en voz alta.'); return; }
+  speechSynthesis.cancel(); const s=R.list[R.i], last=R.i===R.list.length-1;
+  $('rdState').textContent='Leyendo…'; $('rdPlay').textContent='⏸';
+  const ok=()=>my===R.run;
+  await say(speakText(s,R.lang,false,last),R.lang,R.rate); if(!ok()) return; await wait(1200);
+  for(const c of chunks(s)){ if(!ok()) return; await say(speakText(c,R.lang,R.punct,last&&c===chunks(s).slice(-1)[0]),R.lang,R.rate*.9); if(!ok()) return; await wait(600+c.split(' ').length*650); }
+  if(!ok()) return; await wait(500); await say(speakText(s,R.lang,R.punct,last),R.lang,R.rate); if(!ok()) return;
+  $('rdState').textContent= last ? 'Fin del dictado ✓' : 'Pulsa «Siguiente» cuando acaben.'; $('rdPlay').textContent='▶';
+}
+function rdShow(){ const R=Reader; $('rdNum').textContent=`Frase ${R.i+1} de ${R.list.length}`; $('rdText').textContent=R.list[R.i]||''; $('rdState').textContent='Pulsa ▶ para leer.'; $('rdPlay').textContent='▶'; }
+function openReader(d){
+  if(!d||!d.versions||!d.versions.length){ toast('Primero crea el dictado.'); return; }
+  const v=d.versions.length>1 ? d.versions[Math.max(0,+($('rdVer')&&$('rdVer').value)||0)] : d.versions[0];
+  Object.assign(Reader,{list:v.sents, i:0, lang:d.lang, rate:d.rate||.85, punct:d.punct!==false, data:d});
+  $('rdVers').innerHTML = d.versions.length>1 ? `<select id="rdVer">${d.versions.map((x,i)=>`<option value="${i}">${x.label}</option>`).join('')}</select>` : '';
+  if($('rdVer')) $('rdVer').onchange=()=>{ Reader.list=d.versions[+$('rdVer').value].sents; Reader.i=0; speechSynthesis.cancel(); Reader.run++; rdShow(); };
+  $('rdRate').value=String(Reader.rate); $('rdShowTxt').checked=false; $('rdText').style.visibility='hidden';
+  $('reader').classList.add('on'); rdShow();
+}
+function initReader(){
+  $('rdClose').onclick=()=>{ Reader.run++; window.speechSynthesis&&speechSynthesis.cancel(); $('reader').classList.remove('on'); };
+  $('rdPlay').onclick=()=>{ if($('rdPlay').textContent==='⏸'){ Reader.run++; speechSynthesis.cancel(); $('rdPlay').textContent='▶'; $('rdState').textContent='En pausa.'; } else readSentence(); };
+  $('rdNext').onclick=()=>{ if(Reader.i<Reader.list.length-1){ Reader.i++; rdShow(); readSentence(); } };
+  $('rdPrev').onclick=()=>{ if(Reader.i>0){ Reader.i--; rdShow(); readSentence(); } };
+  $('rdAgain').onclick=()=>readSentence();
+  $('rdRate').onchange=()=>Reader.rate=+$('rdRate').value;
+  $('rdShowTxt').onchange=()=>$('rdText').style.visibility=$('rdShowTxt').checked?'visible':'hidden';
+  if(window.speechSynthesis) speechSynthesis.getVoices();
+}
+/* =========================================================
+   EVALUACIÓN INICIAL + HOJA DE REGISTRO
+   ========================================================= */
+const EVAL_ORDER = {
+  math:['m_letras','m_valor','m_comparar','m_sumas','m_restas','m_mult','m_div','m_tablas','m_frac','m_dec','m_medidas','m_series','m_problemas'],
+  len:['l_read','l_bv','l_gj','l_tilde','l_may','l_tipos','l_gn','l_sin','l_ant','l_suj','l_write']
+};
+const EVAL_N = {m_letras:3,m_valor:3,m_comparar:4,m_sumas:3,m_restas:3,m_mult:3,m_div:2,m_tablas:8,m_frac:4,m_dec:4,m_medidas:4,m_series:2,m_problemas:2,
+  l_read:1,l_bv:6,l_gj:6,l_tilde:6,l_may:2,l_tipos:6,l_gn:4,l_sin:4,l_ant:4,l_suj:3,l_write:1};
+function evalPanelHTML(){
+  return `<div id="evalPanel" style="display:none">
+    ${box('Asignatura','',`<select id="eSubj"><option value="math">Matemáticas</option><option value="len">Lengua</option><option value="eng">Inglés</option></select>`)}
+    ${box('Curso que empiezan','La prueba repasa lo del curso anterior.',LEVEL_SEL('eLevel'))}
+    ${box('Hoja de registro','Una tabla para anotar los resultados de toda la clase.',`<label class="chk"><input type="checkbox" id="eReg" checked> Añadir hoja de registro</label>
+      <textarea id="eNames" placeholder="Nombres de la clase (uno por línea, opcional)"></textarea>
+      <p class="note">Los nombres se guardan solo en este iPhone.</p>`)}
+    <div class="warn" id="eWarn"></div>
+  </div>`;
+}
+let EVAL_COUNT=0;
+function evalTopicsFor(subj,lv){
+  const T = subj==='math' ? MTOPICS : LTOPICS;
+  return EVAL_ORDER[subj].map(id=>T.find(t=>t.id===id)).filter(t=>t&&lv>=t.lv[0]&&lv<=t.lv[1]).slice(0,subj==='math'?7:6);
+}
+function registroPage(n,subj,lvSel){
+  const names=$('eNames').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const rows=Math.max(names.length,25);
+  const cols=Array.from({length:n},(_,i)=>i+1);
+  const ed=$('optEdit').checked;
+  return `<div class="page reg" contenteditable="${ed}"><div class="ws"><div class="hd"><div><h1><span class="mark">Registro · Evaluación inicial</span></h1><div class="subt">${{math:'Matemáticas',len:'Lengua',eng:'Inglés'}[subj]} · ${lvSel}.º de primaria</div></div></div>
+    <p class="note">✓ lo domina · ~ en proceso · ✗ hay que reforzar</p>
+    <table class="regt"><tr><th>Nº</th><th class="nm">Alumno/a</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Total</th><th class="ob">Observaciones</th></tr>
+    ${Array.from({length:rows},(_,i)=>`<tr><td>${i+1}</td><td class="nm">${esc(names[i]||'')}</td>${cols.map(()=>'<td></td>').join('')}<td></td><td class="ob"></td></tr>`).join('')}</table>
+    <footer class="f">La Teacher App</footer></div></div>`;
+}
+function renderEval(){
+  const subj=$('eSubj').value, lvSel=+$('eLevel').value, lv0=Math.max(1,lvSel-1), lv=adaptLv(lv0);
+  $('eWarn').textContent='';
+  const sname={math:'Matemáticas',len:'Lengua',eng:'Inglés'}[subj];
+  if(!titleEdited) $('title').value=`Evaluación inicial · ${sname}`;
+  { const sub=$('subtitle').value.trim(); if(!sub||/^(Evaluación inicial|Lo que ya sé)/.test(sub)||Object.values(SUBTITLE).includes(sub)) $('subtitle').value=`Lo que ya sé · ${lvSel}.º`; }
+  let html='', count=0;
+  if(subj==='math'||subj==='len'){
+    const items=evalTopicsFor(subj,lv0).map(t=>({t,n:EVAL_N[t.id]||3}));
+    if(!items.length){ $('eWarn').textContent='No hay ejercicios para este curso.'; return ''; }
+    count=items.length;
+    html=versionsHtml((seed,label)=>buildMathVersion({items,lv,seed,label}));
+  } else {
+    const vt=VTOPICS.filter(t=>lv0>=t.lv[0]&&lv0<=t.lv[1]&&t.words).slice(0,4).map(t=>t.id);
+    const tenses = lv0<=2?['ps']:lv0===3?['ps','pc']:lv0===4?['ps','pc','pas']:['ps','pc','pas','wil'];
+    const VA=id=>VACTS.find(a=>a.id===id), GA=id=>ACTS.find(a=>a.id===id);
+    const vacts=['vmatch','vwrite','vmissing'].map(VA).filter(Boolean).map(a=>({a,n:6}));
+    const gacts=['fill','choice'].map(GA).filter(Boolean).map(a=>({a,n:5}));
+    count=(lv0>=3?gacts.length:0)+vacts.length;
+    html=versionsHtml((seed,label)=>{
+      const v=buildVocabVersion({vtopics:vt,vacts,seed,label,lv:lv0,mode:'both',});
+      if(lv0<3) return v;
+      const g=buildVersion({tenses,topics:tenses,acts:gacts,custom:[],seed:seed+11,label,lang:'en'});
+      return {ws:g.ws+v.ws, key:g.key+v.key};
+    });
+  }
+  if($('eReg').checked) html+=registroPage(count,subj,lvSel);
+  return html;
+}
+
+/* =========================================================
+   CURRÍCULO DE ANDALUCÍA (Orden de 30 de mayo de 2023)
+   Competencias específicas y bloques de saberes por tema.
+   ========================================================= */
+const CE = {
+  mat:{1:'Interpretar situaciones de la vida cotidiana con representaciones matemáticas',2:'Resolver problemas con distintas estrategias y comprobar las soluciones',3:'Explorar, formular y comprobar conjeturas sencillas',4:'Utilizar el pensamiento computacional',5:'Reconocer y utilizar conexiones entre ideas matemáticas y con otras áreas',6:'Comunicar y representar con lenguaje matemático',7:'Gestionar las emociones ante los retos matemáticos',8:'Trabajar en equipo con respeto'},
+  len:{1:'Reconocer la diversidad lingüística',2:'Comprender e interpretar textos orales y multimodales',3:'Producir textos orales',4:'Comprender e interpretar textos escritos',5:'Producir textos escritos',6:'Buscar y seleccionar información',7:'Leer de manera autónoma',8:'Leer e interpretar textos literarios',9:'Reflexionar sobre la lengua y sus usos',10:'Usar el lenguaje de forma respetuosa'},
+  le:{1:'Comprender textos orales y escritos sencillos',2:'Producir textos sencillos',3:'Interactuar con otras personas',4:'Mediar en situaciones cotidianas',5:'Reflexionar sobre las lenguas (repertorio lingüístico)',6:'Valorar la diversidad lingüística y cultural'},
+  cm:{1:'Utilizar dispositivos y recursos digitales',2:'Plantear y responder preguntas científicas sencillas',3:'Resolver problemas con proyectos de diseño',4:'Conocer el propio cuerpo y cuidar la salud',5:'Identificar los elementos del medio natural, social y cultural',6:'Valorar el impacto humano en el entorno y la sostenibilidad',7:'Comprender cambios y continuidades en la historia',8:'Valorar la diversidad y la igualdad',9:'Participar en la vida social con valores democráticos'}
+};
+const SAB = {
+  mat:{A:'Sentido numérico',B:'Sentido de la medida',C:'Sentido espacial',D:'Sentido algebraico',E:'Sentido estocástico',F:'Sentido socioafectivo'},
+  len:{A:'Las lenguas y sus hablantes',B:'Comunicación',C:'Educación literaria',D:'Reflexión sobre la lengua'},
+  le:{A:'Comunicación',B:'Plurilingüismo',C:'Interculturalidad'},
+  cm:{A:'Cultura científica',B:'Tecnología y digitalización',C:'Sociedades y territorios'}
+};
+/* math: [competencias, criterios, bloques] */
+const MAT_CUR = {
+  ops:[[2,6],['2.2','6.1'],['A']], num:[[5,6],['5.1','6.1'],['A']], frac:[[2,5,6],['2.2','5.1','6.1'],['A']],
+  med:[[2,5],['2.2','5.1'],['B']], porc:[[2,5],['2.2','5.2'],['A']], ser:[[3,4],['3.1','4.1'],['D']], prob:[[1,2],['1.1','2.2','2.3'],['A']]
+};
+const MAT_GRP = {m_sumas:'ops',m_restas:'ops',m_mult:'ops',m_div:'ops',m_mental:'ops',m_tablas:'ops',m_letras:'num',m_valor:'num',m_comparar:'num',m_redondeo:'num',m_romanos:'num',m_frac:'frac',m_dec:'frac',m_medidas:'med',m_porc:'porc',m_series:'ser',m_problemas:'prob'};
+const LEN_CUR = {Ortografía:[[5,9],['D']],Gramática:[[9],['D']],Vocabulario:[[9],['D']],'Comprensión lectora':[[4,7],['B']],'Escritura creativa':[[5],['B']]};
+function curriculumFor(){
+  const m=mode(); let area, ces=new Set(), crit=new Set(), blq=new Set();
+  const addM = g => { const c=MAT_CUR[g]; if(!c) return; c[0].forEach(x=>ces.add(x)); c[1].forEach(x=>crit.add(x)); c[2].forEach(x=>blq.add(x)); };
+  if(m==='math'){ area='mat'; MTOPICS.filter(t=>isOn('ma:'+t.id)).forEach(t=>addM(MAT_GRP[t.id])); }
+  else if(m==='len'){ area='len'; LTOPICS.filter(t=>isOn('la:'+t.id)).forEach(t=>{ const c=LEN_CUR[t.blk]; if(c){ c[0].forEach(x=>ces.add(x)); c[1].forEach(x=>blq.add(x)); } if(t.id==='l_dict') ces.add(2); }); }
+  else if(m==='eval'){ const s=$('eSubj').value; if(s==='math'){ area='mat'; evalTopicsFor('math',Math.max(1,+$('eLevel').value-1)).forEach(t=>addM(MAT_GRP[t.id])); } else if(s==='len'){ area='len'; [4,5,9].forEach(x=>ces.add(x)); ['B','D'].forEach(x=>blq.add(x)); } else { area='le'; [1,2,5].forEach(x=>ces.add(x)); blq.add('A'); } }
+  else if(m==='dict'){ if($('dLang').value==='es'){ area='len'; [2,5,9].forEach(x=>ces.add(x)); ['B','D'].forEach(x=>blq.add(x)); } else { area='le'; [1,2].forEach(x=>ces.add(x)); blq.add('A'); } }
+  else if(['gram','vocab','frg','frv','b1','mine'].includes(m)){ area='le'; [1,2,5].forEach(x=>ces.add(x)); blq.add('A'); if(m!=='vocab'&&m!=='frv') blq.add('B'); if(m==='b1'){ ces.add(3); } }
+  else if(m==='sci'){ area='cm'; ces.add(2); blq.add('A');
+    const ts=[...document.querySelectorAll('#stopics input:checked')].map(c=>c.value);
+    if(ts.some(t=>/body|senses|health/.test(t))) ces.add(4);
+    if(ts.some(t=>/living|plants|animals|ecosystems|space|landscapes|andalucia|matter|energy|forces/.test(t))) ces.add(5);
+    if(ts.some(t=>/ecosystems|landscapes|energy|andalucia/.test(t))) ces.add(6);
+    if(ts.some(t=>/matter|energy|forces/.test(t))) ces.add(3);
+    if(ts.some(t=>/landscapes|andalucia/.test(t))) blq.add('C'); }
+  else if(m==='soc'){ area='cm'; blq.add('C');
+    const ts=[...document.querySelectorAll('#soctopics input:checked')].map(c=>c.value);
+    if(ts.some(t=>/prehist|antigua|media|moderna|contemp/.test(t))) ces.add(7);
+    if(ts.includes('soc_geo')){ ces.add(5); ces.add(6); }
+    if(ts.some(t=>/ciud|const/.test(t))){ ces.add(9); ces.add(8); } }
+  else return null;
+  if(!ces.size) return null;
+  return {area, ces:[...ces].sort((a,b)=>a-b), crit:[...crit].sort(), blq:[...blq].sort()};
+}
+let CUR_NOW=null;
+function curriculumBox(){
+  const c=CUR_NOW; if(!c || !$('optCrit') || !$('optCrit').checked) return '';
+  const AREA={mat:'Matemáticas',len:'Lengua Castellana y Literatura',le:'Lengua Extranjera',cm:'Conocimiento del Medio Natural, Social y Cultural'}[c.area];
+  return `<div class="sec cur"><h3>Currículo · ${AREA}</h3>
+    <p><b>Competencias específicas:</b> ${c.ces.map(n=>`<span class="ce">${n}. ${CE[c.area][n]}</span>`).join('')}</p>
+    ${c.crit.length?`<p><b>Criterios de evaluación:</b> ${c.crit.join(' · ')}</p>`:''}
+    <p><b>Saberes básicos:</b> ${c.blq.map(b=>`bloque ${b} (${SAB[c.area][b]})`).join(' · ')}</p>
+    <p class="hint">Orientativo, según la Orden de 30 de mayo de 2023 (Andalucía). Comprueba el código exacto de tu curso en Séneca.</p></div>`;
+}
+/* =========================================================
+   MODO PIZARRA DIGITAL
+   ========================================================= */
+const Board = { pages:[], i:0, z:1, key:false };
+function boardPages(key){ return [...document.querySelectorAll('#preview .page')].filter(p=>!!p.querySelector('.ws.key')===key && !p.classList.contains('reg')); }
+function boardShow(){
+  const B=Board, list=boardPages(B.key); if(!list.length){ $('bdStage').innerHTML='<p class="note" style="color:#fff">No hay páginas.</p>'; return; }
+  B.i=Math.max(0,Math.min(B.i,list.length-1));
+  const c=list[B.i].cloneNode(true); c.removeAttribute('contenteditable'); c.style.margin='0';
+  $('bdStage').innerHTML=''; const wrap=document.createElement('div'); wrap.className='bdpage'; wrap.appendChild(c); $('bdStage').appendChild(wrap);
+  const W=$('bdStage').clientWidth-24, H=$('bdStage').clientHeight-24;
+  const fit=Math.min(W/794, H/1123*1.9); /* fit to width, allow scrolling down */
+  wrap.style.zoom=(Math.max(.3,fit)*B.z).toFixed(3);
+  $('bdNum').textContent=`${B.key?'Soluciones':'Ficha'} · ${B.i+1}/${list.length}`;
+  $('bdKey').classList.toggle('on',B.key);
+  $('bdDict').style.display = mode()==='dict'&&DICT_CUR ? '' : 'none';
+  $('bdStage').scrollTop=0;
+}
+function openBoard(){ Board.i=0; Board.z=1; Board.key=false; $('board').classList.add('on'); try{ const el=$('board'); (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el); }catch(e){} boardShow(); }
+function initBoard(){
+  $('boardBtn').onclick=openBoard;
+  $('bdClose').onclick=()=>{ $('board').classList.remove('on'); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} };
+  $('bdPrev').onclick=()=>{ Board.i--; boardShow(); };
+  $('bdNext').onclick=()=>{ Board.i++; boardShow(); };
+  $('bdKey').onclick=()=>{ Board.key=!Board.key; boardShow(); };
+  $('bdPlus').onclick=()=>{ Board.z=Math.min(3,Board.z*1.2); boardShow(); };
+  $('bdMinus').onclick=()=>{ Board.z=Math.max(.5,Board.z/1.2); boardShow(); };
+  $('bdDict').onclick=()=>openReader(DICT_CUR);
+  window.addEventListener('resize',()=>{ if($('board').classList.contains('on')) boardShow(); });
+  document.addEventListener('keydown',e=>{ if(!$('board').classList.contains('on')) return; if(e.key==='ArrowRight'){ Board.i++; boardShow(); } if(e.key==='ArrowLeft'){ Board.i--; boardShow(); } if(e.key==='Escape') $('bdClose').click(); });
+}
+
+/* =========================================================
+   QR PARA FAMILIAS: soluciones y audio del dictado en casa
+   ========================================================= */
+let QR_ID=null, KEYS_ACC=[];
+const newPubId = () => { const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'; let s=''; crypto.getRandomValues(new Uint8Array(10)).forEach(x=>s+=A[x%A.length]); return s; };
+const pubUrl = id => `${location.origin}${location.pathname.replace(/index\.html$/,'')}?f=${id}`;
+function qrSvg(text){
+  const q=new QRLIB(-1,QRLIB.L.M); q.addData(text); q.make(); const n=q.getModuleCount(); let d='';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c+2} ${r+2}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+const qrWanted = () => fbOn() && $('optQR') && $('optQR').checked;
+function qrFooter(lang){
+  if(!QR_ID) return '';
+  const t={es:'Soluciones'+(mode()==='dict'?' y audio':'')+' para casa',en:'Answers'+(mode()==='dict'?' & audio':'')+' at home',fr:'Corrigé'+(mode()==='dict'?' et audio':'')+' à la maison'}[lang]||'Soluciones para casa';
+  return `<div class="qrbox">${qrSvg(pubUrl(QR_ID))}<span>${t}</span></div>`;
+}
+async function publishPub(){
+  if(!QR_ID || !FB || !ME) return;
+  const keys = KEYS_ACC.length ? KEYS_ACC : [...document.querySelectorAll('#preview .ws.key')].map(x=>x.parentElement.outerHTML);
+  const doc={uid:FB.auth.currentUser&&FB.auth.currentUser.uid, name:ME.n||'', title:$('title').value, t:Date.now(), key:keys.join('').slice(0,900000)};
+  if(mode()==='dict' && DICT_CUR) doc.dict=JSON.stringify(DICT_CUR);
+  try{ await FB.db.collection('pub').doc(QR_ID).set(doc); }catch(e){ console.warn('pub',e); }
+}
+/* family page: ?f=ID — no login */
+async function initFamily(id){
+  document.body.classList.add('family');
+  $('family').classList.add('on');
+  try{
+    await loadFirebase();
+    const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+    const snap=await firebase.firestore().collection('pub').doc(id).get();
+    if(!snap.exists){ $('fmBody').innerHTML='<p class="note">Esta ficha ya no está disponible. Pregunta en el cole.</p>'; return; }
+    const d=snap.data();
+    $('fmTitle').textContent=d.title||'Ficha';
+    let html='';
+    if(d.dict){ const dd=JSON.parse(d.dict); html+=`<div class="fmcard"><b>Dictado</b><p>Pulsa el botón y escribe lo que oigas. Puedes repetir cada frase.</p><button class="btn primary" id="fmDict">🔊 Escuchar el dictado</button></div>`; FB_FAM_DICT=dd; }
+    html+=`<div class="fmcard"><b>Soluciones</b><p>Para comprobar la ficha cuando la hayan terminado.</p><button class="btn secondary" id="fmKeyBtn">Ver soluciones</button></div><div id="fmKey" style="display:none"></div>`;
+    $('fmBody').innerHTML=html;
+    if($('fmDict')) $('fmDict').onclick=()=>openReader(FB_FAM_DICT);
+    $('fmKeyBtn').onclick=()=>{ const k=$('fmKey'); if(k.style.display==='none'){
+        k.innerHTML=''; k.appendChild(safeHtml(d.key)); k.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable')); k.querySelectorAll('.sec.cur').forEach(e=>e.remove());
+        const z=Math.min(1,((k.parentElement.clientWidth)||window.innerWidth-32)/800); k.querySelectorAll('.page').forEach(pg=>{ pg.style.zoom=z.toFixed(3); pg.style.margin='0 auto 12px'; });
+        k.style.display=''; $('fmKeyBtn').textContent='Ocultar soluciones'; } else { k.style.display='none'; $('fmKeyBtn').textContent='Ver soluciones'; } };
+  }catch(e){ $('fmBody').innerHTML='<p class="note">No se ha podido abrir. Revisa la conexión a internet.</p>'; }
+}
+let FB_FAM_DICT=null;
+function safeHtml(html){
+  const doc=new DOMParser().parseFromString('<div>'+html+'</div>','text/html'), root=doc.body.firstChild;
+  root.querySelectorAll('script,iframe,object,embed,link,meta,style,form,input,button,base').forEach(e=>e.remove());
+  root.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{ if(/^on/i.test(a.name) || /^(href|src|xlink:href|action|formaction)$/i.test(a.name) && /^\s*(javascript|data):/i.test(a.value)) e.removeAttribute(a.name); }));
+  return document.importNode(root,true);
+}
+
+/* =========================================================
+   CLAUSTRO: foro para las profes de la app
+   ========================================================= */
+const CL_CATS = [['ideas','💡 Ideas'],['dudas','❓ Dudas'],['fichas','📄 Fichas'],['avisos','📣 Avisos']];
+const CL = { posts:[], unsub:null, rUnsub:null, cat:'all', open:null };
+const clSeenKey = () => 'lt-cl-seen-'+(ME?ME.u:'x');
+const ago = t => { const s=(Date.now()-t)/1000; if(s<60) return 'ahora'; if(s<3600) return `hace ${Math.floor(s/60)} min`; if(s<86400) return `hace ${Math.floor(s/3600)} h`; return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'}); };
+const linkify = s => esc(s).replace(/\n/g,'<br>');
+function clStart(){
+  if(!fbOn()||!FB||CL.unsub) return;
+  $('clBtn').style.display='';
+  CL.unsub = FB.db.collection('posts').orderBy('updated','desc').limit(100).onSnapshot(q=>{
+    CL.posts=q.docs.map(d=>({id:d.id,...d.data()}));
+    const seen=+(localStorage.getItem(clSeenKey())||0), me=FB.auth.currentUser&&FB.auth.currentUser.uid;
+    const n=CL.posts.filter(p=>p.updated>seen && p.lastBy!==me).length;
+    $('clBadge').textContent=n>9?'9+':n; $('clBadge').style.display=n?'':'none';
+    if($('claustro').classList.contains('on') && !CL.open) clList();
+  }, e=>{ console.warn('claustro',e); });
+}
+function clStop(){ if(CL.unsub){ CL.unsub(); CL.unsub=null; } if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; } $('clBtn').style.display='none'; }
+function clOpen(){ $('claustro').classList.add('on'); CL.open=null; clList(); localStorage.setItem(clSeenKey(), Date.now()); $('clBadge').style.display='none'; }
+function clList(){
+  CL.open=null; if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; }
+  const ps=CL.posts.filter(p=>CL.cat==='all'||p.cat===CL.cat);
+  const cat=c=>(CL_CATS.find(x=>x[0]===c)||['',''])[1];
+  $('clMain').innerHTML=`<div class="clchips"><button data-c="all" class="${CL.cat==='all'?'on':''}">Todo</button>${CL_CATS.map(([id,n])=>`<button data-c="${id}" class="${CL.cat===id?'on':''}">${n}</button>`).join('')}</div>
+    <button class="btn primary" id="clNew">＋ Nuevo tema</button>
+    <div class="cllist">${ps.length?ps.map(p=>`<button class="clpost" data-id="${p.id}"><span class="cltag">${cat(p.cat)}</span><b>${esc(p.title)}</b><span class="clmeta">${esc(p.name)} · ${ago(p.updated||p.created)} · 💬 ${p.replies||0}${p.snap?' · 📄 ficha':''}</span></button>`).join(''):'<p class="note">Todavía no hay temas. ¡Abre el primero!</p>'}</div>`;
+  $('clMain').querySelectorAll('.clchips button').forEach(b=>b.onclick=()=>{ CL.cat=b.dataset.c; clList(); });
+  $('clNew').onclick=clNewForm;
+  $('clMain').querySelectorAll('.clpost').forEach(b=>b.onclick=()=>clThread(b.dataset.id));
+}
+function clNewForm(){
+  $('clMain').innerHTML=`<button class="linkbtn" id="clBack">‹ Volver</button><h3>Nuevo tema</h3>
+    <input type="text" id="clTitle" placeholder="Título" maxlength="120">
+    <select id="clCat">${CL_CATS.map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select>
+    <textarea id="clText" placeholder="Escribe aquí…" maxlength="5000"></textarea>
+    <label class="chk"><input type="checkbox" id="clAttach"> Adjuntar la ficha que tengo abierta: <b>${esc($('title').value)}</b></label>
+    <button class="btn primary" id="clSend">Publicar</button>`;
+  $('clBack').onclick=clList;
+  $('clSend').onclick=async()=>{ const title=$('clTitle').value.trim(), text=$('clText').value.trim(); if(!title){ toast('Escribe un título.'); return; }
+    const uid=FB.auth.currentUser.uid, now=Date.now();
+    const doc={uid,name:ME.n||'',title,text,cat:$('clCat').value,created:now,updated:now,replies:0,lastBy:uid};
+    if($('clAttach').checked){ const sn=snapshot(); delete sn.fav; doc.snap=JSON.stringify(sn); doc.snapTitle=$('title').value; }
+    $('clSend').disabled=true;
+    try{ const r=await FB.db.collection('posts').add(doc); toast('Publicado ✓'); if(!CL.posts.some(x=>x.id===r.id)) CL.posts.unshift({id:r.id,...doc}); clThread(r.id); }catch(e){ toast('No se ha podido publicar.'); $('clSend').disabled=false; } };
+}
+function clThread(id){
+  const p=CL.posts.find(x=>x.id===id); if(!p){ clList(); return; }
+  CL.open=id; const me=FB.auth.currentUser.uid, admin=ME.role==='admin';
+  $('clMain').innerHTML=`<button class="linkbtn" id="clBack">‹ Todos los temas</button>
+    <div class="clop"><span class="cltag">${(CL_CATS.find(x=>x[0]===p.cat)||['',''])[1]}</span><h3>${esc(p.title)}</h3><div class="clmeta">${esc(p.name)} · ${ago(p.created)}</div><p>${linkify(p.text||'')}</p>
+    ${p.snap?`<button class="btn secondary" id="clOpenSnap">📄 Abrir la ficha «${esc(p.snapTitle||'ficha')}»</button>`:''}
+    ${(p.uid===me||admin)?`<button class="linkbtn danger" id="clDel">Borrar tema</button>`:''}</div>
+    <div id="clReplies"><p class="note">Cargando…</p></div>
+    <div class="clreply"><textarea id="clRText" placeholder="Escribe una respuesta…" maxlength="3000"></textarea><button class="btn primary" id="clRSend">Responder</button></div>`;
+  $('clBack').onclick=clList;
+  if($('clOpenSnap')) $('clOpenSnap').onclick=()=>{ try{ const x=JSON.parse(p.snap); $('claustro').classList.remove('on'); restoreSnapshot(x); }catch(e){ toast('No se ha podido abrir la ficha.'); } };
+  if($('clDel')) $('clDel').onclick=async()=>{ if(!confirmBox('¿Borrar este tema?')) return; try{ await FB.db.collection('posts').doc(id).delete(); clList(); }catch(e){ toast('No se ha podido borrar.'); } };
+  const ref=FB.db.collection('posts').doc(id);
+  if(CL.rUnsub) CL.rUnsub();
+  CL.rUnsub=ref.collection('replies').orderBy('created').onSnapshot(q=>{
+    const rs=q.docs.map(d=>({id:d.id,...d.data()}));
+    $('clReplies').innerHTML = rs.length ? rs.map(r=>`<div class="clr"><div class="clmeta"><b>${esc(r.name)}</b> · ${ago(r.created)}${(r.uid===me||admin)?` · <button class="linkbtn danger" data-del="${r.id}">borrar</button>`:''}</div><p>${linkify(r.text)}</p></div>`).join('') : '<p class="note">Sin respuestas todavía.</p>';
+    $('clReplies').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirmBox('¿Borrar esta respuesta?')) return; try{ await ref.collection('replies').doc(b.dataset.del).delete(); await ref.update({replies:firebase.firestore.FieldValue.increment(-1),updated:Date.now(),lastBy:me}).catch(()=>{}); }catch(e){ toast('No se ha podido borrar.'); } });
+  }, e=>{ $('clReplies').innerHTML='<p class="note">No se han podido cargar las respuestas.</p>'; });
+  $('clRSend').onclick=async()=>{ const text=$('clRText').value.trim(); if(!text) return; $('clRSend').disabled=true;
+    try{ await ref.collection('replies').add({uid:me,name:ME.n||'',text,created:Date.now()}); await ref.update({replies:firebase.firestore.FieldValue.increment(1),updated:Date.now(),lastBy:me}).catch(()=>{}); $('clRText').value=''; localStorage.setItem(clSeenKey(),Date.now()); }
+    catch(e){ toast('No se ha podido enviar.'); }
+    $('clRSend').disabled=false; };
+}
+function initClaustro(){
+  $('clBtn').onclick=clOpen;
+  $('clClose').onclick=()=>{ $('claustro').classList.remove('on'); if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; } CL.open=null; localStorage.setItem(clSeenKey(),Date.now()); };
+}
+
 /* =========================================================
    VOICE: say the topic and the app builds the sheet
    ========================================================= */
@@ -3791,6 +5638,13 @@ function parseRequest(text){
   let level=null;
   for(const [lv,ws] of Object.entries(LEVEL_WORDS)) if(ws.some(w=>has(norm(w)))) { level=+lv; break; }
   const m=t.match(/ ([1-6]) (de )?primaria /)||t.match(/ ([1-6]) /); if(!level&&m) level=+m[1];
+  { const T0=' '+norm(text)+' ', h0=k=>T0.includes(' '+k+' ');
+    if(h0('evaluacion inicial')||h0('prueba inicial')||h0('evaluacion')&&h0('inicial')){ const es=(h0('ingles')||h0('english'))?'eng':(h0('lengua')||h0('lenguaje'))?'len':'math'; return {mode:'eval',topics:[],level,acts:{},adapt:null,versions:null,evalSubj:es}; }
+    if((h0('dictado')||h0('dictados')||h0('dictation')||h0('dictee')) && !found.some(e=>e.mode==='vocab'||e.mode==='sci'||e.mode==='frv')){
+      const lang=isFr||h0('dictee')?'fr':(h0('ingles')||h0('english')||h0('dictation'))?'en':'es';
+      const R={bv:['b y v','b v','be y uve','la b y la v'],gj:['g y j','g j','ge y jota'],h:['la h','h','hache'],lly:['ll y y','ll y','elle y'],czq:['c z','c y z','qu','ce zeta'],rr:['r y rr','rr','erre'],tilde:['tilde','tildes','acentos','acentuacion']};
+      let focus=null; for(const [id,ws] of Object.entries(R)) if(ws.some(w=>h0(norm(w)))){ focus=id; break; }
+      return {mode:'dict',topics:[],level,acts:{},adapt:has('dislexia')?'dys':null,versions:null,dict:{lang,focus}}; } }
   // choose mode
   let cand=found;
   if(isFr) cand=found.filter(e=>e.mode==='frg'||e.mode==='frv').concat(found.filter(e=>e.mode==='vocab').map(e=>({...e,mode:'frv',topic:(FRTOPICS.find(f=>norm(f.es)===norm((VT[e.topic]||{}).es||''))||{}).id})).filter(e=>e.topic));
@@ -3816,6 +5670,8 @@ function applyRequest(req){
   if(!req.mode){ toast('No he encontrado ese tema. Prueba, por ejemplo: «fracciones para quinto» o «present simple y present continuous».',6000); return false; }
   setMode(req.mode);
   const setLv=(id)=>{ if(req.level&&$(id)) $(id).value=String(req.level); };
+  if(req.mode==='eval'){ $('eSubj').value=req.evalSubj||'math'; setLv('eLevel'); }
+  if(req.mode==='dict'){ $('dLang').value=req.dict.lang; setLv('dLevel'); if(req.dict.lang!=='es'){ $('dSrc').value='frases'; } else if(req.dict.focus){ $('dSrc').value='frases'; $('dFocus').value=req.dict.focus; } else $('dSrc').value='texto'; }
   const pick=(sel,ids)=>{ if(!ids.length) return; document.querySelectorAll(sel).forEach(c=>c.checked=ids.includes(c.value)); };
   if(req.mode==='gram'){ document.querySelectorAll('#tenses input, #topics input').forEach(c=>c.checked=req.topics.includes(c.value)); }
   if(req.mode==='vocab'){ setLv('vLevel'); if(req.topics.length){ $('vAll').checked=true; pick('#vtopics input',req.topics); } if(req.acts.sopa) document.querySelector('[data-vact="vsearch"]').checked=true; if(req.acts.cruci) document.querySelector('[data-vact="vcross"]').checked=true; }
@@ -3858,7 +5714,12 @@ setMode($('mode').value||'gram');
 $('dynPanels').addEventListener('change',e=>{ render(); });
 try{ titleEdited=!!JSON.parse(localStorage.getItem(STORE)||'{}').__titleEdited; }catch(e){}
 document.querySelectorAll('#vocabPanel input, #vocabPanel select, #sciPanel input, #sciPanel select').forEach(el=>el.addEventListener('change',render));
-initPdfHelp(); initVoice(); initAdmin(); initHist(); initMine(); initAuth(); fitPreview(); render();
+initReader(); initBoard(); initClaustro();
+$('dynPanels').addEventListener('click',e=>{ if(e.target.closest('#dPlay')) openReader(DICT_CUR); });
+$('dynPanels').addEventListener('input',debounce(()=>{ const a=document.activeElement; if(a&&(a.id==='dCustom'||a.id==='eNames')) render(); },700));
+const FAMILY_ID = new URLSearchParams(location.search).get('f');
+if(FAMILY_ID && fbOn()){ initFamily(FAMILY_ID); }
+else { initPdfHelp(); initVoice(); initAdmin(); initHist(); initMine(); initAuth(); fitPreview(); render(); }
 
 </script>
 </body>
