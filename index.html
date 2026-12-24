@@ -3605,6 +3605,9 @@ const codeEmail = c => `${c}@lateacher.app`;
 const codePw = c => `LT-${c}-app`;
 const newCode = () => { let s=''; const r=crypto.getRandomValues(new Uint8Array(6)); r.forEach((x,i)=>s+=String(i===0?1+x%9:x%10)); return s; };
 const fmtCode = c => String(c).replace(/(\d{3})(\d{3})/,'$1 $2');
+function loadScript(src){
+  return new Promise((ok,ko)=>{ const el=document.createElement('script'); el.src=src; el.async=false; el.onload=ok; el.onerror=()=>ko(new Error('load '+src)); document.head.appendChild(el); });
+}
 async function loadFirebase(){
   if(window.firebase && window.firebase.firestore) return;
   for(const m of ['app','auth','firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
