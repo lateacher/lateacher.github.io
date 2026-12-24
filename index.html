@@ -684,6 +684,27 @@ body:not(.authed) .userbar{display:none}
 .sgrow p{margin:6px 0;white-space:pre-wrap}
 #sugModal textarea{min-height:130px;margin:8px 0}
 
+
+.ws.det .dethd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.detstars{font-size:20px;color:#1d1d1f;white-space:nowrap;text-align:right}
+.detrules{border:1.5px solid #1d1d1f;border-radius:12px;padding:8px 12px;font-family:var(--sys,sans-serif);font-size:9.5pt;line-height:1.4;margin:6px 0 10px}
+.detcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin:8px 0 12px}
+.detcard{border:1.5px solid #1d1d1f;border-radius:12px;padding:8px 8px 7px;text-align:center;font-family:var(--sys,sans-serif);font-size:9.5pt;line-height:1.3;break-inside:avoid}
+.detcard .detnm{display:block;font-size:11pt;font-weight:700;margin:3px 0}
+.detcard.vic{background:#f2f2f5;border-style:dashed}
+.detav{width:30px;height:30px;border-radius:50%;border:1.6px solid #1d1d1f;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13pt}
+.detmain{display:flex;gap:14px;align-items:flex-start;break-inside:avoid}
+.detgrid{max-width:100%;height:auto;flex:none}
+.detside{flex:1;min-width:110px;font-family:var(--sys,sans-serif)}
+.compass{font-size:9pt;text-align:center;line-height:1.15;color:#444;margin-bottom:10px}
+.detnh{font-size:8.5pt;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:4px}
+.detnotes{border-collapse:collapse;margin:0 auto 12px}
+.detnotes td{width:15px;height:15px;border:1px solid #1d1d1f}
+.detkill{border:1.5px solid #1d1d1f;border-radius:10px;padding:8px 10px 2px;font-size:10pt}
+.detkey{display:flex;gap:12px;align-items:flex-start}
+.detkey .detgrid{width:46%}
+.detkey .hint{flex:1;font-size:9pt}
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -721,6 +742,7 @@ body:not(.authed) .userbar{display:none}
     <button data-subj="len"><span class="si">📖</span><b>Lengua</b><small>De 1.º a 6.º</small></button>
     <button data-subj="dict"><span class="si">🎧</span><b>Dictados</b><small>Con audio · ES / EN / FR</small></button>
     <button data-subj="eval"><span class="si">🩺</span><b>Evaluación inicial</b><small>Prueba y hoja de registro</small></button>
+    <button data-subj="det"><span class="si">🕵️</span><b>Detectives</b><small>Casos de lógica · EN / ES</small></button>
     <button data-subj="fr"><span class="si">🇫🇷</span><b>Français</b><small>Vocabulaire et grammaire</small></button>
     <button data-subj="b1"><span class="si">🎓</span><b>Cambridge B1</b><small>Preliminary</small></button>
     <button data-subj="pt"><span class="si">🧩</span><b>PT</b><small>Pedagogía Terapéutica</small></button>
@@ -876,7 +898,7 @@ body:not(.authed) .userbar{display:none}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 15</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 16</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -1802,7 +1824,7 @@ function render(){
 }
 function _render(){
   document.body.classList.toggle('color', $('theme').value==='color');
-  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen,soc:renderSoc,mine:renderMine,dict:renderDict,eval:renderEval};
+  const DYN={math:renderMath,frg:renderFrg,frv:renderFrv,b1:renderB1,pt:renderPT,len:renderLen,soc:renderSoc,mine:renderMine,dict:renderDict,eval:renderEval,det:renderDet};
   if(DYN[mode()]){ const h=DYN[mode()](); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige el contenido de la ficha.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='sci'){ const h=renderSci(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige una unidad de Science.</p></div>'; fitPreview(); saveSettings(); return; }
   if(mode()==='vocab'){ const h=renderVocab(); $('preview').innerHTML = h || '<div class="page"><p class="note">Elige un tema de vocabulario.</p></div>'; fitPreview(); saveSettings(); return; }
@@ -3159,10 +3181,10 @@ Object.values(FRG).forEach(g=>g.plain=true); Object.values(B1GRAMMAR).forEach(g=
    MODES (grammar / vocabulary)
    ========================================================= */
 const mode = () => $('mode').value;
-const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], cm:[['sci','Natural Science'],['soc','Sociales']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], mine:[['mine','Mis listas']], dict:[['dict','Dictados']], eval:[['eval','Evaluación inicial']]};
-const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'cm',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'cm',mine:'mine',dict:'dict',eval:'eval'};
-const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel',dict:'dictPanel',eval:'evalPanel'};
-const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha',dict:'Dictado',eval:'Lo que ya sé'};
+const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], cm:[['sci','Natural Science'],['soc','Sociales']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], mine:[['mine','Mis listas']], dict:[['dict','Dictados']], eval:[['eval','Evaluación inicial']], det:[['det','Detectives']]};
+const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'cm',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'cm',mine:'mine',dict:'dict',eval:'eval',det:'det'};
+const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel',dict:'dictPanel',eval:'evalPanel',det:'detPanel'};
+const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha',dict:'Dictado',eval:'Lo que ya sé',det:'Logic puzzles'};
 function setMode(m){
   if(!PANEL[m]) m='gram';
   $('mode').value=m;
@@ -3222,7 +3244,7 @@ function buildDynPanels(){
     ${box('Curso','',LEVEL_SEL('lLevel'))}
     ${box('Ejercicios','Elige y ajusta cuántos.',`<div id="llist">${LTOPICS.map(t=>{ const h=t.blk!==lastBlk?`<div class="grp">${t.blk}</div>`:''; lastBlk=t.blk; return h+actHTML('l',t.id,t.es,t.def,['l_bv','l_tipos','l_sin','l_read'].includes(t.id),` data-lv="${t.lv[0]}-${t.lv[1]}"`); }).join('')}</div><div class="warn" id="lWarn"></div>`)}
   </div>`;
-  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt+socPanelHTML()+minePanelHTML()+dictPanelHTML()+evalPanelHTML();
+  $('dynPanels').innerHTML = math+len+frg+frv+b1+pt+socPanelHTML()+minePanelHTML()+dictPanelHTML()+evalPanelHTML()+detPanelHTML();
 }
 function versionsHtml(build){
   const versions=+$('versions').value, seed=+$('seed').value||1; let html='';
@@ -3679,7 +3701,7 @@ function histSet(v){ lsSet(HIST_KEY(),v.slice(0,60)); }
 function sameSheet(a,b){ return a.title===b.title && a.seed===b.seed && a.mode===b.mode; }
 function recordHistory(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ s.fav=h[i].fav; h.splice(i,1); } h.unshift(s); const favs=h.filter(x=>x.fav), rest=h.filter(x=>!x.fav).slice(0,30); histSet([...favs,...rest].sort((a,b)=>b.t-a.t)); }
 function toggleFavCurrent(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ h[i].fav=!h[i].fav; histSet(h); toast(h[i].fav?'★ Guardada en favoritas':'Quitada de favoritas'); } else { s.fav=true; h.unshift(s); histSet(h); toast('★ Guardada en favoritas'); } }
-const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Conocimiento del Medio · Natural Science',soc:'Conocimiento del Medio · Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',dict:'Dictados',eval:'Evaluación inicial'};
+const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Conocimiento del Medio · Natural Science',soc:'Conocimiento del Medio · Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',dict:'Dictados',eval:'Evaluación inicial',det:'Detectives'};
 function renderHist(){
   const h=histGet(); const favs=h.filter(x=>x.fav), rec=h.filter(x=>!x.fav);
   const row=x=>`<div class="hrow"><div class="hinfo"><b>${esc(x.title)}</b><span>${SUBJ_NAME[x.mode]||''} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div><div class="uact"><button class="pill" data-h="open" data-id="${x.id}">Abrir</button><button class="pill" data-h="fav" data-id="${x.id}">${x.fav?'★':'☆'}</button><button class="pill danger" data-h="del" data-id="${x.id}">Borrar</button></div></div>`;
@@ -3890,6 +3912,270 @@ async function shareCode(name,code){
 
 
 /* =========================================================
+   DETECTIVE: logic puzzles (who was alone with the victim?)
+   Each person in a different row and column. Beds, chairs and
+   rugs (or the floor) can be occupied; tables, TVs and plants not.
+   ========================================================= */
+const DET_FURN = {
+  bed:{occ:true, en:'bed', es:'una cama', esN:'cama'}, chair:{occ:true, en:'chair', es:'una silla', esN:'silla'}, rug:{occ:true, en:'rug', es:'una alfombra', esN:'alfombra'},
+  table:{occ:false, en:'table', es:'una mesa', esN:'mesa'}, tv:{occ:false, en:'TV', es:'una tele', esN:'tele'}, plant:{occ:false, en:'plant', es:'una planta', esN:'planta'}
+};
+const DET_PLACES = [
+  {en:'The beach house', es:'La casa de la playa', rooms:[['lounge','el salón'],['bedroom','el dormitorio'],['kitchen','la cocina'],['porch','el porche'],['bathroom','el baño']]},
+  {en:'The bakery', es:'La panadería', rooms:[['shop','la tienda'],['kitchen','el obrador'],['storeroom','el almacén'],['office','la oficina'],['café','la cafetería']]},
+  {en:'The school', es:'El colegio', rooms:[['classroom','la clase'],['library','la biblioteca'],['gym','el gimnasio'],['canteen','el comedor'],['hall','el pasillo']]},
+  {en:'The museum', es:'El museo', rooms:[['gallery','la galería'],['lobby','la entrada'],['shop','la tienda'],['workshop','el taller'],['café','la cafetería']]},
+  {en:'The hotel', es:'El hotel', rooms:[['lobby','la recepción'],['suite','la suite'],['restaurant','el restaurante'],['spa','el spa'],['bar','el bar']]},
+  {en:'The castle', es:'El castillo', rooms:[['throne room','el salón del trono'],['kitchen','la cocina'],['tower','la torre'],['chapel','la capilla'],['library','la biblioteca']]},
+  {en:'The ski lodge', es:'El refugio de esquí', rooms:[['lounge','el salón'],['dorm','el dormitorio'],['kitchen','la cocina'],['sauna','la sauna'],['shop','la tienda']]},
+  {en:'The theatre', es:'El teatro', rooms:[['stage','el escenario'],['dressing room','el camerino'],['foyer','el vestíbulo'],['box office','la taquilla'],['bar','el bar']]},
+  {en:'The cruise ship', es:'El crucero', rooms:[['deck','la cubierta'],['cabin','el camarote'],['casino','el casino'],['galley','la cocina'],['bridge','el puente']]},
+  {en:'The mansion', es:'La mansión', rooms:[['library','la biblioteca'],['study','el despacho'],['ballroom','el salón de baile'],['kitchen','la cocina'],['garden room','el invernadero']]}
+];
+const DET_NAMES = ['Abel','Bella','Cora','Dario','Elsa','Fede','Gala','Hugo','Iris','Jorge','Kira','Leo','Mara','Nico','Olga','Pablo','Rita','Simon','Teo','Uma','Wendy','Yuri','Zoe','Lucia','Marco','Nora','Oscar','Paula','Sofia','Tomas'];
+const DET_VICT = ['Vic','Vera','Vito','Viola','Vince','Velma','Victor','Vanessa'];
+const DET_TAGS = {en:['Let\'s start gently.','Nobody saw anything. Or did they?','Someone is lying… but not about where they were.','Think it through, detective.','The clues never lie.','Harder and harder, one step at a time.'],
+                  es:['Empecemos con calma.','Nadie vio nada… ¿o sí?','Alguien miente… pero no sobre dónde estaba.','Piénsalo bien, detective.','Las pistas nunca mienten.','Cada vez más difícil, paso a paso.']};
+const DET_LEVELS = {1:{N:4,rooms:2,types:['on','floor','window','next','room']},2:{N:5,rooms:3,types:['on','floor','window','next','notnext','room','notroom','row','col']},3:{N:6,rooms:3,types:['on','floor','window','next','notnext','room','notroom','row','col','ns','we','same','notsame']},4:{N:7,rooms:4,types:['on','floor','window','next','notnext','room','notroom','row','col','ns','we','same','notsame']}};
+function detGenerate(rng,level,lang){
+  const L=DET_LEVELS[level]||DET_LEVELS[1], N=L.N;
+  for(let attempt=0;attempt<60;attempt++){
+    const g=detLayout(rng,N,L.rooms); if(!g) continue;
+    const sol=detPerm(rng,g); if(!sol) continue;
+    // victim: a person whose room holds exactly one other person
+    const roomOf=c=>g.room[c];
+    const cands=sol.map((c,i)=>i).filter(i=>sol.filter((c2,j)=>j!==i&&roomOf(c2)===roomOf(sol[i])).length===1);
+    if(!cands.length) continue;
+    const vi=cands[Math.floor(rng()*cands.length)];
+    const cells=sol.slice(); const vcell=cells.splice(vi,1)[0]; // suspects = cells, victim = vcell
+    const killer=cells.findIndex(c=>roomOf(c)===roomOf(vcell));
+    const clues=detClues(rng,g,cells,vcell,L.types);
+    if(!clues) continue;
+    const seenI=new Set(), names=shuffle(DET_NAMES,rng).filter(n=>!seenI.has(n[0])&&seenI.add(n[0])).slice(0,N-1).sort(), vname=DET_VICT[Math.floor(rng()*DET_VICT.length)];
+    // reorder suspects alphabetically: names sorted, map indices
+    return {g,N,cells,vcell,killer,clues,names,vname,place:DET_PLACES[Math.floor(rng()*DET_PLACES.length)]};
+  }
+  return null;
+}
+function detLayout(rng,N,nRooms){
+  // rooms by guillotine splits
+  let rects=[[0,0,N,N]];
+  while(rects.length<nRooms){
+    rects.sort((a,b)=>(b[2]*b[3])-(a[2]*a[3])); const [x,y,w,h]=rects.shift();
+    if(w>=h&&w>=2){ const s=1+Math.floor(rng()*(w-1)); rects.push([x,y,s,h],[x+s,y,w-s,h]); }
+    else if(h>=2){ const s=1+Math.floor(rng()*(h-1)); rects.push([x,y,w,s],[x,y+s,w,h-s]); }
+    else return null;
+  }
+  if(rects.some(r=>r[2]*r[3]<3)) return null;
+  rects.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+  const room=new Array(N*N); rects.forEach((r,i)=>{ for(let yy=r[1];yy<r[1]+r[3];yy++) for(let xx=r[0];xx<r[0]+r[2];xx++) room[yy*N+xx]=i; });
+  const furn=new Array(N*N).fill(null), win=new Array(N*N).fill(null);
+  for(let c=0;c<N*N;c++){ const t=rng(); if(t<.30) furn[c]=['bed','chair','chair','rug'][Math.floor(rng()*4)]; else if(t<.50) furn[c]=['table','tv','plant','plant','table'][Math.floor(rng()*5)]; }
+  for(let c=0;c<N*N;c++){ const r=Math.floor(c/N), col=c%N; const sides=[]; if(r===0)sides.push('n'); if(r===N-1)sides.push('s'); if(col===0)sides.push('w'); if(col===N-1)sides.push('e'); if(sides.length&&rng()<.28) win[c]=sides[Math.floor(rng()*sides.length)]; }
+  // every room needs a free cell and something
+  for(let i=0;i<rects.length;i++){ const cs=room.map((v,c)=>v===i?c:-1).filter(c=>c>=0); if(!cs.some(c=>!furn[c]||DET_FURN[furn[c]].occ)) return null; }
+  return {N,room,furn,win,nRooms:rects.length,rects};
+}
+function detPerm(rng,g){
+  const N=g.N, cols=shuffle([...Array(N).keys()],rng), used=new Set(), out=[];
+  const ok=c=>!g.furn[c]||DET_FURN[g.furn[c]].occ;
+  const go=r=>{ if(r===N) return true; for(const col of shuffle(cols,rng)){ if(used.has(col)) continue; const c=r*N+col; if(!ok(c)) continue; used.add(col); out.push(c); if(go(r+1)) return true; used.delete(col); out.pop(); } return false; };
+  return go(0)?out:null;
+}
+function detAdj(g,c){ const N=g.N, r=Math.floor(c/N), col=c%N, a=[]; if(r>0)a.push(c-N); if(r<N-1)a.push(c+N); if(col>0)a.push(c-1); if(col<N-1)a.push(c+1); return a.filter(x=>g.room[x]===g.room[c]); }
+/* unary predicates */
+function detTest(g,cl,c){
+  const f=g.furn[c];
+  switch(cl.k){
+    case 'on': return f===cl.v;
+    case 'floor': return !f;
+    case 'window': return !!g.win[c];
+    case 'next': return detAdj(g,c).some(x=>g.furn[x]===cl.v);
+    case 'notnext': return !detAdj(g,c).some(x=>g.furn[x]===cl.v);
+    case 'room': return g.room[c]===cl.v;
+    case 'notroom': return g.room[c]!==cl.v;
+    case 'row': return Math.floor(c/g.N)===cl.v;
+    case 'col': return c%g.N===cl.v;
+  }
+  return true;
+}
+function detRel(g,cl,a,b){ const N=g.N; const ra=Math.floor(a/N), ca=a%N, rb=Math.floor(b/N), cb=b%N;
+  switch(cl.k){ case 'north': return ra<rb; case 'south': return ra>rb; case 'west': return ca<cb; case 'east': return ca>cb; case 'same': return g.room[a]===g.room[b]; case 'notsame': return g.room[a]!==g.room[b]; } return true; }
+function detSolve(g,clues,nS,limit=2){
+  const N=g.N, ok=c=>!g.furn[c]||DET_FURN[g.furn[c]].occ;
+  const dom=[]; for(let p=0;p<nS;p++){ dom.push([...Array(N*N).keys()].filter(c=>ok(c)&&clues.filter(x=>x.p===p&&!x.o).every(x=>detTest(g,x,c)))); if(!dom[p].length) return 0; }
+  const rel=clues.filter(x=>x.o!==undefined);
+  const order=[...Array(nS).keys()].sort((a,b)=>dom[a].length-dom[b].length);
+  const pos=new Array(nS).fill(-1), rows=new Set(), cols=new Set(); let count=0;
+  const go=k=>{
+    if(count>=limit) return;
+    if(k===nS){
+      let vr=-1,vc=-1; for(let r=0;r<N;r++) if(!rows.has(r)) vr=r; for(let c=0;c<N;c++) if(!cols.has(c)) vc=c;
+      const v=vr*N+vc; if(!ok(v)) return;
+      if(pos.filter(c=>g.room[c]===g.room[v]).length!==1) return;
+      count++; return; }
+    const p=order[k];
+    for(const c of dom[p]){ const r=Math.floor(c/N), col=c%N; if(rows.has(r)||cols.has(col)) continue;
+      pos[p]=c; let good=true;
+      for(const x of rel){ if(x.p!==p&&x.o!==p) continue; const a=pos[x.p], b=pos[x.o]; if(a<0||b<0) continue; if(!detRel(g,x,a,b)){ good=false; break; } }
+      if(good){ rows.add(r); cols.add(col); go(k+1); rows.delete(r); cols.delete(col); }
+      pos[p]=-1; if(count>=limit) return; }
+  };
+  go(0); return count;
+}
+function detClues(rng,g,cells,vcell,types){
+  const nS=cells.length, N=g.N, all=[];
+  cells.forEach((c,p)=>{
+    const f=g.furn[c];
+    if(types.includes('on') && f && DET_FURN[f].occ) all.push({p,k:'on',v:f});
+    if(types.includes('floor') && !f) all.push({p,k:'floor'});
+    if(types.includes('window') && g.win[c]) all.push({p,k:'window'});
+    const near=new Set(detAdj(g,c).map(x=>g.furn[x]).filter(Boolean));
+    if(types.includes('next')) near.forEach(v=>all.push({p,k:'next',v}));
+    if(types.includes('notnext')) Object.keys(DET_FURN).filter(v=>!near.has(v)&&g.furn.includes(v)).forEach(v=>all.push({p,k:'notnext',v}));
+    if(types.includes('room')) all.push({p,k:'room',v:g.room[c]});
+    if(types.includes('notroom')) for(let i=0;i<g.nRooms;i++) if(i!==g.room[c]) all.push({p,k:'notroom',v:i});
+    if(types.includes('row')) all.push({p,k:'row',v:Math.floor(c/N)});
+    if(types.includes('col')) all.push({p,k:'col',v:c%N});
+    for(let o=0;o<nS;o++){ if(o===p) continue; const d=cells[o];
+      if(types.includes('ns')){ if(Math.floor(c/N)<Math.floor(d/N)) all.push({p,o,k:'north'}); else all.push({p,o,k:'south'}); }
+      if(types.includes('we')){ if(c%N<d%N) all.push({p,o,k:'west'}); else all.push({p,o,k:'east'}); }
+      if(types.includes('same') && g.room[c]===g.room[d]) all.push({p,o,k:'same'});
+      if(types.includes('notsame') && g.room[c]!==g.room[d]) all.push({p,o,k:'notsame'}); }
+  });
+  // weight: easy clue kinds first for small grids; avoid giving rows/cols too often
+  const W={on:3,floor:2,window:3,next:3,notnext:2,room:2,notroom:2,row:1,col:1,north:2,south:2,west:2,east:2,same:2,notsame:2};
+  let pool=shuffle(all,rng).sort((a,b)=>(W[b.k]+rng()*2)-(W[a.k]+rng()*2));
+  const chosen=[];
+  // give every suspect one clue first
+  for(let p=0;p<nS;p++){ const i=pool.findIndex(x=>x.p===p&&!['row','col'].includes(x.k)); const j=i>=0?i:pool.findIndex(x=>x.p===p); if(j>=0) chosen.push(pool.splice(j,1)[0]); }
+  let n=detSolve(g,chosen,nS);
+  while(n!==1 && pool.length){
+    // pick the clue that shrinks the search the most among a few candidates
+    const tries=pool.slice(0,6); let best=null,bestN=99;
+    for(const t of tries){ const m=detSolve(g,chosen.concat([t]),nS,50); if(m>=1&&m<bestN){ best=t; bestN=m; } }
+    if(!best) best=pool[0];
+    pool.splice(pool.indexOf(best),1); chosen.push(best); n=detSolve(g,chosen,nS);
+    if(chosen.length>nS*3) return null;
+  }
+  if(n!==1) return null;
+  // prune redundant clues, keeping at least one per suspect
+  for(const c of shuffle(chosen.slice(),rng)){
+    const rest=chosen.filter(x=>x!==c); if(!rest.some(x=>x.p===c.p)) continue;
+    if(detSolve(g,rest,nS)===1) chosen.splice(chosen.indexOf(c),1);
+  }
+  if(chosen.some(x=>chosen.filter(y=>y.p===x.p).length>3)) return null;
+  return chosen;
+}
+const DET_ORD_EN=['1st','2nd','3rd','4th','5th','6th','7th'];
+function detClueText(cl,lang,P){
+  const F=DET_FURN, R=i=>lang==='es'?P.roomNames[i][1]:'the '+P.roomNames[i][0], who=i=>`<b>${esc(P.names[i])}</b>`;
+  const fe=v=>`a <b>${F[v].en}</b>`;
+  if(lang==='es') return ({
+    on:()=>`Estaba en ${F[cl.v].es.split(' ')[0]} <b>${F[cl.v].esN}</b>.`,
+    floor:()=>'No estaba sobre ningún mueble.', window:()=>'Estaba delante de una <b>ventana</b>.',
+    next:()=>`Estaba al lado de ${F[cl.v].es.split(' ')[0]} <b>${F[cl.v].esN}</b>.`, notnext:()=>`No estaba al lado de ${F[cl.v].es.split(' ')[0]} <b>${F[cl.v].esN}</b>.`,
+    room:()=>`Estaba en ${R(cl.v)}.`, notroom:()=>`No estaba en ${R(cl.v)}.`, row:()=>`Estaba en la fila ${cl.v+1}.`, col:()=>`Estaba en la columna ${cl.v+1}.`,
+    north:()=>`Estaba al norte de ${who(cl.o)}.`, south:()=>`Estaba al sur de ${who(cl.o)}.`, west:()=>`Estaba al oeste de ${who(cl.o)}.`, east:()=>`Estaba al este de ${who(cl.o)}.`,
+    same:()=>`Estaba en la misma sala que ${who(cl.o)}.`, notsame:()=>`No estaba en la misma sala que ${who(cl.o)}.`
+  })[cl.k]();
+  return ({
+    on:()=>`Was on a <b>${F[cl.v].en}</b>.`, floor:()=>"Wasn't on any furniture.", window:()=>'Was in front of a <b>window</b>.',
+    next:()=>`Was next to ${fe(cl.v)}.`, notnext:()=>`Wasn't next to ${fe(cl.v)}.`,
+    room:()=>`Was in ${R(cl.v)}.`, notroom:()=>`Wasn't in ${R(cl.v)}.`, row:()=>`Was in the ${DET_ORD_EN[cl.v]} row.`, col:()=>`Was in the ${DET_ORD_EN[cl.v]} column.`,
+    north:()=>`Was north of ${who(cl.o)}.`, south:()=>`Was south of ${who(cl.o)}.`, west:()=>`Was west of ${who(cl.o)}.`, east:()=>`Was east of ${who(cl.o)}.`,
+    same:()=>`Was in the same room as ${who(cl.o)}.`, notsame:()=>`Wasn't in the same room as ${who(cl.o)}.`
+  })[cl.k]();
+}
+/* ---------- drawing ---------- */
+function detIcon(kind,x,y,s){
+  const k='#1d1d1f', fill='#dcdce4', p=s*.14, X=x+p, Y=y+p, W=s-2*p;
+  switch(kind){
+    case 'bed': return `<rect x="${X+W*.12}" y="${Y}" width="${W*.76}" height="${W}" rx="5" fill="${fill}" stroke="${k}" stroke-width="2"/><rect x="${X+W*.22}" y="${Y+W*.08}" width="${W*.56}" height="${W*.22}" rx="4" fill="#fff" stroke="${k}" stroke-width="2"/><line x1="${X+W*.12}" y1="${Y+W*.42}" x2="${X+W*.88}" y2="${Y+W*.42}" stroke="${k}" stroke-width="2"/>`;
+    case 'chair': return `<rect x="${X+W*.2}" y="${Y+W*.05}" width="${W*.6}" height="${W*.45}" rx="8" fill="${fill}" stroke="${k}" stroke-width="2"/><rect x="${X+W*.12}" y="${Y+W*.42}" width="${W*.76}" height="${W*.48}" rx="8" fill="${fill}" stroke="${k}" stroke-width="2"/><rect x="${X+W*.3}" y="${Y+W*.55}" width="${W*.4}" height="${W*.2}" rx="3" fill="#fff" stroke="${k}" stroke-width="1.6"/>`;
+    case 'rug': return `<rect x="${X+W*.06}" y="${Y+W*.18}" width="${W*.88}" height="${W*.64}" rx="3" fill="#fff" stroke="${k}" stroke-width="2"/><rect x="${X+W*.16}" y="${Y+W*.28}" width="${W*.68}" height="${W*.44}" rx="2" fill="none" stroke="${k}" stroke-width="1.4" stroke-dasharray="3 3"/>`+[0,1,2,3,4].map(i=>`<line x1="${X+W*.06}" y1="${Y+W*(.24+i*.13)}" x2="${X}" y2="${Y+W*(.24+i*.13)}" stroke="${k}" stroke-width="1.4"/><line x1="${X+W*.94}" y1="${Y+W*(.24+i*.13)}" x2="${X+W}" y2="${Y+W*(.24+i*.13)}" stroke="${k}" stroke-width="1.4"/>`).join('');
+    case 'table': return `<rect x="${X+W*.04}" y="${Y+W*.18}" width="${W*.92}" height="${W*.56}" rx="6" fill="${fill}" stroke="${k}" stroke-width="2"/><rect x="${X+W*.12}" y="${Y+W*.74}" width="${W*.08}" height="${W*.14}" fill="${k}"/><rect x="${X+W*.8}" y="${Y+W*.74}" width="${W*.08}" height="${W*.14}" fill="${k}"/>`;
+    case 'tv': return `<rect x="${X+W*.08}" y="${Y+W*.12}" width="${W*.84}" height="${W*.56}" rx="5" fill="#fff" stroke="${k}" stroke-width="2"/><rect x="${X+W*.04}" y="${Y+W*.72}" width="${W*.92}" height="${W*.14}" fill="#8e8e93" stroke="${k}" stroke-width="1.6"/><text x="${X+W*.5}" y="${Y+W*.54}" font-size="${W*.38}" text-anchor="middle" fill="${k}">♪</text>`;
+    case 'plant': return `<path d="M${X+W*.3} ${Y+W*.62} L${X+W*.7} ${Y+W*.62} L${X+W*.64} ${Y+W*.95} L${X+W*.36} ${Y+W*.95} Z" fill="${fill}" stroke="${k}" stroke-width="2"/>`+[[-.3,.1],[-.15,0],[0,-.05],[.15,0],[.3,.1]].map(([dx,dy])=>`<path d="M${X+W*.5} ${Y+W*.62} L${X+W*(.5+dx)-W*.06} ${Y+W*(.18+dy)} L${X+W*(.5+dx)+W*.06} ${Y+W*(.2+dy)} Z" fill="#c9e4c5" stroke="${k}" stroke-width="1.5"/>`).join('');
+  }
+  return '';
+}
+function detSvg(P,opts={}){
+  const g=P.g, N=g.N, S=opts.cell||(N<=4?70:N===5?64:N===6?58:52), M=26, W=N*S, k='#1d1d1f';
+  let o=`<svg class="detgrid" viewBox="0 0 ${W+M+12} ${W+M+30}" width="${W+M+12}" height="${W+M+30}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Helvetica,Arial,sans-serif">`;
+  const ox=M, oy=8;
+  const shade=['#ffffff','#f1f1f4','#e7e7ec','#f7f7f9','#ececf0'];
+  for(let c=0;c<N*N;c++){ const r=Math.floor(c/N), col=c%N; o+=`<rect x="${ox+col*S}" y="${oy+r*S}" width="${S}" height="${S}" fill="${shade[g.room[c]%shade.length]}" stroke="#c7c7cc" stroke-width="1"/>`; }
+  for(let c=0;c<N*N;c++){ const r=Math.floor(c/N), col=c%N; if(g.furn[c]) o+=detIcon(g.furn[c],ox+col*S,oy+r*S,S); }
+  // walls between rooms
+  for(let c=0;c<N*N;c++){ const r=Math.floor(c/N), col=c%N;
+    if(col<N-1 && g.room[c]!==g.room[c+1]) o+=`<line x1="${ox+(col+1)*S}" y1="${oy+r*S}" x2="${ox+(col+1)*S}" y2="${oy+(r+1)*S}" stroke="${k}" stroke-width="4"/>`;
+    if(r<N-1 && g.room[c]!==g.room[c+N]) o+=`<line x1="${ox+col*S}" y1="${oy+(r+1)*S}" x2="${ox+(col+1)*S}" y2="${oy+(r+1)*S}" stroke="${k}" stroke-width="4"/>`; }
+  o+=`<rect x="${ox}" y="${oy}" width="${W}" height="${W}" fill="none" stroke="${k}" stroke-width="6"/>`;
+  // windows
+  for(let c=0;c<N*N;c++){ const w=g.win[c]; if(!w) continue; const r=Math.floor(c/N), col=c%N, a=S*.18, L=S-2*a;
+    if(w==='n'||w==='s'){ const yy=w==='n'?oy:oy+W; o+=`<rect x="${ox+col*S+a}" y="${yy-5}" width="${L}" height="10" rx="5" fill="#fff" stroke="${k}" stroke-width="2.4"/><line x1="${ox+col*S+a+4}" y1="${yy}" x2="${ox+col*S+a+L-4}" y2="${yy}" stroke="${k}" stroke-width="1.6"/>`; }
+    else { const xx=w==='w'?ox:ox+W; o+=`<rect x="${xx-5}" y="${oy+r*S+a}" width="10" height="${L}" rx="5" fill="#fff" stroke="${k}" stroke-width="2.4"/><line x1="${xx}" y1="${oy+r*S+a+4}" x2="${xx}" y2="${oy+r*S+a+L-4}" stroke="${k}" stroke-width="1.6"/>`; } }
+  // people (solution)
+  if(opts.people) opts.people.forEach(([c,label,strong])=>{ const r=Math.floor(c/N), col=c%N, cx=ox+col*S+S/2, cy=oy+r*S+S/2; o+=`<circle cx="${cx}" cy="${cy}" r="${S*.3}" fill="#fff" stroke="${k}" stroke-width="${strong?3.5:2}"/><text x="${cx}" y="${cy+S*.1}" font-size="${S*.28}" font-weight="700" text-anchor="middle" fill="${k}">${esc(label)}</text>`; });
+  // room labels on the bottom edge of each room
+  g.rects.forEach((rc,i)=>{ const name=(P.lang==='es'?P.roomNames[i][1].replace(/^(el|la|los|las) /,''):P.roomNames[i][0]).toUpperCase(); const cx=ox+(rc[0]+rc[2]/2)*S, cy=oy+(rc[1]+rc[3])*S; const fs=Math.min(11,S*.24), w=name.length*fs*.72+12;
+    o+=`<rect x="${cx-w/2}" y="${cy-fs*.85}" width="${w}" height="${fs*1.7}" rx="${fs*.85}" fill="#fff" stroke="${k}" stroke-width="${fs>9?2:1.4}"/><text x="${cx}" y="${cy+fs*.38}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="${k}" letter-spacing=".04em">${esc(name)}</text>`; });
+  for(let i=0;i<N;i++){ o+=`<text x="${ox-12}" y="${oy+i*S+S/2+5}" font-size="14" text-anchor="middle" fill="#6e6e73">${i+1}</text><text x="${ox+i*S+S/2}" y="${oy+W+24}" font-size="14" text-anchor="middle" fill="#6e6e73">${i+1}</text>`; }
+  return o+'</svg>';
+}
+function detNotes(N){ return `<table class="detnotes">${Array.from({length:N},()=>`<tr>${'<td></td>'.repeat(N)}</tr>`).join('')}</table>`; }
+function detPanelHTML(){
+  return `<div id="detPanel" style="display:none">
+    ${box('Idioma','',`<select id="detLang"><option value="en">English</option><option value="es">Español</option></select>`)}
+    ${box('Dificultad','',`<select id="detLevel"><option value="1">★ Fácil · 4×4, 3 sospechosos</option><option value="2" selected>★★ Media · 5×5, 4 sospechosos</option><option value="3">★★★ Difícil · 6×6, 5 sospechosos</option><option value="4">★★★★ Experto · 7×7, 6 sospechosos</option></select>`)}
+    ${box('Historia','',`<select id="detTheme"><option value="crime">Crimen (víctima y culpable)</option><option value="theft">Robo (objeto robado y ladrón)</option></select>`)}
+    ${box('Número de casos','Uno por página.',`<input type="number" id="detN" min="1" max="6" value="2">`)}
+    <div class="warn" id="detWarn"></div>
+  </div>`;
+}
+const DET_OBJ={en:['The golden trophy','The magic hat','The pirate map','The diamond necklace','The secret recipe'],es:['El trofeo de oro','El sombrero mágico','El mapa pirata','El collar de diamantes','La receta secreta']};
+function renderDet(){
+  const lang=$('detLang').value, level=+$('detLevel').value, theme=$('detTheme').value, nCases=Math.max(1,Math.min(6,+$('detN').value||2));
+  const versions=+$('versions').value, seed0=+$('seed').value||1;
+  if(!titleEdited) $('title').value = lang==='es'?'Detectives':'Detective cases';
+  { const sub=$('subtitle').value.trim(); if(!sub||Object.values(SUBTITLE).includes(sub)||/^(Logic puzzles|Casos de lógica)$/.test(sub)) $('subtitle').value=lang==='es'?'Casos de lógica':'Logic puzzles'; }
+  $('detWarn').textContent='';
+  const ed=$('optEdit').checked, pgc='page'+($('size').value==='big'?' big':'');
+  const T = lang==='es'
+    ? {case:'Caso',killer:theme==='theft'?'El ladrón es…':'El culpable es…',notes:'TUS NOTAS',victim:theme==='theft'?'Lo robado. Estaba en la última casilla libre, a solas con el ladrón.':'La víctima. Estaba en la última casilla libre, a solas con el culpable.',
+       rules:`<b>Cómo se juega.</b> Cada persona estaba en una fila y una columna distintas. Solo se puede estar en una <b>cama</b>, una <b>silla</b>, una <b>alfombra</b> o en el suelo; nunca en una mesa, una tele o una planta. «Al lado de» = arriba, abajo, a la izquierda o a la derecha, en la misma sala. Norte = cualquier fila de arriba; oeste = cualquier columna a la izquierda. ${theme==='theft'?'Lo robado está en la última casilla libre: quien estaba a solas con ello en la misma sala es el ladrón.':'La víctima está en la última casilla libre: quien estaba a solas con ella en la misma sala es el culpable.'}`, sol:'Soluciones'}
+    : {case:'Case',killer:theme==='theft'?'The thief is…':'The killer is…',notes:'YOUR NOTES',victim:theme==='theft'?'The stolen object. Was in the last free square, alone with the thief.':'The victim. Was in the last free square, alone with the killer.',
+       rules:`<b>How to play.</b> Each person was in a different row and column. People can only be on a <b>bed</b>, a <b>chair</b>, a <b>rug</b> or on the floor — never on a table, a TV or a plant. «Next to» = above, below, left or right, in the same room. North = any row above; west = any column to the left. ${theme==='theft'?'The stolen object is in the last free square: whoever was alone with it in the same room is the thief.':'The victim is in the last free square: whoever was alone with them in the same room is the killer.'}`, sol:'Answer key'};
+  let html='', keys='';
+  for(let v=0;v<versions;v++){
+    const label=versions>1?'Version '+'ABCD'[v]:'';
+    for(let i=0;i<nCases;i++){
+      const rng=mulberry(seed0+v*7919+i*131);
+      const P=detGenerate(rng,level,lang);
+      if(!P){ $('detWarn').textContent='No se ha podido crear un caso. Pulsa «Nueva versión».'; continue; }
+      P.lang=lang; P.roomNames=shuffle(P.place.rooms,rng).slice(0,P.g.nRooms);
+      const objName=DET_OBJ[lang][Math.floor(rng()*DET_OBJ[lang].length)];
+      const vname=theme==='theft'?objName:P.vname;
+      const tag=DET_TAGS[lang][Math.min(DET_TAGS[lang].length-1,level+i)];
+      const stars='★'.repeat(level)+'<span style="opacity:.25">'+'★'.repeat(5-level)+'</span>';
+      const cards=P.names.map((nm,p)=>`<div class="detcard"><div class="detav">${esc(nm[0])}</div><span class="detnm">${esc(nm)}</span><div class="detclue">${P.clues.filter(c=>c.p===p).map(c=>detClueText(c,lang,P)).join(' ')}</div></div>`).join('')
+        +`<div class="detcard vic"><div class="detav">${theme==='theft'?'?':'✕'}</div><span class="detnm">${esc(theme==='theft'?(lang==='es'?'Lo robado':'Stolen'):vname)}</span><div class="detclue">${theme==='theft'?`<i>${esc(objName)}.</i> `:''}${T.victim}</div></div>`;
+      const head=`<div class="dethd"><div><h1><span class="mark">${T.case} ${i+1}. ${esc(P.place[lang])}</span></h1><div class="subt">${esc(tag)}</div></div><div class="detstars">${stars}${label?`<div class="badge">${label}</div>`:''}</div></div>`;
+      const rules = i===0 && $('optGrammar').checked ? `<div class="detrules">${T.rules}</div>` : '';
+      const student = i===0 && $('optStudent').checked ? `<div class="student"><div>${LABELS[lang].name}</div><div>${LABELS[lang].cls}</div><div>${LABELS[lang].date}</div></div>` : '';
+      html+=`<div class="${pgc}" contenteditable="${ed}" spellcheck="false"><div class="ws det">${head}${student}${rules}<div class="detcards">${cards}</div><div class="detmain">${detSvg(P)}<div class="detside"><div class="compass">N<br>↑<br>W ← · → E<br>↓<br>S</div><div class="detnh">${T.notes}</div>${detNotes(P.g.N)}<div class="detkill">${T.killer}<div class="wline"></div></div></div></div><footer class="f">${qrFooter(lang)}Code ${seed0+v*7919+i*131}</footer></div></div>`;
+      const people=P.cells.map((c,p)=>[c,P.names[p][0],p===P.killer]).concat([[P.vcell,theme==='theft'?'★':'✕',false]]);
+      const where=P.cells.map((c,p)=>`${esc(P.names[p])}: ${lang==='es'?'columna':'col'} ${c%P.g.N+1}, ${lang==='es'?'fila':'row'} ${Math.floor(c/P.g.N)+1}`).join(' · ');
+      keys+=`<div class="sec"><h3>${T.case} ${i+1}. ${esc(P.place[lang])} — ${T.killer.replace('…','')} <u>${esc(P.names[P.killer])}</u></h3><div class="detkey">${detSvg(P,{people,cell:34})}<p class="hint">${where}</p></div></div>`;
+    }
+    if($('optKey').checked && keys){ html+=`<div class="${pgc}" contenteditable="${ed}"><div class="ws key"><div class="hd"><div><h1><span class="mark">${T.sol}${label?' · '+label:''}</span></h1><div class="subt">${esc($('title').value)}</div></div></div>${keys}${curriculumBox()}<footer class="f">Code ${seed0}</footer></div></div>`; KEYS_ACC.push(`<div class="page"><div class="ws key">${keys}</div></div>`); }
+    keys='';
+  }
+  return html;
+}
+
+/* =========================================================
    ESTADÍSTICAS DE USO + BUZÓN DE SUGERENCIAS
    ========================================================= */
 function logEvent(kind,extra){
@@ -3902,7 +4188,7 @@ function admTab(t){
   $('admPeople').style.display=t==='people'?'':'none'; $('admStats').style.display=t==='stats'?'':'none'; $('admSug').style.display=t==='sug'?'':'none';
   if(t==='stats') renderStats(); if(t==='sug') renderSug();
 }
-const SUBJ_SHORT={gram:'Inglés',vocab:'Inglés',sci:'Natural Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',dict:'Dictados',eval:'Evaluación inicial',frg:'Français',frv:'Français',b1:'Cambridge B1',pt:'PT',mine:'Mis listas'};
+const SUBJ_SHORT={gram:'Inglés',vocab:'Inglés',sci:'Natural Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',dict:'Dictados',eval:'Evaluación inicial',frg:'Français',frv:'Français',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',det:'Detectives'};
 function barsHtml(obj,max=8){ const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max); const top=Math.max(1,...e.map(x=>x[1])); return e.length?`<div class="bars">${e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.round(v/top*100)}%"></i><em>${v}</em></div>`).join('')}</div>`:'<p class="note">Todavía no hay datos.</p>'; }
 async function renderStats(){
   const el=$('admStats'); el.innerHTML='<p class="note">Cargando…</p>';
@@ -5607,6 +5893,7 @@ function curriculumFor(){
   if(m==='math'){ area='mat'; MTOPICS.filter(t=>isOn('ma:'+t.id)).forEach(t=>addM(MAT_GRP[t.id])); }
   else if(m==='len'){ area='len'; LTOPICS.filter(t=>isOn('la:'+t.id)).forEach(t=>{ const c=LEN_CUR[t.blk]; if(c){ c[0].forEach(x=>ces.add(x)); c[1].forEach(x=>blq.add(x)); } if(t.id==='l_dict') ces.add(2); }); }
   else if(m==='eval'){ const s=$('eSubj').value; if(s==='math'){ area='mat'; evalTopicsFor('math',Math.max(1,+$('eLevel').value-1)).forEach(t=>addM(MAT_GRP[t.id])); } else if(s==='len'){ area='len'; [4,5,9].forEach(x=>ces.add(x)); ['B','D'].forEach(x=>blq.add(x)); } else { area='le'; [1,2,5].forEach(x=>ces.add(x)); blq.add('A'); } }
+  else if(m==='det'){ if($('detLang').value==='en'){ area='le'; [1,5].forEach(x=>ces.add(x)); blq.add('A'); } else { area='mat'; [3,4,6].forEach(x=>ces.add(x)); ['3.1','4.1','6.1'].forEach(x=>crit.add(x)); blq.add('C'); } }
   else if(m==='dict'){ if($('dLang').value==='es'){ area='len'; [2,5,9].forEach(x=>ces.add(x)); ['B','D'].forEach(x=>blq.add(x)); } else { area='le'; [1,2].forEach(x=>ces.add(x)); blq.add('A'); } }
   else if(['gram','vocab','frg','frv','b1','mine'].includes(m)){ area='le'; [1,2,5].forEach(x=>ces.add(x)); blq.add('A'); if(m!=='vocab'&&m!=='frv') blq.add('B'); if(m==='b1'){ ces.add(3); } }
   else if(m==='sci'){ area='cm'; ces.add(2); blq.add('A');
@@ -5866,6 +6153,7 @@ function parseRequest(text){
       const R={bv:['b y v','b v','be y uve','la b y la v'],gj:['g y j','g j','ge y jota'],h:['la h','h','hache'],lly:['ll y y','ll y','elle y'],czq:['c z','c y z','qu','ce zeta'],rr:['r y rr','rr','erre'],tilde:['tilde','tildes','acentos','acentuacion']};
       let focus=null; for(const [id,ws] of Object.entries(R)) if(ws.some(w=>h0(norm(w)))){ focus=id; break; }
       return {mode:'dict',topics:[],level,acts:{},adapt:has('dislexia')?'dys':null,versions:null,dict:{lang,focus}}; } }
+  { const T1=' '+norm(text)+' '; if(['detective','detectives','misterio','asesinato','crimen','murdoku','murdokus','quien fue'].some(w=>T1.includes(' '+w+' '))) return {mode:'det',topics:[],level,acts:{},adapt:null,versions:null}; }
   // choose mode
   let cand=found;
   if(isFr) cand=found.filter(e=>e.mode==='frg'||e.mode==='frv').concat(found.filter(e=>e.mode==='vocab').map(e=>({...e,mode:'frv',topic:(FRTOPICS.find(f=>norm(f.es)===norm((VT[e.topic]||{}).es||''))||{}).id})).filter(e=>e.topic));
