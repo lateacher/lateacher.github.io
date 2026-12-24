@@ -1,7 +1,7 @@
 /* La Teacher App: offline support.
    The page and the user list are fetched from the network first (so updates
    and access changes arrive), with the cached copy used when offline. */
-const CACHE = 'lateacher-v6';
+const CACHE = 'lateacher-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,6 +14,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const same = url.origin === location.origin;
+  // Firebase (login and user list) always goes straight to the network.
+  if (!same && url.hostname !== 'www.gstatic.com' && url.hostname !== 'fonts.googleapis.com' && url.hostname !== 'fonts.gstatic.com') return;
   if (same && url.pathname.endsWith('users.json')) {
     e.respondWith(fetch(req, {cache: 'no-store'}).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./users.json', copy)); return res; })
       .catch(() => caches.match('./users.json')));

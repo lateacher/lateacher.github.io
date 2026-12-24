@@ -535,6 +535,20 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 #myText{font-family:var(--sys);font-size:16px;min-height:150px}
 #minePanel .box>input,#minePanel .box>textarea{margin-bottom:8px}
 
+
+.ltabs{display:flex;background:#f5f5f7;border-radius:980px;padding:3px}
+.ltabs button{flex:1;border:0;background:transparent;border-radius:980px;padding:9px;font-family:var(--sys);font-size:15px;font-weight:500;color:#1d1d1f;cursor:pointer}
+.ltabs button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.st{font-style:normal;font-weight:600}
+.st.pending{color:#b25000}.st.approved{color:#1a7f37}.st.blocked{color:#d70015}
+#lgPending .lsub{margin:8px 0}
+
+
+.codein{text-align:center;font-size:26px !important;letter-spacing:.18em;font-variant-numeric:tabular-nums;font-weight:600}
+.bigcode{text-align:center;font-size:30px;font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums;background:#f5f5f7;border-radius:14px;padding:14px 8px}
+.newcode{margin-top:16px;background:#eef6ff;border-radius:16px;padding:14px}
+.newcode p{margin:0 0 8px}
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -712,12 +726,45 @@ ol.ord>li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
   <input type="text" id="lgUser" placeholder="Usuario" autocomplete="username" autocapitalize="none" required>
   <input type="password" id="lgPass" placeholder="Contraseña" autocomplete="current-password" required>
   <div class="lerr" id="lgErr"></div>
-  <button type="submit" class="btn primary">Entrar</button>
+  <button type="submit" class="btn primary" id="lgSubmit">Entrar</button>
   <p class="lnote">¿No tienes acceso? Pídeselo a la administradora.</p>
-</form></div>
+</form>
+<form class="lcard" id="lgCodeForm" style="display:none" autocomplete="off">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <p class="lsub">Escribe tu código de acceso.</p>
+  <input type="text" id="lgCode" class="codein" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="000000" autocomplete="one-time-code">
+  <div class="lerr" id="lgCErr"></div>
+  <button type="submit" class="btn primary">Entrar</button>
+  <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
+</form>
+<div class="lcard" id="lgSetup" style="display:none">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <p class="lsub"><b>Primera vez.</b> Este será tu código de administradora. Apúntalo en un lugar seguro.</p>
+  <div class="bigcode" id="lgSCode"></div>
+  <button type="button" class="linkbtn" id="lgSCopy">Copiar código</button>
+  <input type="text" id="lgSName" placeholder="Tu nombre">
+  <div class="lerr" id="lgSErr"></div>
+  <button type="button" class="btn primary" id="lgSGo">Crear y entrar</button>
+</div>
+<div class="lcard" id="lgPending" style="display:none">
+  <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
+  <p class="lsub" id="lgPendMsg"></p>
+</div></div>
 <div class="modal" id="adminModal"><div class="mcard wide">
   <div class="mhead"><h3>Usuarios</h3><button class="linkbtn" id="uclose">Cerrar</button></div>
   <div id="ulist"></div>
+  <div class="uadd" id="fbAdd" style="display:none">
+    <h4>Dar acceso a una compañera</h4>
+    <input type="text" id="fbName" placeholder="Nombre (p. ej. Carmen López)">
+    <select id="fbRole"><option value="teacher">Profe</option><option value="admin">Administradora</option></select>
+    <button class="btn secondary" id="fbCreate">Crear código</button>
+    <p class="note">La app inventa un código de 6 números. Los cambios (bloquear, eliminar…) son inmediatos.</p>
+  </div>
+  <div class="newcode" id="fbNewCode" style="display:none">
+    <p>Código de <b id="fbNCName"></b>:</p>
+    <div class="bigcode" id="fbNCCode"></div>
+    <div class="mybtns"><button class="btn secondary" id="fbNCCopy">Copiar</button><button class="btn primary" id="fbNCShare">Enviar por WhatsApp…</button></div>
+  </div>
   <div class="uadd">
     <h4>Añadir una usuaria</h4>
     <input type="text" id="uName" placeholder="Nombre (p. ej. Carmen López)">
@@ -3472,6 +3519,7 @@ function enterApp(user){
   if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
 }
 async function initAuth(){
+  if(fbOn()) return initFbAuth();
   await loadUsers();
   const s=lsGet(AUTH_KEY);
   const u = s && findUser(s.u);
@@ -3540,6 +3588,127 @@ async function exportUsers(){
   try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'users.json'}); USERS_DIRTY=false; renderAdmin(); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download='users.json'; document.body.appendChild(a); a.click(); a.remove();
   USERS_DIRTY=false; renderAdmin();
+}
+
+/* =========================================================
+   FIREBASE ACCESS (when configured): everyone enters with a
+   6-digit numeric code. The admin creates, blocks or removes
+   codes from the app and changes are live. While the config
+   below is empty, the app keeps using users.json.
+   ========================================================= */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyATePkSbkQlA0bzerdyWnM09wlKVG5cy28", authDomain:"lateacher-6496f.firebaseapp.com", projectId:"lateacher-6496f", storageBucket:"lateacher-6496f.firebasestorage.app", messagingSenderId:"394049082793", appId:"1:394049082793:web:06fd671eabb554a3f420b8"};          // ← {apiKey:"…", authDomain:"…", projectId:"…", appId:"…"}
+const FB_VER = '10.12.2';
+let FB = null;
+const fbOn = () => !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey);
+const FB_CACHE = 'lt-fb-ok';
+const codeEmail = c => `${c}@lateacher.app`;
+const codePw = c => `LT-${c}-app`;
+const newCode = () => { let s=''; const r=crypto.getRandomValues(new Uint8Array(6)); r.forEach((x,i)=>s+=String(i===0?1+x%9:x%10)); return s; };
+const fmtCode = c => String(c).replace(/(\d{3})(\d{3})/,'$1 $2');
+async function loadFirebase(){
+  if(window.firebase && window.firebase.firestore) return;
+  for(const m of ['app','auth','firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
+}
+function fbErr(e){
+  const c=(e&&e.code)||'';
+  return ({'auth/invalid-credential':'Código incorrecto.','auth/invalid-login-credentials':'Código incorrecto.','auth/user-not-found':'Código incorrecto.','auth/wrong-password':'Código incorrecto.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'No hay conexión a internet.','auth/operation-not-allowed':'Falta activar «Correo electrónico/contraseña» en Firebase.'})[c] || 'No se ha podido entrar. Inténtalo de nuevo.';
+}
+function fbView(v,msg){
+  document.body.classList.remove('authed'); $('login').classList.add('on');
+  ['lgForm','lgCodeForm','lgSetup','lgPending'].forEach(id=>$(id).style.display='none');
+  $(v).style.display='';
+  if(v==='lgCodeForm') $('lgCErr').textContent=msg||'';
+  if(v==='lgPending') $('lgPendMsg').textContent=msg||'';
+  if(v==='lgSetup'){ $('lgSCode').textContent=fmtCode(FB.setupCode=FB.setupCode||newCode()); $('lgSErr').textContent=msg||''; }
+}
+async function fbCheckAccess(user){
+  let snap; try{ snap=await FB.db.collection('users').doc(user.uid).get(); }catch(e){
+    const c=lsGet(FB_CACHE); if(c&&c.uid===user.uid){ enterApp({u:user.uid,n:c.n,role:c.role}); return; }
+    fbView('lgCodeForm','No se ha podido comprobar tu acceso. Revisa la conexión.'); return; }
+  const d=snap.exists?snap.data():null;
+  if(d && d.status==='active'){ lsSet(FB_CACHE,{uid:user.uid,n:d.name,role:d.role}); enterApp({u:user.uid,n:d.name,role:d.role}); return; }
+  localStorage.removeItem(FB_CACHE);
+  FB.msg = d&&d.status==='blocked' ? 'Este código está bloqueado. Habla con la administradora.' : 'Este código ya no tiene acceso.';
+  await FB.auth.signOut();
+  fbView('lgCodeForm', FB.msg);
+}
+async function initFbAuth(){
+  fbView('lgCodeForm','');
+  try{ await loadFirebase(); }catch(e){
+    const c=lsGet(FB_CACHE); if(c){ enterApp({u:c.uid,n:c.n,role:c.role}); toast('Sin conexión: usando tu último acceso.',4000); return; }
+    $('lgCErr').textContent='Necesitas internet para entrar la primera vez.'; return; }
+  const app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+  FB = {app, auth:firebase.auth(), db:firebase.firestore()};
+  try{ FB.db.enablePersistence && FB.db.enablePersistence().catch(()=>{}); }catch(e){}
+  let setupDone=true; try{ setupDone=(await FB.db.collection('meta').doc('setup').get()).exists; }catch(e){}
+  FB.auth.onAuthStateChanged(u=>{ if(u) fbCheckAccess(u); else { ME=null; fbView(setupDone?'lgCodeForm':'lgSetup', FB.msg||''); FB.msg=''; } });
+  $('lgCodeForm').onsubmit=async e=>{ e.preventDefault(); const code=$('lgCode').value.replace(/\D/g,'');
+    if(code.length!==6){ $('lgCErr').textContent='El código tiene 6 números.'; return; }
+    $('lgCErr').textContent='Comprobando…';
+    try{ await FB.auth.signInWithEmailAndPassword(codeEmail(code),codePw(code)); $('lgCode').value=''; }catch(err){ $('lgCErr').textContent=fbErr(err); } };
+  $('lgSGo').onclick=async()=>{ const name=$('lgSName').value.trim()||'Administradora', code=FB.setupCode;
+    $('lgSErr').textContent='Creando…';
+    try{ const cred=await FB.auth.createUserWithEmailAndPassword(codeEmail(code),codePw(code)); const uid=(cred&&cred.user&&cred.user.uid)||FB.auth.currentUser.uid;
+      await FB.db.collection('users').doc(uid).set({name,role:'admin',status:'active',code,created:Date.now()});
+      await FB.db.collection('meta').doc('setup').set({done:true,at:Date.now()});
+      setupDone=true; fbCheckAccess(FB.auth.currentUser);
+    }catch(err){ $('lgSErr').textContent=fbErr(err)+' Revisa los pasos de Firebase.'; } };
+  $('lgSCopy').onclick=()=>copyText(FB.setupCode);
+  $('logoutBtn').onclick=()=>{ localStorage.removeItem(FB_CACHE); FB.auth.signOut(); };
+  $('adminBtn').onclick=openFbAdmin;
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast('Copiado ✓'); }catch(e){ toast(t,6000); } }
+async function shareCode(name,code){
+  const text=`Tu código para entrar en La Teacher App (https://lateacher.github.io) es: ${fmtCode(code)}`;
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  copyText(text);
+}
+/* ---------- admin panel (Firebase, codes) ---------- */
+let FB_USERS=[];
+async function fbLoadUsers(){ const q=await FB.db.collection('users').get(); FB_USERS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1)||(a.name||'').localeCompare(b.name||'','es')); }
+function renderFbAdmin(){
+  $('ulist').innerHTML = FB_USERS.map((x,i)=>`<div class="urow ${x.status==='blocked'?'off':''}">
+     <div class="uinfo"><b>${esc(x.name||'Sin nombre')}</b><span>${x.role==='admin'?'Administradora':'Profe'} · <em class="st ${x.status==='active'?'approved':'blocked'}">${x.status==='active'?'Puede entrar':'Bloqueada'}</em>${x.code?` · código ${fmtCode(x.code)}`:''}</span></div>
+     <div class="uact">${x.id===ME.u?'<span class="ume">Tú</span>':`
+       <button class="pill ${x.status==='active'?'no':'ok'}" data-i="${i}" data-a="toggle">${x.status==='active'?'Bloquear':'Desbloquear'}</button>
+       ${x.code?`<button class="pill" data-i="${i}" data-a="share">Enviar código</button>`:''}
+       <button class="pill" data-i="${i}" data-a="newcode">Nuevo código</button>
+       <button class="pill" data-i="${i}" data-a="role">${x.role==='admin'?'Quitar admin':'Hacer admin'}</button>
+       <button class="pill danger" data-i="${i}" data-a="del">Eliminar</button>`}</div></div>`).join('') || '<p class="note">Todavía no hay nadie más.</p>';
+}
+async function fbCreateAccount(name,role){
+  for(let t=0;t<4;t++){
+    const code=newCode();
+    const sec = (firebase.apps||[]).find(a=>a&&a.name==='lt-sec') || firebase.initializeApp(FIREBASE_CONFIG,'lt-sec');
+    try{ const cred=await sec.auth().createUserWithEmailAndPassword(codeEmail(code),codePw(code)); const uid=(cred&&cred.user&&cred.user.uid)||sec.auth().currentUser.uid; await sec.auth().signOut();
+      await FB.db.collection('users').doc(uid).set({name,role,status:'active',code,created:Date.now()}); return code;
+    }catch(e){ if(e&&e.code==='auth/email-already-in-use') continue; throw e; }
+  }
+  throw new Error('no-code');
+}
+async function openFbAdmin(){
+  $('adminModal').classList.add('on'); $('ulist').innerHTML='<p class="note">Cargando…</p>';
+  document.querySelector('#adminModal .uadd').style.display='none'; $('usave').style.display='none'; $('fbAdd').style.display='';
+  $('fbNewCode').style.display='none';
+  try{ await fbLoadUsers(); renderFbAdmin(); }catch(e){ $('ulist').innerHTML='<p class="note">No se ha podido cargar la lista. Revisa la conexión o las reglas de Firebase.</p>'; }
+  $('fbCreate').onclick=async()=>{ const name=$('fbName').value.trim(); if(!name){ toast('Escribe el nombre.'); return; }
+    $('fbCreate').disabled=true; $('fbCreate').textContent='Creando…';
+    try{ const code=await fbCreateAccount(name,$('fbRole').value); $('fbName').value=''; showNewCode(name,code); await fbLoadUsers(); renderFbAdmin(); }
+    catch(e){ toast('No se ha podido crear el código. Revisa la conexión.'); }
+    $('fbCreate').disabled=false; $('fbCreate').textContent='Crear código'; };
+  $('ulist').onclick=async e=>{ const b=e.target.closest('button[data-a]'); if(!b) return; const x=FB_USERS[+b.dataset.i]; const ref=FB.db.collection('users').doc(x.id);
+    try{
+      if(b.dataset.a==='toggle') await ref.update({status:x.status==='active'?'blocked':'active'});
+      if(b.dataset.a==='role') await ref.update({role:x.role==='admin'?'teacher':'admin'});
+      if(b.dataset.a==='share'){ shareCode(x.name,x.code); return; }
+      if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role); await ref.delete(); showNewCode(x.name,code); }
+      if(b.dataset.a==='del'){ if(!confirmBox(`¿Eliminar a ${x.name}? Su código dejará de funcionar.`)) return; await ref.delete(); }
+      await fbLoadUsers(); renderFbAdmin();
+    }catch(err){ toast('No se ha podido guardar el cambio.'); } };
+}
+function showNewCode(name,code){
+  $('fbNewCode').style.display=''; $('fbNCName').textContent=name; $('fbNCCode').textContent=fmtCode(code);
+  $('fbNCCopy').onclick=()=>copyText(code); $('fbNCShare').onclick=()=>shareCode(name,code);
 }
 
 /* =========================================================
