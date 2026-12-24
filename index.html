@@ -664,6 +664,26 @@ body:not(.authed) .userbar{display:none}
 .fab{top:calc(58px + env(safe-area-inset-top)) !important}
 @media print{ body{padding-top:0} .userbar{display:none !important} }
 
+
+.admtabs{display:flex;background:#f0f0f2;border-radius:10px;padding:3px;margin:0 0 14px;gap:2px}
+.admtabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:14px;font-family:var(--sys);cursor:pointer;position:relative;color:#1d1d1f}
+.admtabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stcard{background:#f5f5f7;border-radius:14px;padding:12px}
+.stcard b{display:block;font-size:28px;letter-spacing:-.02em}
+.stcard span{font-size:13px;color:#6e6e73}
+.sth{font-size:16px;font-weight:600;margin:16px 0 8px}
+.bars .bar{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars .bar i{display:block;height:12px;border-radius:6px;background:var(--blue);min-width:2px}
+.bars .bar em{font-style:normal;color:#6e6e73;text-align:right}
+.days{display:flex;align-items:flex-end;gap:2px;height:80px;border-bottom:1px solid #d2d2d7}
+.days i{flex:1;background:var(--blue);border-radius:2px 2px 0 0;min-height:1px;opacity:.85}
+.dayslab{display:flex;justify-content:space-between;font-size:11px;color:#86868b;margin-top:3px}
+.sgrow{background:#f5f5f7;border-radius:14px;padding:12px;margin:8px 0}
+.sgrow.done{opacity:.55}
+.sgrow p{margin:6px 0;white-space:pre-wrap}
+#sugModal textarea{min-height:130px;margin:8px 0}
+
 /* print */
 @page{size:A4;margin:12mm 12mm 12mm 12mm}
 @media print{
@@ -686,7 +706,7 @@ body:not(.authed) .userbar{display:none}
 <aside class="controls">
   <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
   <p class="sub">Tus fichas, listas en segundos.</p>
-  <div class="userbar"><span class="gn-brand">La Teacher App</span><span class="gn-me"><b id="meName"></b></span><button id="clBtn" class="linkbtn clb" style="display:none">Claustro<span class="clbadge" id="clBadge" style="display:none"></span></button><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn" style="display:none">Usuarios</button><button id="logoutBtn" class="linkbtn">Salir</button></div>
+  <div class="userbar"><span class="gn-brand">La Teacher App</span><span class="gn-me"><b id="meName"></b></span><button id="clBtn" class="linkbtn clb" style="display:none">ForoProfe<span class="clbadge" id="clBadge" style="display:none"></span></button><button id="histBtn" class="linkbtn">Historial</button><button id="adminBtn" class="linkbtn clb" style="display:none">Admin<span class="clbadge" id="admBadge" style="display:none"></span></button><button id="logoutBtn" class="linkbtn">Salir</button></div>
   <div class="voice">
     <div class="vc-h">Dime qué ficha quieres</div>
     <div class="vc-row"><button id="vcMic" class="mic" aria-label="Hablar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input type="text" id="vcText" placeholder="Ej.: fracciones para quinto" autocomplete="off"><button id="vcGo" class="vc-go">Crear</button></div>
@@ -696,8 +716,7 @@ body:not(.authed) .userbar{display:none}
   <div class="step-h">Asignatura. <span>¿Qué vas a trabajar hoy?</span></div>
   <div class="subjects" id="subjects">
     <button data-subj="eng"><span class="si">🇬🇧</span><b>Inglés</b><small>Gramática y vocabulario</small></button>
-    <button data-subj="sci"><span class="si">🔬</span><b>Science</b><small>Natural Science</small></button>
-    <button data-subj="soc"><span class="si">🏛️</span><b>Sociales</b><small>Historia, geografía y ciudadanía · ES/EN</small></button>
+    <button data-subj="cm"><span class="si">🔬</span><b>Conocimiento del Medio</b><small>Natural Science y Sociales · ES/EN</small></button>
     <button data-subj="math"><span class="si">➗</span><b>Matemáticas</b><small>De 1.º a 6.º</small></button>
     <button data-subj="len"><span class="si">📖</span><b>Lengua</b><small>De 1.º a 6.º</small></button>
     <button data-subj="dict"><span class="si">🎧</span><b>Dictados</b><small>Con audio · ES / EN / FR</small></button>
@@ -831,6 +850,7 @@ body:not(.authed) .userbar{display:none}
   <button class="btn primary" id="print">Guardar o enviar PDF</button>
   <button class="btn secondary" id="favBtn">Guardar en favoritas</button>
   <button class="btn secondary" id="boardBtn">Mostrar en la pizarra digital</button>
+  <button class="btn secondary" id="sugBtn" style="display:none">Buzón de sugerencias</button>
     <p class="note" style="margin-top:8px">Si activas «Editar el texto», puedes tocar cualquier frase de la ficha para cambiarla antes de descargar (los cambios se pierden si tocas otra opción). La app recuerda tus últimas opciones.</p>
 </aside>
 
@@ -856,7 +876,7 @@ body:not(.authed) .userbar{display:none}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 13</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 15</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -883,7 +903,9 @@ body:not(.authed) .userbar{display:none}
   <p class="lsub" id="lgPendMsg"></p>
 </div></div>
 <div class="modal" id="adminModal"><div class="mcard wide">
-  <div class="mhead"><h3>Usuarios</h3><button class="linkbtn" id="uclose">Cerrar</button></div>
+  <div class="mhead"><h3>Administración</h3><button class="linkbtn" id="uclose">Cerrar</button></div>
+  <div class="admtabs" id="admTabs" style="display:none"><button data-t="people" class="on">Personas</button><button data-t="stats">Estadísticas</button><button data-t="sug">Sugerencias<span class="clbadge" id="sugBadge" style="display:none"></span></button></div>
+  <div id="admPeople">
   <div id="ulist"></div>
   <div class="uadd" id="fbInv" style="display:none">
     <h4>Invitar a una compañera</h4>
@@ -903,7 +925,7 @@ body:not(.authed) .userbar{display:none}
     <div class="bigcode" id="fbNCCode"></div>
     <div class="mybtns"><button class="btn secondary" id="fbNCCopy">Copiar</button><button class="btn primary" id="fbNCShare">Enviar por WhatsApp…</button></div>
   </div>
-  <div class="uadd">
+  <div class="uadd" id="legacyAdd">
     <h4>Añadir una usuaria</h4>
     <input type="text" id="uName" placeholder="Nombre (p. ej. Carmen López)">
     <input type="text" id="uUser" placeholder="Usuario (p. ej. carmen)" autocapitalize="none">
@@ -915,6 +937,17 @@ body:not(.authed) .userbar{display:none}
     <p><b>Hay cambios sin publicar.</b> Para que lleguen a todas las usuarias, guarda el archivo <code>users.json</code> y súbelo a GitHub (Add file → Upload files → Commit changes).</p>
     <button class="btn primary" id="usave2" onclick="exportUsers()">Guardar users.json</button>
   </div>
+  </div>
+  <div id="admStats" style="display:none"></div>
+  <div id="admSug" style="display:none"></div>
+</div></div>
+<div class="modal" id="sugModal"><div class="mcard">
+  <div class="mhead"><h3>Buzón de sugerencias</h3><button class="linkbtn" id="sgClose">Cerrar</button></div>
+  <p class="note">¿Qué echas de menos? ¿Algo no funciona? Lo lee la administradora.</p>
+  <select id="sgType"><option value="idea">Idea o mejora</option><option value="fallo">Algo no funciona</option><option value="tema">Tema o actividad que falta</option><option value="otro">Otra cosa</option></select>
+  <textarea id="sgText" placeholder="Escribe tu sugerencia…" maxlength="3000"></textarea>
+  <label class="chk"><input type="checkbox" id="sgAnon"> Enviar sin mi nombre</label>
+  <button class="btn primary" id="sgSend">Enviar</button>
 </div></div>
 <div class="reader" id="reader"><div class="rdcard">
   <h3>🔊 Dictado</h3><div id="rdVers"></div>
@@ -922,6 +955,7 @@ body:not(.authed) .userbar{display:none}
   <div id="rdText"></div>
   <div class="rdbtns"><button id="rdPrev" aria-label="Anterior">⏮</button><button id="rdPlay" aria-label="Leer">▶</button><button id="rdNext" aria-label="Siguiente">⏭</button></div>
   <div id="rdState"></div>
+  <p class="note" style="margin:6px 0 0">¿No suena? Quita el modo silencio y sube el volumen.</p>
   <div class="rdopts"><button class="linkbtn" id="rdAgain">↻ Repetir frase</button><select id="rdRate"><option value="0.7">Lenta</option><option value="0.85">Normal</option><option value="1">Rápida</option></select><label class="chk" style="margin:0"><input type="checkbox" id="rdShowTxt"> Ver texto</label></div>
   <button class="btn secondary" id="rdClose" style="margin-top:14px">Cerrar</button>
 </div></div>
@@ -930,7 +964,7 @@ body:not(.authed) .userbar{display:none}
   <div class="bdbar"><button id="bdPrev">◀</button><span id="bdNum"></span><button id="bdNext">▶</button><button id="bdMinus">−</button><button id="bdPlus">＋</button><button id="bdKey">Soluciones</button><button id="bdDict">🔊 Dictado</button><button id="bdClose">✕ Salir</button></div>
 </div>
 <div class="claustro" id="claustro">
-  <div class="clhead"><h2>Claustro</h2><button class="linkbtn" id="clClose">Cerrar</button></div>
+  <div class="clhead"><h2>ForoProfe</h2><button class="linkbtn" id="clClose">Cerrar</button></div>
   <div id="clMain"></div>
 </div>
 <div class="family-v" id="family">
@@ -3125,8 +3159,8 @@ Object.values(FRG).forEach(g=>g.plain=true); Object.values(B1GRAMMAR).forEach(g=
    MODES (grammar / vocabulary)
    ========================================================= */
 const mode = () => $('mode').value;
-const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], sci:[['sci','Science']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], soc:[['soc','Sociales']], mine:[['mine','Mis listas']], dict:[['dict','Dictados']], eval:[['eval','Evaluación inicial']]};
-const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'sci',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'soc',mine:'mine',dict:'dict',eval:'eval'};
+const SUBJ = {eng:[['gram','Gramática'],['vocab','Vocabulario']], cm:[['sci','Natural Science'],['soc','Sociales']], math:[['math','Matemáticas']], fr:[['frg','Grammaire'],['frv','Vocabulaire']], b1:[['b1','Cambridge B1']], pt:[['pt','PT']], len:[['len','Lengua']], mine:[['mine','Mis listas']], dict:[['dict','Dictados']], eval:[['eval','Evaluación inicial']]};
+const MODE_SUBJ = {gram:'eng',vocab:'eng',sci:'cm',math:'math',frg:'fr',frv:'fr',b1:'b1',pt:'pt',len:'len',soc:'cm',mine:'mine',dict:'dict',eval:'eval'};
 const PANEL = {gram:'gramPanel',vocab:'vocabPanel',sci:'sciPanel',math:'mathPanel',frg:'frgPanel',frv:'frvPanel',b1:'b1Panel',pt:'ptPanel',len:'lenPanel',soc:'socPanel',mine:'minePanel',dict:'dictPanel',eval:'evalPanel'};
 const SUBTITLE = {gram:'Grammar practice',vocab:'Vocabulary practice',sci:'Science practice',math:'Matemáticas',frg:'Grammaire',frv:'Vocabulaire',b1:'Cambridge B1 Preliminary practice',pt:'Aprendo jugando',len:'Lengua castellana',soc:'Ciencias Sociales',mine:'Mi ficha',dict:'Dictado',eval:'Lo que ya sé'};
 function setMode(m){
@@ -3371,7 +3405,7 @@ function loadSettings(){
 
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function fileName(){ return ($('title').value||'Ficha').replace(/[\\/:*?"<>|]/g,'').trim()+' - '+$('seed').value; }
-function doPrint(){ try{ recordHistory(); }catch(e){} try{ publishPub(); }catch(e){} const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
+function doPrint(){ try{ recordHistory(); }catch(e){} try{ publishPub(); }catch(e){} try{ logEvent('pdf',{mode:mode(),title:$('title').value.slice(0,80)}); if(QR_ID) logEvent('qr'); }catch(e){} const old=document.title; document.title=fileName(); setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },50); }
 function onPdf(){
   if(window.self!==window.top){ toast('Abre la app desde su icono o en Safari para guardar el PDF.'); return; }
   let skip=false; try{ skip=localStorage.getItem('pdfHelpSeen')==='1'; }catch(e){}
@@ -3645,7 +3679,7 @@ function histSet(v){ lsSet(HIST_KEY(),v.slice(0,60)); }
 function sameSheet(a,b){ return a.title===b.title && a.seed===b.seed && a.mode===b.mode; }
 function recordHistory(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ s.fav=h[i].fav; h.splice(i,1); } h.unshift(s); const favs=h.filter(x=>x.fav), rest=h.filter(x=>!x.fav).slice(0,30); histSet([...favs,...rest].sort((a,b)=>b.t-a.t)); }
 function toggleFavCurrent(){ const h=histGet(), s=snapshot(); const i=h.findIndex(x=>sameSheet(x,s)); if(i>=0){ h[i].fav=!h[i].fav; histSet(h); toast(h[i].fav?'★ Guardada en favoritas':'Quitada de favoritas'); } else { s.fav=true; h.unshift(s); histSet(h); toast('★ Guardada en favoritas'); } }
-const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',dict:'Dictados',eval:'Evaluación inicial'};
+const SUBJ_NAME={gram:'Inglés · Gramática',vocab:'Inglés · Vocabulario',sci:'Conocimiento del Medio · Natural Science',soc:'Conocimiento del Medio · Sociales',math:'Matemáticas',len:'Lengua',frg:'Français · Grammaire',frv:'Français · Vocabulaire',b1:'Cambridge B1',pt:'PT',mine:'Mis listas',dict:'Dictados',eval:'Evaluación inicial'};
 function renderHist(){
   const h=histGet(); const favs=h.filter(x=>x.fav), rec=h.filter(x=>!x.fav);
   const row=x=>`<div class="hrow"><div class="hinfo"><b>${esc(x.title)}</b><span>${SUBJ_NAME[x.mode]||''} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div><div class="uact"><button class="pill" data-h="open" data-id="${x.id}">Abrir</button><button class="pill" data-h="fav" data-id="${x.id}">${x.fav?'★':'☆'}</button><button class="pill danger" data-h="del" data-id="${x.id}">Borrar</button></div></div>`;
@@ -3702,7 +3736,7 @@ function showLogin(msg){
 function enterApp(user){
   ME=user; document.body.classList.add('authed'); $('login').classList.remove('on');
   $('meName').textContent=user.n||user.u; $('adminBtn').style.display = user.role==='admin' ? '' : 'none';
-  try{ if(fbOn()&&FB) clStart(); }catch(e){}
+  try{ if(fbOn()&&FB){ clStart(); $('sugBtn').style.display=''; logOpenDaily(); sugCount(); } }catch(e){}
   if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
 }
 async function initAuth(){
@@ -3854,6 +3888,75 @@ async function shareCode(name,code){
   copyText(text);
 }
 
+
+/* =========================================================
+   ESTADÍSTICAS DE USO + BUZÓN DE SUGERENCIAS
+   ========================================================= */
+function logEvent(kind,extra){
+  try{ if(!fbOn()||!FB||!FB.auth.currentUser||!ME) return;
+    FB.db.collection('events').add(Object.assign({uid:FB.auth.currentUser.uid,name:ME.n||'',kind,t:Date.now()},extra||{})).catch(()=>{}); }catch(e){}
+}
+function logOpenDaily(){ const k='lt-open-'+(ME?ME.u:'x'), d=new Date().toISOString().slice(0,10); if(localStorage.getItem(k)===d) return; localStorage.setItem(k,d); logEvent('open'); }
+function admTab(t){
+  document.querySelectorAll('#admTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('admPeople').style.display=t==='people'?'':'none'; $('admStats').style.display=t==='stats'?'':'none'; $('admSug').style.display=t==='sug'?'':'none';
+  if(t==='stats') renderStats(); if(t==='sug') renderSug();
+}
+const SUBJ_SHORT={gram:'Inglés',vocab:'Inglés',sci:'Natural Science',soc:'Sociales',math:'Matemáticas',len:'Lengua',dict:'Dictados',eval:'Evaluación inicial',frg:'Français',frv:'Français',b1:'Cambridge B1',pt:'PT',mine:'Mis listas'};
+function barsHtml(obj,max=8){ const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max); const top=Math.max(1,...e.map(x=>x[1])); return e.length?`<div class="bars">${e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.round(v/top*100)}%"></i><em>${v}</em></div>`).join('')}</div>`:'<p class="note">Todavía no hay datos.</p>'; }
+async function renderStats(){
+  const el=$('admStats'); el.innerHTML='<p class="note">Cargando…</p>';
+  try{
+    const since=Date.now()-30*864e5;
+    const [ev,us,ps,sg]=await Promise.all([FB.db.collection('events').where('t','>=',since).get(), FB.db.collection('users').get(), FB.db.collection('posts').get().catch(()=>({docs:[]})), FB.db.collection('suggestions').get().catch(()=>({docs:[]}))]);
+    const E=ev.docs.map(d=>d.data()), U=us.docs.map(d=>({id:d.id,...d.data()}));
+    const pdf=E.filter(e=>e.kind==='pdf'), wk=Date.now()-7*864e5;
+    const active7=new Set(E.filter(e=>e.t>=wk).map(e=>e.uid)).size;
+    const bySubj={}, byPerson={}, last={};
+    pdf.forEach(e=>{ const s=SUBJ_SHORT[e.mode]||e.mode||'Otra'; bySubj[s]=(bySubj[s]||0)+1; byPerson[e.name||'—']=(byPerson[e.name||'—']||0)+1; });
+    E.forEach(e=>{ if(!last[e.uid]||e.t>last[e.uid]) last[e.uid]=e.t; });
+    const days=Array.from({length:30},(_,i)=>0); pdf.forEach(e=>{ const i=29-Math.floor((Date.now()-e.t)/864e5); if(i>=0&&i<30) days[i]++; });
+    const dmax=Math.max(1,...days);
+    const extras={}; E.filter(e=>e.kind==='board'||e.kind==='dict'||e.kind==='qr').forEach(e=>{ const n={board:'Pizarra digital',dict:'Dictado leído en voz alta',qr:'Fichas con QR para familias'}[e.kind]; extras[n]=(extras[n]||0)+1; });
+    const active=U.filter(u=>u.status==='active').length;
+    el.innerHTML=`<p class="note">Últimos 30 días.</p>
+      <div class="stgrid"><div class="stcard"><b>${pdf.length}</b><span>fichas guardadas en PDF</span></div><div class="stcard"><b>${active7}</b><span>personas activas esta semana</span></div>
+      <div class="stcard"><b>${active}</b><span>personas con acceso</span></div><div class="stcard"><b>${ps.docs.length}</b><span>temas en ForoProfe</span></div></div>
+      <div class="sth">Fichas por día</div><div class="days">${days.map(v=>`<i style="height:${Math.round(v/dmax*100)}%" title="${v}"></i>`).join('')}</div><div class="dayslab"><span>hace 30 días</span><span>hoy</span></div>
+      <div class="sth">Por asignatura</div>${barsHtml(bySubj)}
+      <div class="sth">Por persona</div>${barsHtml(byPerson)}
+      <div class="sth">Otras herramientas</div>${barsHtml(extras)}
+      <div class="sth">Último uso</div>${U.sort((a,b)=>(last[b.id]||0)-(last[a.id]||0)).map(u=>`<div class="bar" style="display:flex;justify-content:space-between;font-size:14px;margin:6px 0"><span>${esc(u.name||'')}${u.status!=='active'?' (bloqueada)':''}</span><em style="font-style:normal;color:#6e6e73">${last[u.id]?ago(last[u.id]):'sin uso en 30 días'}</em></div>`).join('')}
+      <p class="note" style="margin-top:14px">Sugerencias recibidas: ${sg.docs.length}. Se cuenta cada ficha al pulsar «Guardar o enviar PDF».</p>`;
+  }catch(e){ el.innerHTML='<p class="note">No se han podido cargar las estadísticas. Revisa la conexión o las reglas de Firebase.</p>'; }
+}
+async function renderSug(){
+  const el=$('admSug'); el.innerHTML='<p class="note">Cargando…</p>';
+  try{
+    const q=await FB.db.collection('suggestions').get(); const L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||b.t-a.t);
+    const T={idea:'Idea o mejora',fallo:'Algo no funciona',tema:'Tema que falta',otro:'Otra cosa'};
+    el.innerHTML = L.length ? L.map(x=>`<div class="sgrow ${x.done?'done':''}"><div class="clmeta"><b>${esc(T[x.type]||'Sugerencia')}</b> · ${esc(x.name||'Anónima')} · ${ago(x.t)}</div><p>${esc(x.text)}</p><div class="uact"><button class="pill" data-sg="${x.id}" data-a="done">${x.done?'Marcar como pendiente':'Hecho ✓'}</button><button class="pill danger" data-sg="${x.id}" data-a="del">Borrar</button></div></div>`).join('') : '<p class="note">Todavía no hay sugerencias.</p>';
+    el.querySelectorAll('[data-sg]').forEach(b=>b.onclick=async()=>{ const ref=FB.db.collection('suggestions').doc(b.dataset.sg); const x=L.find(y=>y.id===b.dataset.sg);
+      try{ if(b.dataset.a==='done') await ref.update({done:!x.done}); else { if(!confirmBox('¿Borrar esta sugerencia?')) return; await ref.delete(); } renderSug(); sugCount(); }catch(e){ toast('No se ha podido guardar.'); } });
+    sugCount();
+  }catch(e){ el.innerHTML='<p class="note">No se han podido cargar las sugerencias.</p>'; }
+}
+async function sugCount(){
+  if(!ME||ME.role!=='admin'||!FB) return;
+  try{ const q=await FB.db.collection('suggestions').get(); const n=q.docs.filter(d=>!d.data().done).length;
+    ['sugBadge','admBadge'].forEach(id=>{ $(id).textContent=n>9?'9+':n; $(id).style.display=n?'':'none'; }); }catch(e){}
+}
+function initSug(){
+  $('sugBtn').onclick=()=>{ $('sgText').value=''; $('sugModal').classList.add('on'); };
+  $('sgClose').onclick=()=>$('sugModal').classList.remove('on');
+  $('sgSend').onclick=async()=>{ const text=$('sgText').value.trim(); if(!text){ toast('Escribe tu sugerencia.'); return; }
+    const anon=$('sgAnon').checked; const d={text,type:$('sgType').value,t:Date.now(),done:false};
+    if(!anon){ d.uid=FB.auth.currentUser.uid; d.name=ME.n||''; }
+    $('sgSend').disabled=true;
+    try{ await FB.db.collection('suggestions').add(d); $('sugModal').classList.remove('on'); toast('¡Gracias! Sugerencia enviada ✓'); }catch(e){ toast('No se ha podido enviar. Revisa la conexión.'); }
+    $('sgSend').disabled=false; };
+  $('admTabs').onclick=e=>{ const b=e.target.closest('button[data-t]'); if(b) admTab(b.dataset.t); };
+}
 /* ---------- invitaciones de un solo uso ---------- */
 const appBase = () => `${location.origin}${location.pathname.replace(/index\.html$/,'')}`;
 function fbInvite(){
@@ -3930,7 +4033,7 @@ async function fbCreateAccount(name,role,fixed){
 }
 async function openFbAdmin(){
   $('adminModal').classList.add('on'); $('ulist').innerHTML='<p class="note">Cargando…</p>';
-  document.querySelector('#adminModal .uadd').style.display='none'; $('usave').style.display='none'; $('fbAdd').style.display='';
+  $('legacyAdd').style.display='none'; $('usave').style.display='none'; $('fbAdd').style.display=''; $('admTabs').style.display=''; admTab('people');
   $('fbNewCode').style.display='none'; $('fbInv').style.display='';
   $('fbInvite').onclick=fbInvite; fbLoadInvites();
   try{ await fbLoadUsers(); renderFbAdmin(); }catch(e){ $('ulist').innerHTML='<p class="note">No se ha podido cargar la lista. Revisa la conexión o las reglas de Firebase.</p>'; }
@@ -5369,15 +5472,20 @@ function pickVoice(lang){
 }
 function say(text,lang,rate){
   return new Promise(res=>{
-    if(!window.speechSynthesis){ res(); return; }
-    const u=new SpeechSynthesisUtterance(text); u.lang=DICT_LANG[lang].voice; u.rate=rate; const v=pickVoice(lang); if(v) u.voice=v;
-    u.onend=()=>res(); u.onerror=()=>res(); speechSynthesis.speak(u);
+    const S=window.speechSynthesis; if(!S){ res(false); return; }
+    const u=new SpeechSynthesisUtterance(text); u.lang=DICT_LANG[lang].voice; u.rate=rate; u.volume=1; const v=pickVoice(lang); if(v) u.voice=v;
+    let done=false; const t=setTimeout(()=>fin(true), 2500+text.length*110/rate);
+    function fin(ok){ if(done) return; done=true; clearTimeout(t); res(ok); }
+    u.onstart=()=>{ Reader.heard=true; }; u.onend=()=>fin(true); u.onerror=()=>fin(false);
+    try{ S.resume(); }catch(e){}
+    S.speak(u);
   });
 }
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 async function readSentence(){
-  const R=Reader, my=++R.run; if(!window.speechSynthesis){ toast('Este dispositivo no puede leer en voz alta.'); return; }
-  speechSynthesis.cancel(); const s=R.list[R.i], last=R.i===R.list.length-1;
+  const R=Reader, my=++R.run; if(R.i===0 && !R._logged && ME){ R._logged=true; logEvent('dict'); } if(!window.speechSynthesis){ toast('Este dispositivo no puede leer en voz alta.'); return; }
+  if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel(); const s=R.list[R.i], last=R.i===R.list.length-1; R.heard=false;
+  setTimeout(()=>{ if(my===R.run && !R.heard) $('rdState').textContent='No se oye nada: quita el modo silencio del iPhone (botón del lateral) y sube el volumen. Si sigue sin sonar, abre la app en Safari.'; },3000);
   $('rdState').textContent='Leyendo…'; $('rdPlay').textContent='⏸';
   const ok=()=>my===R.run;
   await say(speakText(s,R.lang,false,last),R.lang,R.rate); if(!ok()) return; await wait(1200);
@@ -5389,7 +5497,7 @@ function rdShow(){ const R=Reader; $('rdNum').textContent=`Frase ${R.i+1} de ${R
 function openReader(d){
   if(!d||!d.versions||!d.versions.length){ toast('Primero crea el dictado.'); return; }
   const v=d.versions.length>1 ? d.versions[Math.max(0,+($('rdVer')&&$('rdVer').value)||0)] : d.versions[0];
-  Object.assign(Reader,{list:v.sents, i:0, lang:d.lang, rate:d.rate||.85, punct:d.punct!==false, data:d});
+  Object.assign(Reader,{_logged:false, list:v.sents, i:0, lang:d.lang, rate:d.rate||.85, punct:d.punct!==false, data:d});
   $('rdVers').innerHTML = d.versions.length>1 ? `<select id="rdVer">${d.versions.map((x,i)=>`<option value="${i}">${x.label}</option>`).join('')}</select>` : '';
   if($('rdVer')) $('rdVer').onchange=()=>{ Reader.list=d.versions[+$('rdVer').value].sents; Reader.i=0; speechSynthesis.cancel(); Reader.run++; rdShow(); };
   $('rdRate').value=String(Reader.rate); $('rdShowTxt').checked=false; $('rdText').style.visibility='hidden';
@@ -5545,7 +5653,7 @@ function boardShow(){
   $('bdDict').style.display = mode()==='dict'&&DICT_CUR ? '' : 'none';
   $('bdStage').scrollTop=0;
 }
-function openBoard(){ Board.i=0; Board.z=1; Board.key=false; $('board').classList.add('on'); try{ const el=$('board'); (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el); }catch(e){} boardShow(); }
+function openBoard(){ logEvent('board'); Board.i=0; Board.z=1; Board.key=false; $('board').classList.add('on'); try{ const el=$('board'); (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el); }catch(e){} boardShow(); }
 function initBoard(){
   $('boardBtn').onclick=openBoard;
   $('bdClose').onclick=()=>{ $('board').classList.remove('on'); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} };
@@ -5736,7 +5844,7 @@ function buildVoiceIndex(){
   return I.sort((a,b)=>b.k.length-a.k.length);
 }
 let VOICE_INDEX=null;
-const SUBJ_WORDS = [['soc',['sociales','ciencias sociales','historia','social science']],['sci',['science','ciencias','naturales','natural science']],['math',['matematicas','mates']],['len',['lengua','castellano']],['fr',['frances','francais','french']],['vocab',['vocabulario','vocabulary','palabras en ingles']],['gram',['gramatica','grammar']],['b1',['b1','cambridge']],['pt',['pt','pedagogia terapeutica']]];
+const SUBJ_WORDS = [['soc',['sociales','ciencias sociales','historia','social science']],['sci',['science','ciencias','naturales','natural science','conocimiento del medio','medio']],['math',['matematicas','mates']],['len',['lengua','castellano']],['fr',['frances','francais','french']],['vocab',['vocabulario','vocabulary','palabras en ingles']],['gram',['gramatica','grammar']],['b1',['b1','cambridge']],['pt',['pt','pedagogia terapeutica']]];
 const LEVEL_WORDS = {1:['primero','primer','1 de primaria','1 primaria'],2:['segundo','2 de primaria','2 primaria'],3:['tercero','tercer','3 de primaria','3 primaria'],4:['cuarto','4 de primaria','4 primaria'],5:['quinto','5 de primaria','5 primaria'],6:['sexto','6 de primaria','6 primaria']};
 function parseRequest(text){
   if(!VOICE_INDEX) VOICE_INDEX=buildVoiceIndex();
@@ -5827,7 +5935,7 @@ setMode($('mode').value||'gram');
 $('dynPanels').addEventListener('change',e=>{ render(); });
 try{ titleEdited=!!JSON.parse(localStorage.getItem(STORE)||'{}').__titleEdited; }catch(e){}
 document.querySelectorAll('#vocabPanel input, #vocabPanel select, #sciPanel input, #sciPanel select').forEach(el=>el.addEventListener('change',render));
-initReader(); initBoard(); initClaustro();
+initReader(); initBoard(); initClaustro(); initSug();
 $('dynPanels').addEventListener('click',e=>{ if(e.target.closest('#dPlay')) openReader(DICT_CUR); });
 $('dynPanels').addEventListener('input',debounce(()=>{ const a=document.activeElement; if(a&&(a.id==='dCustom'||a.id==='eNames')) render(); },700));
 const FAMILY_ID = new URLSearchParams(location.search).get('f');
