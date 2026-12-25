@@ -1,7 +1,7 @@
 /* La Teacher App: offline support.
    The page and the user list are fetched from the network first (so updates
    and access changes arrive), with the cached copy used when offline. */
-const CACHE = 'lateacher-v24';
+const CACHE = 'lateacher-v25';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 /* dictionaries for the writing corrector: kept between versions */
 const DICC = 'lateacher-dic-1';
