@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <title>La Teacher App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gochi+Hand&family=Patrick+Hand&family=Instrument+Serif:ital@0;1&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gochi+Hand&family=Patrick+Hand&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --hand-title:"Gochi Hand","Segoe Print","Chalkboard SE","Bradley Hand","Comic Sans MS",cursive;
@@ -865,15 +865,38 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sgnideas{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}.sgnideas button{border:0;background:#f0f0f3;border-radius:980px;padding:8px 13px;font:14px var(--sys);cursor:pointer;color:#1d1d1f}
 
 
-.wmk{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;z-index:-1}
-.ws,.ws :is(.act,.sec,.notes,.recs){position:relative;isolation:isolate}.bdsheet .wmk{display:none}
-.wmk span{position:absolute;margin-top:-12px;line-height:24px !important;white-space:nowrap;font:600 19px "Dancing Script","Bradley Hand","Segoe Print",cursive;color:#e3e3e9;transform:rotate(-24deg)}
+.ws,.ws :is(.act,.sec,.notes,.recs,.wbank){position:relative}.bdsheet .wmk{display:none}
+.wmk{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;z-index:3}
+.wmk span{position:absolute;margin-top:-12px;white-space:nowrap;color:rgba(0,0,0,.13);transform:rotate(-18deg)}.wmk.strong span{color:rgba(0,0,0,.24)}
+.wmk span,.wmf{line-height:24px !important;letter-spacing:0;word-spacing:0;font-style:normal;font-weight:500}
+.w-a span,.wmf.w-a{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;letter-spacing:.06em;font-weight:600}
+.w-b span,.wmf.w-b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:22px;font-weight:400}
+.w-c span,.wmf.w-c{font-family:ui-rounded,"SF Pro Rounded",Andika,"Trebuchet MS",sans-serif;font-size:17px;font-weight:700}
+.w-d span,.wmf.w-d{font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",cursive;font-size:20px;font-weight:400}
 .signnow{max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfl{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
 .pflogo{display:flex;align-items:center;gap:12px;margin:12px 0 6px}.pflogo .btn{margin:0;width:auto;padding:9px 14px;font-size:15px;white-space:nowrap}.pflogo img{display:block;max-width:130px;max-height:66px}
 #meName{cursor:pointer}
 .kindseg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f0f0f3;border-radius:12px;padding:3px;margin:4px 0 14px}
 .kindseg button{border:0;background:none;border-radius:10px;min-height:40px;font:500 16px var(--sys);color:#1d1d1f;cursor:pointer}.kindseg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:600}
+.av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;font:600 15px var(--sys);color:#1d1d1f}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.big{width:48px;height:48px;font-size:20px}.av.xl{width:88px;height:88px;font-size:36px}
+.hprof{display:flex;align-items:center;gap:13px;width:100%;margin:16px 0 14px;padding:12px 16px 12px 12px;border:0;border-radius:22px;background:#f5f5f7;text-align:left;font-family:var(--sys);color:#1d1d1f;cursor:pointer}
+.hpt{flex:1;min-width:0}.hpt b{display:block;font-size:17px;letter-spacing:-.01em}.hpt>span{display:block;font-size:13px;color:#6e6e73;line-height:1.35}.hprof i{font-style:normal;color:var(--blue);font-size:15px}
+.pfm{display:flex;flex-direction:column;max-height:min(760px,calc(100dvh - 40px));box-sizing:border-box}.pfm .mhead,.pfm .admtabs,.pfm>.btn,.pfm>.linkbtn{flex:none}.pfm .admtabs{margin-bottom:6px}.pfm .admtabs button{min-height:36px;white-space:nowrap}
+.pfbody{overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -24px;padding:6px 24px 12px;min-height:min(430px,50dvh);flex:1}
+.pfm>.btn{margin-top:12px}.pfbody .linkbtn{padding:8px 0;margin-right:16px;font-size:15px}
+.pfav{display:flex;align-items:center;gap:18px}#pfAv{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.pfcol{display:flex;gap:8px;margin-top:4px}.pfcol button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d2d2d7;cursor:pointer;padding:0}.pfcol button.on{box-shadow:0 0 0 2px var(--blue)}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.pchips button,.pchips.ro span{border:0;background:#f0f0f3;border-radius:980px;padding:0 14px;min-height:36px;font:14px var(--sys);color:#1d1d1f;cursor:pointer;display:inline-flex;align-items:center}.pchips button.on{background:var(--blue);color:#fff}.pchips.ro span{min-height:30px}
+.pfadd{display:flex;gap:12px;align-items:center;margin-top:8px}.pfadd input{flex:1}.pfadd .linkbtn{margin:0}#pfBio{min-height:72px}
+.pfcard{display:flex;align-items:center;gap:14px;background:#f5f5f7;border-radius:16px;padding:14px;margin:10px 0}.pfcard img{max-width:120px;max-height:60px;background:#fff;border-radius:6px}.pfcard b,.pfcard small{display:block}.pfcard small{color:#6e6e73;font-size:13px}.nologo{font-size:12px;color:#6e6e73}
+.pflist{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow:auto;margin:10px 0}.pflist button{display:flex;align-items:center;gap:12px;border:0;background:#f5f5f7;border-radius:14px;padding:9px 12px;min-height:54px;text-align:left;font:15px var(--sys);color:#1d1d1f;cursor:pointer}.pflist img,.pflist i{width:56px;height:36px;object-fit:contain;flex:none;background:#fff;border-radius:6px}.pflist b,.pflist small{display:block}.pflist small{font-size:13px;color:#6e6e73}
+.pffonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pffonts button{border:1.5px solid #d2d2d7;background:#fff;border-radius:14px;padding:12px 6px 8px;cursor:pointer;color:#1d1d1f;overflow:hidden;min-height:66px}.pffonts button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.pffonts span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pffonts small{color:#6e6e73;font-size:12px}
+.wmdemo{position:relative;border:1px solid #e3e3e8;border-radius:12px;padding:12px 14px;margin-top:8px;overflow:hidden;background:#fff}.wmdemo p{margin:0 0 12px;font:14px Arial,sans-serif;white-space:nowrap}.wmdemo p:last-of-type{margin:0}
+.pcard{text-align:center}.pcard h3{margin:10px 0 2px}.pcard p{margin:4px 0}.pcard .cr{font-weight:600}.pcard .cs{color:#6e6e73}.pcard .pchips{justify-content:center;margin:12px 0}.pcard .btn{margin:14px 0 4px}.pcard .linkbtn{display:block;margin:10px auto 0}
+#cardModal{z-index:130}#signModal{z-index:131}.clmeta:has(.clwho){display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.clwho{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.clwho .av{width:28px;height:28px;font-size:13px}.clwho em{font-style:normal;color:#6e6e73}
+.clpeople{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.clpeople button{border:0;background:#fff;border-radius:18px;padding:16px 10px;text-align:center;font-family:var(--sys);color:#1d1d1f;cursor:pointer}.clpeople b,.clpeople small{display:block}.clpeople b{margin-top:8px;font-size:15px}.clpeople small{font-size:12.5px;color:#6e6e73;line-height:1.35}
 /* exam sheet: plain, like a Word document */
 .page.exam{--hand:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--hand-title:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--read:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--hl:#fff}
 .page.exam::before{display:none}
@@ -931,7 +954,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button data-subj="pt"><span class="si" style="background:#fbe3f6"><svg viewBox="0 0 40 40" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h7c-3-8 9-8 6 0h8v8c8-3 8 9 0 6v7H7z"/></svg></span><b>PT</b><small>Pedagogía Terapéutica</small></button>
     <button data-subj="mine"><span class="si" style="background:#fff6cc"><svg viewBox="0 0 40 40" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33l2-9L27 6l7 7-18 18zM23 10l7 7"/></svg></span><b>Mis listas</b><small>Tu vocabulario y tus frases</small></button>
   </div>
-  <button type="button" class="linkbtn" id="homeProf" style="display:block;margin:18px auto 6px;font-size:16px">Tu nick y tu colegio</button>
+  <button type="button" class="hprof" id="homeProf"></button>
   <button id="sugBtn" class="mailcard" style="display:none"><svg class="mailbox" viewBox="0 0 120 150" aria-hidden="true"><rect x="53" y="104" width="14" height="42" rx="3" fill="#8a5a3c"/><ellipse cx="60" cy="146" rx="26" ry="4" fill="#000" opacity=".12"/><g class="mb-letter"><rect x="38" y="30" width="44" height="30" rx="3" fill="#fff" stroke="#d9d9de" stroke-width="1.5"/><path d="M38 33l22 15 22-15" fill="none" stroke="#c9c9d1" stroke-width="2"/><path d="M60 52c-5-4-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 5-8 9z" fill="#ff6b81"/></g><path d="M22 108V62a38 38 0 0 1 76 0v46a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#e5322d"/><path d="M22 108V62a38 38 0 0 1 30-37 38 38 0 0 0-18 37v50h-8a4 4 0 0 1-4-4z" fill="#c4211d"/><rect x="38" y="56" width="50" height="9" rx="4.5" fill="#5e0d0b"/><rect x="45" y="76" width="36" height="20" rx="4" fill="#fff"/><path d="M50 82h26M50 88h18" stroke="#e5322d" stroke-width="2.4" stroke-linecap="round"/><g class="mb-flag"><rect x="98" y="58" width="5" height="34" rx="2.5" fill="#7a7a80"/><path d="M103 58h13v14h-13z" fill="#ffc83d"/></g></svg><span><b>Buzón de sugerencias</b><small>¿Echas algo de menos? Mándanos una carta.</small></span></button>
 </div>
 <div id="scEdit">
@@ -1025,7 +1048,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <h2>Adaptación NEAE</h2>
     <select id="adapt"><option value="none">Sin adaptación</option><option value="dys">Dislexia · letra clara, más espacio, ejemplo</option><option value="da">Dificultades de aprendizaje · menos ítems, nivel más bajo, ejemplo</option><option value="ac">Altas capacidades · más nivel y reto final</option></select>
   </div>
-  <button type="button" class="signrow" id="signBtn"><b>Tu nick y tu colegio</b><span class="signnow" id="signNow"></span></button>
+  <button type="button" class="signrow" id="signBtn"><b>Tu perfil</b><span class="signnow" id="signNow"></span></button>
   <div class="box">
     <h2>Más opciones</h2>
     <div class="field"><span>Título</span><input type="text" id="title"></div>
@@ -1101,7 +1124,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 18</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 20</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -1166,20 +1189,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div id="admStats" style="display:none"></div>
   <div id="admSug" style="display:none"></div>
 </div></div>
-<div class="modal" id="signModal"><div class="mcard">
-  <div class="mhead"><h3>Tu nick y tu colegio</h3><button class="linkbtn" id="pfClose">Cerrar</button></div>
-  <label class="pfl" for="sgnTxt">Tu nick</label>
-  <input type="text" id="sgnTxt" maxlength="40" placeholder="Por ejemplo: Seño Nazaret">
-  <div class="sgnideas" id="sgnIdeas"></div>
-  <p class="note">Sale como marca de agua, muy suave, en todas tus fichas.</p>
-  <label class="pfl" for="pfSchool">Tu colegio</label>
-  <input type="text" id="pfSchool" maxlength="70" placeholder="Nombre del colegio">
-  <div class="pflogo"><div id="pfPrev"></div><button type="button" class="btn secondary" id="pfPick">Añadir escudo</button><button type="button" class="linkbtn" id="pfDel">Quitar</button></div>
-  <input type="file" id="pfFile" accept="image/*" style="display:none">
-  <p class="note">El escudo sale en el membrete de tus exámenes.</p>
+<div class="modal" id="signModal"><div class="mcard pfm">
+  <div class="mhead"><h3>Tu perfil</h3><button class="linkbtn" id="pfClose">Cerrar</button></div>
+  <div class="admtabs" id="pfTabs"><button type="button" data-t="me">Sobre ti</button><button type="button" data-t="cole">Colegio</button><button type="button" data-t="wm">Marca de agua</button></div>
+  <div class="pfbody">
+  <div id="pf_me">
+    <div class="pfav"><button type="button" id="pfAv" aria-label="Cambiar foto"></button><div><button type="button" class="linkbtn" id="pfPh">Poner foto</button><button type="button" class="linkbtn danger" id="pfPhDel">Quitar</button><div class="pfcol" id="pfCol"></div></div></div>
+    <label class="pfl" for="sgnTxt">Nick</label><input type="text" id="sgnTxt" maxlength="40" placeholder="Por ejemplo: Seño Nazaret">
+    <span class="pfl">Cursos que das</span><div class="pchips" id="pfCur"></div>
+    <label class="pfl" for="pfRole">Tu puesto</label><input type="text" id="pfRole" maxlength="50" placeholder="Por ejemplo: Tutora de 6.º"><div class="pchips" id="pfRoles"></div>
+    <span class="pfl">Especialidades</span><div class="pchips" id="pfEsp"></div><div class="pfadd"><input type="text" id="pfEspAdd" maxlength="30" placeholder="Añadir otra"><button type="button" class="linkbtn" id="pfEspGo">Añadir</button></div>
+    <label class="pfl" for="pfBio">Sobre ti</label><textarea id="pfBio" maxlength="160" placeholder="Lo que quieras contar a tus compañeros"></textarea>
+    <p class="note">Tu perfil lo ven solo las personas con código, en ForoProfe.</p>
+  </div>
+  <div id="pf_cole" style="display:none">
+    <div id="pfCh"><div class="pfcard"></div><button type="button" class="btn secondary" id="pfPick"></button><button type="button" class="linkbtn" id="pfOther">Elegir otro colegio</button></div>
+    <div id="pfNo"><input type="text" id="pfFind" placeholder="Busca tu colegio"><div class="pflist" id="pfList"></div><button type="button" class="btn secondary" id="pfReg">Mi colegio no está: registrarlo</button></div>
+    <div id="pfNew"><label class="pfl" for="pfSchool">Nombre del colegio</label><input type="text" id="pfSchool" maxlength="70" placeholder="Por ejemplo: CEIP Los Olivos"><p class="note" id="pfLike"></p><label class="pfl" for="pfTown">Localidad</label><input type="text" id="pfTown" maxlength="40"><div class="pflogo"><div id="pfPrev"></div><button type="button" class="btn secondary" id="pfPick2"></button></div><button type="button" class="linkbtn" id="pfBack">Volver a la lista</button></div>
+    <p class="note">El escudo sale en el membrete de tus exámenes. Quien entre después podrá elegir este mismo colegio.</p>
+  </div>
+  <div id="pf_wm" style="display:none">
+    <div class="wmdemo" id="pfDemo"></div>
+    <span class="pfl">Letra</span><div class="pffonts" id="pfFonts"></div>
+    <span class="pfl">Intensidad</span><div class="kindseg" id="pfInt"><button type="button" data-v="0">Suave</button><button type="button" data-v="1">Más visible</button></div>
+    <p class="note">Tu nick sale en tus fichas y sus soluciones. En los exámenes no sale.</p>
+  </div>
+  </div>
+  <input type="file" id="pfFile" accept="image/*" style="display:none"><input type="file" id="pfPhF" accept="image/*" style="display:none">
   <button class="btn primary" id="sgnSave">Guardar</button>
-  <button class="linkbtn" id="sgnSkip" style="margin:12px auto 0">Ahora no</button>
+  <button class="linkbtn" id="sgnSkip" style="margin:10px auto 0">Ahora no</button>
 </div></div>
+<div class="modal" id="cardModal"><div class="mcard pcard" id="cardIn"></div></div>
 <div class="modal" id="sugModal"><div class="mcard mailm" id="mailm">
   <div class="mhead"><h3>Buzón de sugerencias</h3><button class="linkbtn" id="sgClose">Cerrar</button></div>
   <div class="mailstage"><svg class="mailbox" viewBox="0 0 120 150" aria-hidden="true"><rect x="53" y="104" width="14" height="42" rx="3" fill="#8a5a3c"/><ellipse cx="60" cy="146" rx="26" ry="4" fill="#000" opacity=".12"/><g class="mb-letter"><rect x="38" y="30" width="44" height="30" rx="3" fill="#fff" stroke="#d9d9de" stroke-width="1.5"/><path d="M38 33l22 15 22-15" fill="none" stroke="#c9c9d1" stroke-width="2"/><path d="M60 52c-5-4-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 5-8 9z" fill="#ff6b81"/></g><path d="M22 108V62a38 38 0 0 1 76 0v46a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#e5322d"/><path d="M22 108V62a38 38 0 0 1 30-37 38 38 0 0 0-18 37v50h-8a4 4 0 0 1-4-4z" fill="#c4211d"/><rect x="38" y="56" width="50" height="9" rx="4.5" fill="#5e0d0b"/><rect x="45" y="76" width="36" height="20" rx="4" fill="#fff"/><path d="M50 82h26M50 88h18" stroke="#e5322d" stroke-width="2.4" stroke-linecap="round"/><g class="mb-flag"><rect x="98" y="58" width="5" height="34" rx="2.5" fill="#7a7a80"/><path d="M103 58h13v14h-13z" fill="#ffc83d"/></g></svg></div>
@@ -4806,8 +4846,8 @@ async function openFbAdmin(){
       if(b.dataset.a==='role') await ref.update({role:x.role==='admin'?'teacher':'admin'});
       if(b.dataset.a==='share'){ shareCode(x.name,x.code); return; }
       if(b.dataset.a==='mycode'){ await changeMyCode(x); return; }
-      if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role); await ref.delete(); showNewCode(x.name,code); }
-      if(b.dataset.a==='del'){ if(!confirmBox(`¿Eliminar a ${x.name}? Su código dejará de funcionar.`)) return; await ref.delete(); }
+      if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role); await ref.delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{}); showNewCode(x.name,code); }
+      if(b.dataset.a==='del'){ if(!confirmBox(`¿Eliminar a ${x.name}? Su código dejará de funcionar.`)) return; await ref.delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{}); }
       await fbLoadUsers(); renderFbAdmin();
     }catch(err){ toast('No se ha podido guardar el cambio.'); } };
 }
@@ -4819,7 +4859,7 @@ async function changeMyCode(x){
   try{
     await fbCreateAccount(x.name,x.role,code); PROF_CARRY={...PROF};
     await FB.auth.signInWithEmailAndPassword(codeEmail(code),codePw(code));
-    await FB.db.collection('users').doc(x.id).delete();
+    await FB.db.collection('users').doc(x.id).delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{});
     $('adminModal').classList.remove('on');
     toast('Listo. Tu nuevo código es '+fmtCode(code)+'. El antiguo ya no funciona.',6000);
   }catch(e){ toast(e&&e.code==='taken'?'Ese código ya lo tiene otra persona. Prueba con otro.':'No se ha podido cambiar el código. Revisa la conexión.',5000); }
@@ -7436,70 +7476,147 @@ function initBoard(){
 }
 
 /* =========================================================
-   MI PERFIL: nick (marca de agua) + colegio y escudo (exámenes)
-   Nick and school name travel in the account profile; the crest is
-   a document of its own, because the profile only holds short text.
+   PERFILES: nick, photo, role, specialities, school and watermark
+   profiles/{uid} and schools/{id} are shared with the approved people.
+   If the new Firestore rules are missing, everything keeps working on
+   this device and nick + school still travel in the account profile.
    ========================================================= */
-let PROF={t:'',sc:'',lg:'',l:''}, PROF_CARRY=null, WM_BY='';
+const PROF0={t:'',sc:'',sid:'',tw:'',lg:'',r:'',e:[],cu:[],b:'',ph:'',c:0,wf:'a',wi:0};
+let PROF={...PROF0}, PROF_CARRY=null, WM_BY='', PROF_OK=false, PROFS={}, SCHOOLS=null;
 const PROF_KEY = () => 'lt-prof-'+(ME?ME.u:'x');
-const cleanProf = p => ({t:String(p&&p.t||'').slice(0,40),sc:String(p&&p.sc||'').slice(0,70),lg:/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p&&p.lg||'')?p.lg:'',l:String(p&&p.l||'').slice(0,40)});
+const ESPECS=['Inglés','Francés','Bilingüe','PT','AL','Música','Educación Física','Religión','Infantil','Primaria','Plástica','Tecnología'];
+const CARGOS=['Tutora','Tutor','Especialista','Equipo directivo','Orientación','En prácticas'];
+const AV_COL=['#ffd9de','#ffe6c7','#fff1b8','#d3f2dc','#d5e6ff','#e6dcff'];
+const WM_FONTS=[['a','Limpia'],['b','Elegante'],['c','Redonda'],['d','A mano']];
+const imgOK = s => /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s||'')?s:'';
+const str = (x,n) => String(x==null?'':x).slice(0,n);
+const cleanProf = p => { p=p||{}; const L=(a,n)=>Array.isArray(a)?a.map(x=>str(x,30)).slice(0,n):[]; return {t:str(p.t,40),sc:str(p.sc,70),sid:str(p.sid,120),tw:str(p.tw,40),lg:imgOK(p.lg),r:str(p.r,50),e:L(p.e,12),cu:L(p.cu,6),b:str(p.b,160),ph:imgOK(p.ph),c:Math.max(0,Math.min(5,p.c|0)),wf:'abcd'.includes(p.wf)&&p.wf?p.wf:'a',wi:p.wi?1:0}; };
+const slug = s => norm(s).trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const denied = e => !!e&&/permission/.test(String(e.code||e.message||e));
 async function loadProf(){
-  let s=lsGet(PROF_KEY()); const u=FB&&FB.auth&&FB.auth.currentUser; let r=null;
-  if(u&&u.displayName){ try{ r=JSON.parse(u.displayName); }catch(e){} }
-  if(r&&typeof r.t==='string') s={...r,lg:s&&s.l===r.l?s.lg:''};
-  if(!s&&PROF_CARRY){ s=PROF_CARRY; PROF_CARRY=null; saveProf(cleanProf(s)); return; }
-  PROF_CARRY=null; PROF=cleanProf(s); drawProf();
-  if(!s){ setTimeout(()=>{ if(ME&&!lsGet(PROF_KEY())&&!document.querySelector('.modal.on')) openProf(true); },900); return; }
-  if(PROF.l&&!PROF.lg&&FB){ try{ const d=await FB.db.collection('pub').doc(PROF.l).get(); if(d.exists){ PROF.lg=cleanProf({lg:d.data().key}).lg; } }catch(e){} drawProf(); if(isExam()) render(); }
-  lsSet(PROF_KEY(),PROF);
+  PROF_OK=false; PROFS={}; SCHOOLS=null; const loc=lsGet(PROF_KEY()), u=FB&&FB.auth&&FB.auth.currentUser; let s=loc, r=null, seen=!!loc;
+  if(u&&u.displayName){ try{ r=JSON.parse(u.displayName); }catch(e){} if(r&&typeof r.t==='string'){ s={...(loc||{}),t:r.t,sc:r.sc||''}; seen=true; if(r.l&&!(loc&&loc.lg)){ try{ const d=await FB.db.collection('pub').doc(r.l).get(); if(d.exists) s.lg=d.data().key; }catch(e){} } } }
+  PROF=cleanProf(s); drawProf();
+  if(u){ try{ const d=await FB.db.collection('profiles').doc(u.uid).get(); PROF_OK=true;
+      if(d.exists){ seen=true; const keep=PROF.lg, sid=PROF.sid; PROF=cleanProf(d.data()); if(PROF.sid&&PROF.sid===sid) PROF.lg=keep;
+        if(PROF.sid){ try{ const q=await FB.db.collection('schools').doc(PROF.sid).get(); if(q.exists){ PROF.lg=imgOK(q.data().lg); PROF.sc=q.data().n; } }catch(e){} } }
+    }catch(e){ if(!denied(e)) console.warn('prof',e); } }
+  if(!seen&&PROF_CARRY){ PROF=cleanProf(PROF_CARRY); seen=true; saveProf(PROF); }
+  else if(PROF_OK&&seen&&PROF.sc&&!PROF.sid) saveProf(PROF); /* profile from version 18: register the school */
+  PROF_CARRY=null; if(seen) lsSet(PROF_KEY(),PROF); drawProf(); if(isExam()) render();
+  if(!seen) setTimeout(()=>{ if(ME&&!lsGet(PROF_KEY())&&!document.querySelector('.modal.on')) openProf(true); },900);
 }
-async function saveProf(p,newLogo=false){
-  PROF=p; lsSet(PROF_KEY(),PROF); drawProf(); const u=FB&&FB.auth&&FB.auth.currentUser; if(!u||!u.updateProfile) return true;
+/* true = shared · 'rules' = the new rules are missing · false = no connection */
+async function saveProf(p){
+  PROF=p; lsSet(PROF_KEY(),PROF); drawProf(); const u=FB&&FB.auth&&FB.auth.currentUser; if(!u) return true; let out=true;
+  if(u.updateProfile) u.updateProfile({displayName:JSON.stringify({t:PROF.t,sc:PROF.sc})}).catch(()=>{});
   try{
-    if(newLogo){ PROF.l=''; if(PROF.lg){ const id=newPubId(); await FB.db.collection('pub').doc(id).set({uid:u.uid,name:ME.n||'',title:'Escudo',t:Date.now(),key:PROF.lg}); PROF.l=id; } lsSet(PROF_KEY(),PROF); }
-    await u.updateProfile({displayName:JSON.stringify({t:PROF.t,sc:PROF.sc,l:PROF.l})}); return true;
-  }catch(e){ console.warn('prof',e); return false; }
+    if(PROF.sc) PROF.sid=await saveSchool(u.uid); else { PROF.sid=''; PROF.tw=''; }
+    const {lg,...d}=PROF; await FB.db.collection('profiles').doc(u.uid).set({...d,uid:u.uid,n:str(ME.n,60),at:Date.now()}); PROF_OK=true; PROFS[u.uid]={...d,uid:u.uid,n:ME.n};
+  }catch(e){ console.warn('prof',e); out=denied(e)?'rules':false; }
+  lsSet(PROF_KEY(),PROF); drawProf(); return out;
 }
+async function saveSchool(uid){
+  const id=PROF.sid||slug(PROF.sc+' '+PROF.tw)||'colegio', ref=FB.db.collection('schools').doc(id), q=await ref.get();
+  if(!q.exists) await ref.set({n:PROF.sc,tw:PROF.tw,lg:PROF.lg,by:uid,at:Date.now()});
+  else { const x=q.data(), own=x.by===uid||ME.role==='admin'; PROF.sc=x.n; PROF.tw=x.tw||'';
+    if(PROF.lg&&PROF.lg!==x.lg&&(own||!x.lg)) await ref.update({lg:PROF.lg}); else PROF.lg=imgOK(x.lg); }
+  SCHOOLS=null; return id;
+}
+async function getSchools(){ if(SCHOOLS) return SCHOOLS; try{ const q=await FB.db.collection('schools').get(); SCHOOLS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.n).localeCompare(b.n,'es')); }catch(e){ return []; } return SCHOOLS; }
+async function getProfs(){ if(!FB) return; try{ const q=await FB.db.collection('profiles').get(); PROFS={}; q.docs.forEach(d=>{ PROFS[d.id]={...cleanProf(d.data()),uid:d.id,n:str(d.data().n,60)}; }); PROF_OK=true; }catch(e){} }
+
 const myNick = () => PROF.t || (ME&&ME.n&&ME.n!=='Administradora'?ME.n:'');
-function drawProf(){ $('signNow').textContent=myNick()||'Sin rellenar'; $('exLogoHint').style.display=PROF.lg||PROF.sc?'none':''; applyWM(); }
-/* Faint nick behind the content. Real text, because iPhones do not print backgrounds,
-   and inside every exercise, so it travels with it if someone copies only one.
-   It never goes past its block: marks below the end would print extra sheets. */
+const nickOf = (uid,name) => (PROFS[uid]&&(PROFS[uid].t||PROFS[uid].n))||name||'';
+const avatar = (p,name,cls='') => { const n=(p&&(p.t||p.n))||name||'', w=n.trim().split(/\s+/), ini=(w[w.length-1]||'?')[0]||'?'; return p&&p.ph?`<span class="av ${cls}"><img src="${p.ph}" alt=""></span>`:`<span class="av ${cls}" style="background:${AV_COL[(p&&p.c)||0]}">${esc(ini.toUpperCase())}</span>`; };
+const profLine = p => [p.r,p.cu&&p.cu.length&&!/\d\.º/.test(p.r)?p.cu.map(x=>x+'.º').join(', '):''].filter(Boolean).join(' · ');
+function drawProf(){
+  const me={...PROF,n:ME?ME.n:''}, line=profLine(PROF);
+  $('signNow').textContent=myNick()||'Sin rellenar'; $('exLogoHint').style.display=PROF.lg||PROF.sc?'none':'';
+  $('homeProf').innerHTML=`${avatar(me,'','big')}<span class="hpt"><b>${esc(myNick()||'Tu perfil')}</b><span>${esc([line,PROF.sc].filter(Boolean).join(' · ')||'Pon tu foto, tu puesto y tu colegio')}</span></span><i>Editar</i>`; applyWM();
+}
+/* The nick goes over the exercise, see-through, inside every block: it travels with it
+   if someone copies only one, and no white box can hide it. It never passes the end of
+   its block, because that would print extra sheets. */
 function applyWM(){
-  const me=myNick(), txt=WM_BY&&WM_BY!==me?WM_BY+(me?' · '+me:''):me; let n=0;
+  const me=myNick(), txt=isExam()?'':WM_BY&&WM_BY!==me?WM_BY+(me?' · '+me:''):me; let n=0; /* exams go clean */
   document.querySelectorAll('#preview .page').forEach(p=>{
     const W=p.getBoundingClientRect().width, px=(e,d)=>W?e.getBoundingClientRect().height/W*794:d;
-    const ws=p.querySelector(':scope > .ws'), acts=ws?[...ws.querySelectorAll('section.act,.sec,.notes,.recs')]:[], B=acts.length?acts:ws?[ws]:[];
+    const ws=p.querySelector(':scope > .ws'), acts=ws?[...ws.querySelectorAll('section.act,.sec,.notes,.recs,.wbank')]:[], B=acts.length?acts:ws?[ws]:[];
     B.forEach(e=>{
-      const h=px(e,acts.length?150:930), rows=Math.max(1,Math.round(h/(acts.length?150:185))), key=txt+rows+Math.round(h); let w=e.querySelector(':scope > .wmk'); if(w&&w.dataset.k===key) return; if(w) w.remove(); if(!txt||h<46){ return; }
-      w=document.createElement('div'); w.className='wmk'; w.dataset.k=key; w.setAttribute('aria-hidden','true'); w.contentEditable='false';
+      const h=px(e,acts.length?150:930), rows=Math.max(1,Math.round(h/(acts.length?120:170))), key=[txt,rows,Math.round(h),PROF.wf,PROF.wi].join('|'); let w=e.querySelector(':scope > .wmk'); if(w&&w.dataset.k===key) return; if(w) w.remove(); if(!txt) return;
+      w=document.createElement('div'); w.className=`wmk w-${PROF.wf}${PROF.wi?' strong':''}`; w.dataset.k=key; w.setAttribute('aria-hidden','true'); w.contentEditable='false';
       for(let i=0;i<rows;i++,n++) for(let j=0;j<2;j++){ const s=document.createElement('span'); s.textContent=txt; s.style.top=((i+.5)/rows*100).toFixed(1)+'%'; s.style.left=((n%2?34:8)+j*46)+'%'; w.appendChild(s); }
       e.appendChild(w);
     });
   });
 }
-function readLogo(file){
+/* crest: whole image on white · photo: square from the centre */
+function readImg(file,o){
   return new Promise((ok,ko)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onerror=()=>{ URL.revokeObjectURL(u); ko(); };
-    im.onload=()=>{ let k=Math.min(1,520/im.naturalWidth,300/im.naturalHeight), d=''; const c=document.createElement('canvas'), x=c.getContext('2d');
-      for(let i=0;i<6;i++){ c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k)); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); d=c.toDataURL('image/png'); if(d.length>150000) d=c.toDataURL('image/jpeg',.86); if(d.length<150000) break; k*=.75; }
+    im.onload=()=>{ const c=document.createElement('canvas'), x=c.getContext('2d'), iw=im.naturalWidth, ih=im.naturalHeight; let d='';
+      if(o==='photo'){ const m=Math.min(iw,ih); c.width=c.height=200; x.fillStyle='#fff'; x.fillRect(0,0,200,200); x.drawImage(im,(iw-m)/2,(ih-m)/2,m,m,0,0,200,200); d=c.toDataURL('image/jpeg',.82); }
+      else for(let i=0,k=Math.min(1,520/iw,300/ih);i<7;i++,k*=.78){ c.width=Math.max(1,Math.round(iw*k)); c.height=Math.max(1,Math.round(ih*k)); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); d=c.toDataURL('image/png'); if(d.length>80000) d=c.toDataURL('image/jpeg',.88); if(d.length<80000) break; }
       URL.revokeObjectURL(u); ok(d); }; im.src=u; });
 }
-let PF_LOGO='';
-function openProf(first){
+/* ---------- editor ---------- */
+let PE=null;
+const peChips = (id,L,on) => { $(id).innerHTML=L.map(([v,t])=>`<button type="button" data-v="${esc(v)}" class="${on(v)?'on':''}">${esc(t)}</button>`).join(''); };
+function openProf(first,tab){
   const n=String(ME&&ME.n||'').trim().split(/\s+/)[0], base=n&&n!=='Administradora'?n:'';
-  $('sgnTxt').value=PROF.t||(base?'Seño '+base:''); $('pfSchool').value=PROF.sc; PF_LOGO=PROF.lg; pfLogo(); $('sgnSkip').style.display=first===true?'block':'none'; $('pfClose').style.display=first===true?'none':'';
-  $('sgnIdeas').innerHTML=base?['Seño ','Profe ','Maestro ','Maestra '].map(p=>`<button type="button">${esc(p+base)}</button>`).join(''):'';
-  $('signModal').classList.add('on');
+  PE=cleanProf(JSON.parse(JSON.stringify(PROF))); if(!PE.t&&base) PE.t='Seño '+base; PE.own=true; PE.pick=!!PE.sid;
+  $('sgnTxt').value=PE.t; $('pfRole').value=PE.r; $('pfBio').value=PE.b; $('pfSchool').value=PE.sc; $('pfTown').value=PE.tw; $('pfFind').value='';
+  $('sgnSkip').style.display=first===true?'block':'none'; $('pfClose').textContent=first===true?'':'Cerrar';
+  peTab(tab||'me'); peDraw(); $('signModal').classList.add('on'); getSchools().then(peSchool);
 }
-function pfLogo(){ $('pfPrev').innerHTML=''; if(PF_LOGO){ const i=new Image(); i.src=PF_LOGO; i.alt='Escudo'; $('pfPrev').appendChild(i); } $('pfPick').textContent=PF_LOGO?'Cambiar escudo':'Añadir escudo'; $('pfDel').style.display=PF_LOGO?'':'none'; }
+function peTab(t){ $('pfTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); ['me','cole','wm'].forEach(x=>$('pf_'+x).style.display=x===t?'':'none'); }
+function peDraw(){
+  PE.t=$('sgnTxt').value.trim(); PE.r=$('pfRole').value.trim(); PE.b=$('pfBio').value.trim();
+  $('pfAv').innerHTML=avatar({...PE,n:ME&&ME.n},'','xl'); $('pfPhDel').style.display=PE.ph?'':'none'; $('pfPh').textContent=PE.ph?'Cambiar foto':'Poner foto';
+  $('pfCol').innerHTML=AV_COL.map((c,i)=>`<button type="button" data-v="${i}" class="${PE.c===i?'on':''}" style="background:${c}" aria-label="Color ${i+1}"></button>`).join(''); $('pfCol').style.display=PE.ph?'none':'';
+  peChips('pfRoles',CARGOS.map(x=>[x,x]),v=>PE.r===v||PE.r.startsWith(v+' de ')); peChips('pfCur',[1,2,3,4,5,6].map(x=>[String(x),x+'.º']),v=>PE.cu.includes(v)); peChips('pfEsp',[...new Set([...ESPECS,...PE.e])].map(x=>[x,x]),v=>PE.e.includes(v));
+  const nk=PE.t||(ME&&ME.n)||'Tu nick'; $('pfFonts').innerHTML=WM_FONTS.map(([f,t])=>`<button type="button" data-v="${f}" class="${PE.wf===f?'on':''}"><span class="wmf w-${f}">${esc(nk)}</span><small>${t}</small></button>`).join('');
+  $('pfInt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===PE.wi)); $('pfDemo').innerHTML=`<p>1. What do plants need to grow? ______________</p><p>2. Name two renewable energies. ______________</p><p>3. The heart pumps ______________ around the body.</p><div class="wmk w-${PE.wf}${PE.wi?' strong':''}"><span style="top:26%;left:10%">${esc(nk)}</span><span style="top:26%;left:58%">${esc(nk)}</span><span style="top:76%;left:32%">${esc(nk)}</span></div>`;
+  peSchool();
+}
+/* three states: chosen · searching · registering a new one */
+function peSchool(){
+  if(!PE) return; const S=SCHOOLS||[], has=PE.sc&&(PE.pick||!PE.sid&&PE.done), q=norm($('pfFind').value).trim(); $('pfCh').style.display=has?'':'none'; $('pfNo').style.display=has||PE.neu?'none':''; $('pfNew').style.display=!has&&PE.neu?'':'none';
+  if(has){ const x=S.find(s=>s.id===PE.sid), can=!x||!x.lg||x.by===(FB&&FB.auth&&FB.auth.currentUser&&FB.auth.currentUser.uid)||(ME&&ME.role==='admin'); $('pfCh').querySelector('.pfcard').innerHTML=`${PE.lg?`<img src="${PE.lg}" alt="">`:'<span class="nologo">Sin escudo</span>'}<span><b>${esc(PE.sc)}</b><small>${esc(PE.tw)}</small></span>`; $('pfPick').style.display=can?'':'none'; $('pfPick').textContent=PE.lg?'Cambiar escudo':'Añadir escudo'; return; }
+  if(PE.neu){ $('pfPrev').innerHTML=PE.lg?`<img src="${PE.lg}" alt="">`:''; $('pfPick2').textContent=PE.lg?'Cambiar escudo':'Añadir escudo'; const nm=norm($('pfSchool').value).replace(/\b(ceip|colegio|cole|c e i p|cdp|cpr|de|la|el|del|los|las|santa|san)\b/g,' ').trim().split(/\s+/).filter(w=>w.length>3), like=S.find(s=>nm.length&&nm.some(w=>norm(s.n).includes(w))); $('pfLike').innerHTML=like?`¿Es este? <button type="button" class="linkbtn" data-s="${esc(like.id)}">${esc(like.n)}${like.tw?', '+esc(like.tw):''}</button>`:''; return; }
+  const L=S.filter(s=>!q||norm(s.n+' '+(s.tw||'')).includes(q)).slice(0,30);
+  $('pfList').innerHTML=L.map(s=>`<button type="button" data-s="${esc(s.id)}">${imgOK(s.lg)?`<img src="${s.lg}" alt="">`:'<i></i>'}<span><b>${esc(s.n)}</b><small>${esc(s.tw||'')}</small></span></button>`).join('')||`<p class="note">${S.length?'No sale ningún colegio con ese nombre.':'Todavía no hay ningún colegio registrado.'}</p>`;
+}
+function pePick(id){ const s=(SCHOOLS||[]).find(x=>x.id===id); if(!s) return; Object.assign(PE,{sid:s.id,sc:s.n,tw:s.tw||'',lg:imgOK(s.lg),pick:true,neu:false}); peSchool(); }
+const LV_IDS=['vLevel','sLevel','mLevel','lLevel','socLevel','dLevel','pLevel','exLv'];
 function initProf(){
-  $('signBtn').onclick=()=>openProf(false); $('exProf').onclick=()=>openProf(false); $('meName').onclick=()=>openProf(false); $('homeProf').onclick=()=>openProf(false);
-  $('sgnIdeas').onclick=e=>{ const b=e.target.closest('button'); if(b) $('sgnTxt').value=b.textContent; };
-  $('pfPick').onclick=()=>$('pfFile').click(); $('pfDel').onclick=()=>{ PF_LOGO=''; pfLogo(); };
-  $('pfFile').onchange=async()=>{ const f=$('pfFile').files[0]; $('pfFile').value=''; if(!f) return; try{ PF_LOGO=await readLogo(f); pfLogo(); }catch(e){ toast('No se ha podido abrir esa imagen. Prueba con una foto o una captura.'); } };
-  $('sgnSave').onclick=async()=>{ const p=cleanProf({t:$('sgnTxt').value.trim(),sc:$('pfSchool').value.trim(),lg:PF_LOGO,l:PROF.l}), nl=PF_LOGO!==PROF.lg; $('signModal').classList.remove('on'); const w=saveProf(p,nl); render(); toast(await w?'Perfil guardado':'Guardado solo en este dispositivo: revisa la conexión y vuelve a guardar.'); };
-  $('sgnSkip').onclick=()=>{ lsSet(PROF_KEY(),PROF); $('signModal').classList.remove('on'); };
-  $('pfClose').onclick=()=>$('signModal').classList.remove('on');
+  ['signBtn','exProf','meName','homeProf'].forEach(id=>$(id).onclick=()=>openProf(false,id==='exProf'?'cole':'me'));
+  $('pfTabs').onclick=e=>{ const b=e.target.closest('button'); if(b) peTab(b.dataset.t); };
+  ['sgnTxt','pfRole','pfBio'].forEach(id=>$(id).oninput=peDraw); $('pfSchool').oninput=peSchool; $('pfFind').oninput=peSchool;
+  $('pfRoles').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; $('pfRole').value=/^Tutora?$/.test(v)&&PE.cu.length===1?`${v} de ${PE.cu[0]}.º`:v; peDraw(); };
+  $('pfCur').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; PE.cu=PE.cu.includes(v)?PE.cu.filter(x=>x!==v):[...PE.cu,v].sort(); const m=/^(Tutora?)( de \d\.º)?$/.exec($('pfRole').value.trim()); if(m) $('pfRole').value=PE.cu.length===1?`${m[1]} de ${PE.cu[0]}.º`:m[1]; peDraw(); };
+  $('pfEsp').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; PE.e=PE.e.includes(v)?PE.e.filter(x=>x!==v):[...PE.e,v]; peDraw(); };
+  $('pfEspAdd').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('pfEspGo').click(); } }; $('pfEspGo').onclick=()=>{ const v=$('pfEspAdd').value.trim().slice(0,30); if(v&&!PE.e.includes(v)&&PE.e.length<12) PE.e.push(v); $('pfEspAdd').value=''; peDraw(); };
+  $('pfCol').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.c=+b.dataset.v; peDraw(); } }; $('pfFonts').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.wf=b.dataset.v; peDraw(); } }; $('pfInt').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.wi=+b.dataset.v; peDraw(); } };
+  $('pfPh').onclick=()=>$('pfPhF').click(); $('pfAv').onclick=()=>$('pfPhF').click(); $('pfPhDel').onclick=()=>{ PE.ph=''; peDraw(); }; $('pfPick').onclick=$('pfPick2').onclick=()=>$('pfFile').click();
+  const bad=()=>toast('No se ha podido abrir esa imagen. Prueba con otra foto o una captura.');
+  $('pfPhF').onchange=async()=>{ const f=$('pfPhF').files[0]; $('pfPhF').value=''; if(f) try{ PE.ph=await readImg(f,'photo'); peDraw(); }catch(e){ bad(); } };
+  $('pfFile').onchange=async()=>{ const f=$('pfFile').files[0]; $('pfFile').value=''; if(f) try{ PE.lg=await readImg(f); peSchool(); }catch(e){ bad(); } };
+  $('pfList').onclick=$('pfLike').onclick=e=>{ const b=e.target.closest('button[data-s]'); if(b) pePick(b.dataset.s); };
+  $('pfReg').onclick=()=>{ PE.neu=true; PE.lg=''; PE.sid=''; $('pfSchool').value=$('pfFind').value; $('pfTown').value=''; peSchool(); $('pfSchool').focus(); }; $('pfBack').onclick=()=>{ PE.neu=false; PE.lg=''; peSchool(); };
+  $('pfOther').onclick=()=>{ Object.assign(PE,{sc:'',sid:'',tw:'',lg:'',pick:false,done:false,neu:false}); $('pfFind').value=''; peSchool(); };
+  $('sgnSave').onclick=async()=>{ peDraw(); if(PE.neu){ PE.sc=$('pfSchool').value.trim(); PE.tw=$('pfTown').value.trim(); if(!PE.sc) PE.lg=''; }
+    const p=cleanProf(PE), lv=p.cu[0]; if(lv&&String(p.cu)!==String(PROF.cu)) LV_IDS.forEach(i=>{ if($(i)) $(i).value=lv; });
+    $('signModal').classList.remove('on'); const w=saveProf(p); render(); const r=await w; if(isExam()) render(); if($('claustro').classList.contains('on')&&!CL.open) clList();
+    toast(r===true?'Perfil guardado':r==='rules'?(ME.role==='admin'?'Guardado en este móvil. Para compartirlo con las demás, pega las reglas nuevas en Firebase.':'Guardado en este móvil. Aún no lo ven las demás: avisa a la administradora.'):'Guardado en este móvil. Vuelve a guardarlo cuando tengas conexión.',r===true?3000:7000); };
+  $('sgnSkip').onclick=()=>{ lsSet(PROF_KEY(),PROF); $('signModal').classList.remove('on'); }; $('pfClose').onclick=()=>$('signModal').classList.remove('on');
+  $('cardModal').onclick=e=>{ if(e.target.id==='cardModal'||e.target.closest('.linkbtn')) $('cardModal').classList.remove('on'); };
+}
+/* ---------- card of a colleague ---------- */
+function showCard(uid,name){
+  const p=PROFS[uid]||{n:name,e:[],cu:[]}, me=FB.auth.currentUser&&uid===FB.auth.currentUser.uid, line=profLine(p);
+  $('cardIn').innerHTML=`${avatar(p,name,'xl')}<h3>${esc(p.t||p.n||name)}</h3>${line?`<p class="cr">${esc(line)}</p>`:''}${p.sc?`<p class="cs">${esc(p.sc)}</p>`:''}${p.b?`<p>${esc(p.b)}</p>`:''}${p.e.length?`<div class="pchips ro">${p.e.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${!PROFS[uid]?'<p class="note">Todavía no ha rellenado su perfil.</p>':''}${me?'<button type="button" class="btn secondary" id="cardEd">Editar mi perfil</button>':''}<button type="button" class="linkbtn">Cerrar</button>`;
+  if($('cardEd')) $('cardEd').onclick=()=>{ $('cardModal').classList.remove('on'); openProf(false); }; $('cardModal').classList.add('on');
 }
 
 /* =========================================================
@@ -7607,16 +7724,18 @@ function clStart(){
   }, e=>{ console.warn('claustro',e); });
 }
 function clStop(){ if(CL.unsub){ CL.unsub(); CL.unsub=null; } if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; } $('clBtn').style.display='none'; }
-function clOpen(){ $('claustro').classList.add('on'); CL.open=null; clList(); localStorage.setItem(clSeenKey(), Date.now()); $('clBadge').style.display='none'; }
+function clOpen(){ $('claustro').classList.add('on'); CL.open=null; CL.ppl=false; clList(); getProfs().then(()=>{ if(!CL.open&&!$('clTitle')) clList(); }); localStorage.setItem(clSeenKey(), Date.now()); $('clBadge').style.display='none'; }
 function clList(){
   CL.open=null; if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; }
   const ps=CL.posts.filter(p=>CL.cat==='all'||p.cat===CL.cat);
   const cat=c=>(CL_CATS.find(x=>x[0]===c)||['',''])[1];
-  $('clMain').innerHTML=`<div class="clchips"><button data-c="all" class="${CL.cat==='all'?'on':''}">Todo</button>${CL_CATS.map(([id,n])=>`<button data-c="${id}" class="${CL.cat===id?'on':''}">${n}</button>`).join('')}</div>
+  const chips=`<div class="admtabs" id="clTabs"><button type="button" data-p="" class="${CL.ppl?'':'on'}">Temas</button><button type="button" data-p="1" class="${CL.ppl?'on':''}">Profes</button></div>`, tabs=()=>{ $('clTabs').onclick=e=>{ const b=e.target.closest('button'); if(b){ CL.ppl=!!b.dataset.p; clList(); } }; };
+  if(CL.ppl){ const L=Object.values(PROFS).sort((a,b)=>(a.t||a.n).localeCompare(b.t||b.n,'es')); $('clMain').innerHTML=chips+(L.length?`<div class="clpeople">${L.map(p=>`<button type="button" data-u="${esc(p.uid)}">${avatar(p,'','big')}<b>${esc(p.t||p.n)}</b><small>${esc(profLine(p)||p.e.slice(0,2).join(', '))}</small><small>${esc(p.sc)}</small></button>`).join('')}</div>`:'<p class="note">Todavía no hay perfiles. Rellena el tuyo desde la pantalla de inicio.</p>'); tabs(); $('clMain').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>showCard(b.dataset.u,'')); return; }
+  $('clMain').innerHTML=chips+`<div class="clchips"><button data-c="all" class="${CL.cat==='all'?'on':''}">Todo</button>${CL_CATS.map(([id,n])=>`<button data-c="${id}" class="${CL.cat===id?'on':''}">${n}</button>`).join('')}</div>
     <button class="btn primary" id="clNew">＋ Nuevo tema</button>
-    <div class="cllist">${ps.length?ps.map(p=>`<button class="clpost" data-id="${p.id}"><span class="cltag">${cat(p.cat)}</span><b>${esc(p.title)}</b><span class="clmeta">${esc(p.name)} · ${ago(p.updated||p.created)} · 💬 ${p.replies||0}${p.snap?' · 📄 ficha':''}</span></button>`).join(''):'<p class="note">Todavía no hay temas. ¡Abre el primero!</p>'}</div>`;
+    <div class="cllist">${ps.length?ps.map(p=>`<button class="clpost" data-id="${p.id}"><span class="cltag">${cat(p.cat)}</span><b>${esc(p.title)}</b><span class="clmeta">${esc(nickOf(p.uid,p.name))} · ${ago(p.updated||p.created)} · 💬 ${p.replies||0}${p.snap?' · 📄 ficha':''}</span></button>`).join(''):'<p class="note">Todavía no hay temas. ¡Abre el primero!</p>'}</div>`;
   $('clMain').querySelectorAll('.clchips button').forEach(b=>b.onclick=()=>{ CL.cat=b.dataset.c; clList(); });
-  $('clNew').onclick=clNewForm;
+  tabs(); $('clNew').onclick=clNewForm;
   $('clMain').querySelectorAll('.clpost').forEach(b=>b.onclick=()=>clThread(b.dataset.id));
 }
 function clNewForm(){
@@ -7634,11 +7753,12 @@ function clNewForm(){
     $('clSend').disabled=true;
     try{ const r=await FB.db.collection('posts').add(doc); toast('Publicado ✓'); if(!CL.posts.some(x=>x.id===r.id)) CL.posts.unshift({id:r.id,...doc}); clThread(r.id); }catch(e){ toast('No se ha podido publicar.'); $('clSend').disabled=false; } };
 }
+const clWho = (uid,name) => `<button type="button" class="clwho" data-who="${esc(uid||'')}" data-nm="${esc(name||'')}">${avatar(PROFS[uid],name)}<span><b>${esc(nickOf(uid,name))}</b>${PROFS[uid]&&PROFS[uid].r?` <em>${esc(PROFS[uid].r)}</em>`:''}</span></button>`;
 function clThread(id){
   const p=CL.posts.find(x=>x.id===id); if(!p){ clList(); return; }
   CL.open=id; const me=FB.auth.currentUser.uid, admin=ME.role==='admin';
   $('clMain').innerHTML=`<button class="linkbtn" id="clBack">‹ Todos los temas</button>
-    <div class="clop"><span class="cltag">${(CL_CATS.find(x=>x[0]===p.cat)||['',''])[1]}</span><h3>${esc(p.title)}</h3><div class="clmeta">${esc(p.name)} · ${ago(p.created)}</div><p>${linkify(p.text||'')}</p>
+    <div class="clop"><span class="cltag">${(CL_CATS.find(x=>x[0]===p.cat)||['',''])[1]}</span><h3>${esc(p.title)}</h3><div class="clmeta">${clWho(p.uid,p.name)} · ${ago(p.created)}</div><p>${linkify(p.text||'')}</p>
     ${p.snap?`<button class="btn secondary" id="clOpenSnap">📄 Abrir la ficha «${esc(p.snapTitle||'ficha')}»</button>`:''}
     ${(p.uid===me||admin)?`<button class="linkbtn danger" id="clDel">Borrar tema</button>`:''}</div>
     <div id="clReplies"><p class="note">Cargando…</p></div>
@@ -7650,7 +7770,7 @@ function clThread(id){
   if(CL.rUnsub) CL.rUnsub();
   CL.rUnsub=ref.collection('replies').orderBy('created').onSnapshot(q=>{
     const rs=q.docs.map(d=>({id:d.id,...d.data()}));
-    $('clReplies').innerHTML = rs.length ? rs.map(r=>`<div class="clr"><div class="clmeta"><b>${esc(r.name)}</b> · ${ago(r.created)}${(r.uid===me||admin)?` · <button class="linkbtn danger" data-del="${r.id}">borrar</button>`:''}</div><p>${linkify(r.text)}</p></div>`).join('') : '<p class="note">Sin respuestas todavía.</p>';
+    $('clReplies').innerHTML = rs.length ? rs.map(r=>`<div class="clr"><div class="clmeta">${clWho(r.uid,r.name)} · ${ago(r.created)}${(r.uid===me||admin)?` · <button class="linkbtn danger" data-del="${r.id}">borrar</button>`:''}</div><p>${linkify(r.text)}</p></div>`).join('') : '<p class="note">Sin respuestas todavía.</p>';
     $('clReplies').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirmBox('¿Borrar esta respuesta?')) return; try{ await ref.collection('replies').doc(b.dataset.del).delete(); await ref.update({replies:firebase.firestore.FieldValue.increment(-1),updated:Date.now(),lastBy:me}).catch(()=>{}); }catch(e){ toast('No se ha podido borrar.'); } });
   }, e=>{ $('clReplies').innerHTML='<p class="note">No se han podido cargar las respuestas.</p>'; });
   $('clRSend').onclick=async()=>{ const text=$('clRText').value.trim(); if(!text) return; $('clRSend').disabled=true;
@@ -7659,7 +7779,7 @@ function clThread(id){
     $('clRSend').disabled=false; };
 }
 function initClaustro(){
-  $('clBtn').onclick=clOpen;
+  $('clBtn').onclick=clOpen; $('clMain').addEventListener('click',e=>{ const b=e.target.closest('[data-who]'); if(b) showCard(b.dataset.who,b.dataset.nm); });
   $('clClose').onclick=()=>{ $('claustro').classList.remove('on'); if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; } CL.open=null; localStorage.setItem(clSeenKey(),Date.now()); };
 }
 
