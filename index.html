@@ -897,6 +897,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #cardModal{z-index:130}#signModal{z-index:131}.clmeta:has(.clwho){display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
 .clwho{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.clwho .av{width:28px;height:28px;font-size:13px}.clwho em{font-style:normal;color:#6e6e73}
 .clpeople{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.clpeople button{border:0;background:#fff;border-radius:18px;padding:16px 10px;text-align:center;font-family:var(--sys);color:#1d1d1f;cursor:pointer}.clpeople b,.clpeople small{display:block}.clpeople b{margin-top:8px;font-size:15px}.clpeople small{font-size:12.5px;color:#6e6e73;line-height:1.35}
+.hprof{margin:0 0 16px !important}
+.cloud{position:fixed;left:50%;top:calc(54px + env(safe-area-inset-top));width:min(350px,calc(100vw - 28px));transform:translate(-50%,-220px) scale(.8);opacity:0;visibility:hidden;z-index:95;display:flex;align-items:center;cursor:pointer;font-family:var(--sys);color:#3d2f00;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .25s,visibility 0s .5s;background:#ffe169;border-radius:20px;box-shadow:0 10px 30px rgba(120,90,0,.24)}
+.cloud.on{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.cloud>div{flex:1;padding:13px 0 13px 18px;text-align:left}.cloud b{display:block;font-size:15px;font-weight:600;line-height:1.35}.cloud small{display:block;margin-top:2px;font-size:13px;color:#7a6200}
+#cloudX{position:relative;border:0;background:none;color:#7a6200;width:44px;height:44px;margin:0 6px 0 4px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+@media (prefers-reduced-motion:reduce){.cloud{transition:opacity .2s !important;transform:translate(-50%,0)}}
+.act-row{flex-wrap:wrap;row-gap:0 !important}.act-row .stp{display:none;align-items:center;gap:6px;flex-basis:100%;padding:0 0 10px 44px}.act-row:has(input[type=checkbox]:checked) .stp{display:flex}
+.stn{flex:1;order:9;font-size:14px;color:#6e6e73;line-height:1.25;padding-left:4px}.stn.less{color:#a15c00}
+.stp button{width:40px;height:40px;border-radius:50%;border:0;background:#f0f0f3;color:#1d1d1f;font:500 22px/1 var(--sys);cursor:pointer;flex:none}.stp button:active{background:#dcdce1}.act-row .stp input[type=number]{width:44px;background:none;font-size:18px;padding:6px 0;-moz-appearance:textfield;appearance:textfield}.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#scEdit .act-row label.chk{min-width:0}
+.pjvoice{background:linear-gradient(135deg,#fff4ea,#fce1ec 55%,#ece6fd);border-radius:20px;padding:15px 16px 8px;margin:14px 0}.pjvoice .vc-h{font-size:19px}.pjvoice .btn{margin:0;width:auto;padding:11px 16px;font-size:15px}.pjvoice .vc-ex{margin:10px -16px 0}
+.pjres{margin:8px 0 0;font-size:14px;line-height:1.35;color:#1d1d1f}.pjres:empty{display:none}.pjlinks{display:flex;gap:18px;flex-wrap:wrap}.pjlinks .linkbtn{padding:10px 0;font-size:15px}#pjShut{display:none;margin-left:auto}
+.plist button em{font-style:normal;font-size:12px;color:var(--blue);font-weight:600}
+.pjdock{display:none;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:55;padding:0 10px}.pjdock.on{display:block}.pjdock .pjvoice{margin:0 auto;max-width:560px;box-shadow:0 8px 34px rgba(0,0,0,.24)}.pjdock #pjShut{display:block}
+#pjEd{z-index:100}.petop{padding:12px 18px 0;background:#f5f5f7}.petop .admtabs{margin:0 auto;max-width:680px;background:#e6e6eb}.petop .admtabs button{min-height:38px;padding:8px 2px}.pebody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 18px 24px;background:#f5f5f7}.pebody>*{max-width:680px;margin-left:auto;margin-right:auto}
+.pef{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}.pef>b{display:block;font-size:15px;margin-bottom:8px}.pebx{display:block;margin-bottom:8px}.pebx small{display:block;font-size:12.5px;color:#6e6e73;margin-bottom:3px}.pef textarea{width:100%;box-sizing:border-box;min-height:42px;resize:none;overflow:hidden;font:16px/1.4 var(--sys);padding:9px 12px;border-radius:12px}
+.perow{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 6px;border-top:1px solid #ececf0;padding-top:12px}.perow>span{color:#6e6e73;padding-top:10px;font-size:14px}.perow .danger{grid-column:2;justify-self:start;padding:2px 0 12px;font-size:14px}.pef>.linkbtn{padding:10px 0 2px;font-size:15px}
+.pefoot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e3e8}.pefoot .btn{margin:0;width:auto;padding:12px 30px}
+@media print{.cloud,.pjdock{display:none !important}}
 /* exam sheet: plain, like a Word document */
 .page.exam{--hand:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--hand-title:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--read:Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;--hl:#fff}
 .page.exam::before{display:none}
@@ -935,6 +954,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="scHome">
   <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
   <p class="sub" id="hello">Tus fichas, listas en segundos.</p>
+  <button type="button" class="hprof" id="homeProf"></button>
   <div class="voice">
     <div class="vc-h">Dime qué ficha quieres</div>
     <div class="vc-row"><button id="vcMic" class="mic" aria-label="Hablar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input type="text" id="vcText" placeholder="Ej.: fracciones para quinto" autocomplete="off"><button id="vcGo" class="vc-go">Crear</button></div>
@@ -954,13 +974,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button data-subj="pt"><span class="si" style="background:#fbe3f6"><svg viewBox="0 0 40 40" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h7c-3-8 9-8 6 0h8v8c8-3 8 9 0 6v7H7z"/></svg></span><b>PT</b><small>Pedagogía Terapéutica</small></button>
     <button data-subj="mine"><span class="si" style="background:#fff6cc"><svg viewBox="0 0 40 40" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33l2-9L27 6l7 7-18 18zM23 10l7 7"/></svg></span><b>Mis listas</b><small>Tu vocabulario y tus frases</small></button>
   </div>
-  <button type="button" class="hprof" id="homeProf"></button>
   <button id="sugBtn" class="mailcard" style="display:none"><svg class="mailbox" viewBox="0 0 120 150" aria-hidden="true"><rect x="53" y="104" width="14" height="42" rx="3" fill="#8a5a3c"/><ellipse cx="60" cy="146" rx="26" ry="4" fill="#000" opacity=".12"/><g class="mb-letter"><rect x="38" y="30" width="44" height="30" rx="3" fill="#fff" stroke="#d9d9de" stroke-width="1.5"/><path d="M38 33l22 15 22-15" fill="none" stroke="#c9c9d1" stroke-width="2"/><path d="M60 52c-5-4-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 5-8 9z" fill="#ff6b81"/></g><path d="M22 108V62a38 38 0 0 1 76 0v46a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#e5322d"/><path d="M22 108V62a38 38 0 0 1 30-37 38 38 0 0 0-18 37v50h-8a4 4 0 0 1-4-4z" fill="#c4211d"/><rect x="38" y="56" width="50" height="9" rx="4.5" fill="#5e0d0b"/><rect x="45" y="76" width="36" height="20" rx="4" fill="#fff"/><path d="M50 82h26M50 88h18" stroke="#e5322d" stroke-width="2.4" stroke-linecap="round"/><g class="mb-flag"><rect x="98" y="58" width="5" height="34" rx="2.5" fill="#7a7a80"/><path d="M103 58h13v14h-13z" fill="#ffc83d"/></g></svg><span><b>Buzón de sugerencias</b><small>¿Echas algo de menos? Mándanos una carta.</small></span></button>
 </div>
 <div id="scEdit">
   <div class="ehead"><button id="goHome" class="linkbtn">‹ Asignaturas</button><h2 id="eTitle"></h2></div>
   <div class="modes" id="modes"></div>
-  <div class="kindseg" id="kindSeg"><button type="button" data-k="">Ficha</button><button type="button" data-k="exam">Examen</button></div><input type="hidden" id="docKind" value="">
+  <div class="kindseg" id="kindSeg"><button type="button" data-k="">Ficha</button><button type="button" data-k="exam">Examen</button></div><input type="hidden" id="docKind" value=""><input type="hidden" id="stepV" value="2">
   <div class="box" id="exBox" style="display:none">
     <h2>Membrete del examen</h2>
     <p class="note" id="exLogoHint">Falta tu colegio. <button type="button" class="linkbtn" id="exProf">Añadir nombre y escudo</button></p>
@@ -1102,7 +1121,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </aside>
 
 <button class="fab" id="dPdf">Guardar PDF</button>
-<div class="stools"><button id="sFav">Favorita</button><button id="sBoard">Pizarra digital</button></div>
+<div class="stools"><button id="sFav">Favorita</button><button id="sPj" style="display:none">Modificar</button><button id="sBoard">Pizarra digital</button></div>
 <main class="preview" id="preview"></main>
 </div>
 <div class="mbar"><button id="mOpts">‹ Cambiar</button><button id="mNew">Otra versión</button><button id="mView" class="primary">Ver ficha</button><button class="primary" id="mPdf">Guardar PDF</button></div>
@@ -1124,7 +1143,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 20</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 22</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -1244,6 +1263,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="board" id="board">
   <div id="bdStage"></div>
   <div class="bdbar"><button id="bdPrev" class="ic" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bdNum"></span><button id="bdNext" class="ic" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="bdMinus" class="ic" aria-label="Más pequeño"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button id="bdPlus" class="ic" aria-label="Más grande"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button><button id="bdKey">Respuestas</button><button id="bdDict">Dictado</button><button id="bdClose">Salir</button></div>
+</div>
+<div class="cloud" id="cloud" role="status" aria-live="polite"><div><b id="cloudT"></b><small id="cloudN"></small></div><button type="button" id="cloudX" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pjdock" id="pjDock"></div>
+<div class="claustro" id="pjEd">
+  <div class="clhead"><h2>Editar proyecto</h2><button class="linkbtn" id="peClose">Cerrar</button></div>
+  <div class="petop"><div class="admtabs" id="peTabs"><button type="button" data-t="a">Idea</button><button type="button" data-t="b">Preguntas</button><button type="button" data-t="c">Experimento</button><button type="button" data-t="d">Lista</button></div></div>
+  <div class="pebody" id="peBody"></div>
+  <div class="pefoot"><button type="button" class="linkbtn" id="peOrig">Volver al original</button><button type="button" class="btn primary" id="peSave">Guardar</button></div>
 </div>
 <div class="claustro" id="claustro">
   <div class="clhead"><h2>ForoProfe</h2><button class="linkbtn" id="clClose">Cerrar</button></div>
@@ -2073,14 +2100,14 @@ function autoTitle(ts){
 }
 
 function render(){
-  SHORT_ACTS = new Set(); if(mode()==='proj') pjSync(); syncLang(); drawTabs(); drawKind();
+  SHORT_ACTS = new Set(); GOT={}; if(mode()==='proj') pjSync(); syncLang(); drawTabs(); drawKind();
   try{ CUR_NOW=curriculumFor(); }catch(e){ CUR_NOW=null; }
   KEYS_ACC=[]; QR_ID = qrWanted()&&!isExam() ? newPubId() : null;
   if(!isDict()) DICT_CUR=null;
   _render();
   const W={gram:'actWarn',frg:'fgWarn',b1:'b1Warn'}[mode()];
   if(W && SHORT_ACTS.size){ const el=$(W); el.textContent=(el.textContent?el.textContent+' ':'')+'No hay suficientes frases distintas para: '+[...SHORT_ACTS].join(', ')+'. Hay menos ítems para que no se repitan; añade otro tema o baja el número.'; }
-  sumBoxes();
+  sumBoxes(); drawSteps(); pjCardSync();
 }
 function _render(){
   document.body.classList.toggle('color', $('theme').value==='color');
@@ -2122,6 +2149,8 @@ let SHORT_ACTS = new Set();
 const ADAPT = () => ($('adapt')&&$('adapt').value)||'none';
 const adaptLv = (lv,max=6) => ADAPT()==='da' ? Math.max(1,lv-1) : ADAPT()==='ac' ? Math.min(max,lv+1) : lv;
 const EX_LABEL={en:'Example',fr:'Exemple',es:'Ejemplo'};
+/* n words shared between the columns, one by one */
+const takeN = (G,n,rng) => { const S=G.map(([k,v])=>[k,shuffle(v,rng)]), o=S.map(x=>[x[0],[]]); let left=n; for(let r=0,any=true;left>0&&any;r++){ any=false; S.forEach((x,i)=>{ if(left>0&&x[1][r]!==undefined){ o[i][1].push(x[1][r]); left--; any=true; } }); } return o; };
 function runActs(acts, ctx, lang, over){
   const im=insMode(), showScore=false, AD=ADAPT();
   let body='', keyHtml='', k=0;
@@ -2129,7 +2158,8 @@ function runActs(acts, ctx, lang, over){
     a._ins=null; a._insEs=null;
     const n = n0<=1 ? n0 : AD==='da' ? Math.max(2,Math.ceil(n0*0.6)) : AD==='dys' ? Math.max(2,Math.ceil(n0*0.75)) : n0;
     if(ctx.pick) ctx.pick.short=false;
-    const r=a.gen.call(a,ctx,n); if(!r) continue;
+    const r=a.gen.call(a,ctx,Math.max(ACT_MIN[a.id]||1,n)); if(!/^(sorder|b1)/.test(a.id)){ const g=!r?0:r.key&&!r.keyHtml?r.key.length:/<table class="cls">/.test(r.body)?r.pts:undefined; if(g!==undefined) GOT[a.id]=Math.min(g,GOT[a.id]===undefined?99:GOT[a.id]); }
+    if(!r) continue;
     if(r.key && !r.keyHtml && r.key.length===0) continue;
     if(ctx.pick && ctx.pick.short && ctx.noRepeat) SHORT_ACTS.add(a.es);
     k++;
@@ -2430,8 +2460,7 @@ const SACTS_EXTRA = [
   gen(ctx,n){
     const withG=ctx.topics.filter(id=>SCT[id].groups); if(!withG.length) return null;
     const id=withG[Math.floor(ctx.rng()*withG.length)], G=SCT[id].groups, cols=Object.keys(G).slice(0,5);
-    const per=Math.max(2,Math.floor(n/cols.length));
-    const chosen=cols.map(c=>[c,shuffle(G[c],ctx.rng).slice(0,per)]);
+    const chosen=takeN(cols.map(c=>[c,G[c]]),Math.max(n,2),ctx.rng);
     const all=shuffle(chosen.flatMap(c=>c[1]),ctx.rng);
     const table=fill=>`<table class="cls"><tr>${chosen.map(c=>`<th>${esc(c[0])}</th>`).join('')}</tr><tr>${chosen.map(c=>`<td>${fill?c[1].map(esc).join('<br>'):''}</td>`).join('')}</tr></table>`;
     return {body:`<div class="bank">${all.map(w=>`<span>${esc(w)}</span>`).join('')}</div>${table(false)}`, keyHtml:table(true), pts:all.length};
@@ -3366,7 +3395,7 @@ const LTOPICS = [
  {id:'l_may',blk:'Ortografía',es:'Mayúsculas',lv:[1,4],def:5,ins:'Copia las frases escribiendo las mayúsculas donde haga falta.',rec:'Escribimos <b>mayúscula</b> al principio de un texto, después de punto y en los <b>nombres propios</b> (personas, animales, ciudades, ríos…). Los días de la semana y los meses van en <b>minúscula</b>.',
   gen(ctx,n){ const it=shuffle(L_MAY,ctx.rng).slice(0,n); return {body:lineItems(it.map(s=>`${esc(s.toLocaleLowerCase('es'))}<div class="wline"></div>`),1), key:it.map(esc), pts:it.length, one:true}; }},
  {id:'l_acc',blk:'Ortografía',es:'Acentuación (agudas, llanas, esdrújulas)',lv:[3,6],def:12,ins:'Rodea la sílaba tónica y clasifica las palabras.',rec:'<b>Agudas</b>: la sílaba tónica es la última; llevan tilde si acaban en <b>vocal, n o s</b> (sofá, camión). <b>Llanas</b>: la penúltima; llevan tilde si <b>no</b> acaban en vocal, n o s (árbol). <b>Esdrújulas</b>: la antepenúltima; llevan tilde <b>siempre</b> (pájaro).',
-  gen(ctx,n){ const per=Math.max(2,Math.floor(n/3)); const by=t=>shuffle(L_ACC.filter(x=>x[1]===t),ctx.rng).slice(0,per); const ch=[...by('aguda'),...by('llana'),...by('esdrújula')]; const cols=['Agudas','Llanas','Esdrújulas'];
+  gen(ctx,n){ const ch=takeN(['aguda','llana','esdrújula'].map(t=>[t,L_ACC.filter(x=>x[1]===t)]),n,ctx.rng).flatMap(x=>x[1]); const cols=['Agudas','Llanas','Esdrújulas'];
     const tb=fill=>`<table class="cls"><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr><tr>${['aguda','llana','esdrújula'].map(t=>`<td>${fill?ch.filter(x=>x[1]===t).map(x=>esc(x[0])).join('<br>'):''}</td>`).join('')}</tr></table>`;
     return {body:`<div class="bank">${shuffle(ch,ctx.rng).map(x=>`<span>${esc(x[0])}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:ch.length}; }},
  {id:'l_tilde',blk:'Ortografía',es:'Poner la tilde',lv:[3,6],def:12,ins:'Escribe las palabras poniendo la tilde cuando haga falta.',rec:'Recuerda las reglas: <b>agudas</b> con tilde si acaban en vocal, n o s; <b>llanas</b> con tilde si no acaban en vocal, n o s; <b>esdrújulas</b>, siempre.',
@@ -3375,19 +3404,19 @@ const LTOPICS = [
   gen(ctx){ const t=L_DICT[ctx.lv][Math.floor(ctx.rng()*2)]; const lines=4+ctx.lv; return {body:`<p class="hint">Texto para la profe en el solucionario.</p>${'<div class="wline big"></div>'.repeat(lines)}`, key:[esc(t)], pts:0, one:true}; }},
  /* GRAMÁTICA */
  {id:'l_tipos',blk:'Gramática',es:'Sustantivos, adjetivos y verbos',lv:[2,6],def:12,ins:'Clasifica las palabras en su columna.',rec:'El <b>sustantivo</b> (nombre) nombra personas, animales, cosas o ideas. El <b>adjetivo</b> dice cómo es el sustantivo. El <b>verbo</b> expresa acciones o estados.',
-  gen(ctx,n){ const per=Math.max(2,Math.floor(n/3)); const ch=Object.entries(L_TIPOS).map(([k,v])=>[k,shuffle(v,ctx.rng).slice(0,per)]);
+  gen(ctx,n){ const ch=takeN(Object.entries(L_TIPOS),n,ctx.rng), tot=ch.reduce((a,c)=>a+c[1].length,0);
     const tb=fill=>`<table class="cls"><tr>${ch.map(c=>`<th>${c[0]}</th>`).join('')}</tr><tr>${ch.map(c=>`<td>${fill?c[1].map(esc).join('<br>'):''}</td>`).join('')}</tr></table>`;
-    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:per*3}; }},
+    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:tot}; }},
  {id:'l_gn',blk:'Gramática',es:'Género y número',lv:[1,4],def:8,ins:'Escribe en femenino o en plural, como se indica.',rec:'El <b>género</b> puede ser masculino (el niño) o femenino (la niña). El <b>número</b> puede ser singular (una) o plural (varias): se añade <b>-s</b> o <b>-es</b> (flor → flores; pez → peces).',
   gen(ctx,n){ const it=shuffle(L_GN,ctx.rng).slice(0,n); return {body:lineItems(it.map(x=>`${esc(x[0])} → <span class="hint">${x[1]}:</span> ${BL}`),2), key:it.map(x=>esc(x[2])), pts:it.length}; }},
  {id:'l_sust',blk:'Gramática',es:'Clases de sustantivos',lv:[3,6],def:12,ins:'Clasifica los sustantivos.',rec:'Los sustantivos <b>propios</b> nombran a un ser concreto y van con mayúscula (Lucía). Los <b>comunes</b> nombran a cualquier ser de un grupo. Los <b>individuales</b> nombran a uno (oveja); los <b>colectivos</b>, a un conjunto (rebaño).',
-  gen(ctx,n){ const per=Math.max(2,Math.floor(n/3)); const ch=Object.entries(L_SUST).map(([k,v])=>[k,shuffle(v,ctx.rng).slice(0,per)]);
+  gen(ctx,n){ const ch=takeN(Object.entries(L_SUST),n,ctx.rng), tot=ch.reduce((a,c)=>a+c[1].length,0);
     const tb=fill=>`<table class="cls"><tr>${ch.map(c=>`<th>${c[0]}</th>`).join('')}</tr><tr>${ch.map(c=>`<td>${fill?c[1].map(esc).join('<br>'):''}</td>`).join('')}</tr></table>`;
-    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:per*3}; }},
+    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:tot}; }},
  {id:'l_det',blk:'Gramática',es:'Determinantes',lv:[3,6],def:12,ins:'Clasifica los determinantes.',rec:'Los <b>determinantes</b> acompañan al sustantivo. <b>Artículos</b>: el, la, un, una… <b>Demostrativos</b> (indican distancia): este, ese, aquel… <b>Posesivos</b> (indican pertenencia): mi, tu, su, nuestro… <b>Numerales</b>: dos, primer…',
-  gen(ctx,n){ const per=Math.max(2,Math.floor(n/4)); const ch=Object.entries(L_DET).map(([k,v])=>[k,shuffle(v,ctx.rng).slice(0,per)]);
+  gen(ctx,n){ const ch=takeN(Object.entries(L_DET),n,ctx.rng), tot=ch.reduce((a,c)=>a+c[1].length,0);
     const tb=fill=>`<table class="cls"><tr>${ch.map(c=>`<th>${c[0]}</th>`).join('')}</tr><tr>${ch.map(c=>`<td>${fill?c[1].map(esc).join('<br>'):''}</td>`).join('')}</tr></table>`;
-    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:per*4}; }},
+    return {body:`<div class="bank">${shuffle(ch.flatMap(c=>c[1]),ctx.rng).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${tb(false)}`, keyHtml:tb(true), pts:tot}; }},
  {id:'l_pron',blk:'Gramática',es:'Pronombres personales',lv:[3,6],def:6,ins:'Sustituye las palabras subrayadas por un pronombre personal.',rec:'Los <b>pronombres personales</b> sustituyen al sustantivo: yo, tú, él, ella, nosotros, nosotras, vosotros, vosotras, ellos, ellas.',
   gen(ctx,n){ const it=shuffle(L_PRON,ctx.rng).slice(0,n); return {body:lineItems(it.map(x=>{ const subj=x[0].slice(0,x[0].length-x[2].length-1); return `<u>${esc(subj)}</u> ${esc(x[2])} → ${BL} ${esc(x[2])}`; }),1), key:it.map(x=>esc(x[1])), pts:it.length}; }},
  {id:'l_verbo',blk:'Gramática',es:'El verbo: completar con el tiempo',lv:[3,6],def:8,ins:'Completa con el verbo en el tiempo adecuado.',rec:'El <b>presente</b> indica lo que ocurre ahora o habitualmente; el <b>pretérito</b>, lo que ya pasó; el <b>futuro</b>, lo que pasará. Fíjate en las palabras como <b>ayer, mañana, todos los días</b>.',
@@ -3419,8 +3448,8 @@ const LTOPICS = [
   gen(ctx,n){ const rows=[],k=[]; for(let i=0;i<n;i++){ const ws=shuffle(PT_WORDS.map(w=>w[0]),ctx.rng).slice(0,ctx.lv<=2?4:6); rows.push(`${ws.map(esc).join(' · ')}<div class="wline"></div>`); k.push([...ws].sort((a,b)=>a.localeCompare(b,'es')).join(', ')); }
     return {body:lineItems(rows,1), key:k, pts:n, one:true}; }},
  /* COMPRENSIÓN LECTORA */
- {id:'l_read',blk:'Comprensión lectora',es:'Comprensión lectora',lv:[1,6],def:1,ins:'Lee el texto con atención y responde a las preguntas.',rec:'Lee el texto <b>dos veces</b>. Antes de responder, busca en el texto la parte donde está la respuesta. Responde con <b>frases completas</b>.',
-  gen(ctx){ const pool=L_READ.filter(t=>ctx.lv>=t.lv[0]&&ctx.lv<=t.lv[1]); const T=pool[Math.floor(ctx.rng()*pool.length)];
+ {id:'l_read',blk:'Comprensión lectora',es:'Comprensión lectora',lv:[1,6],def:6,ins:'Lee el texto con atención y responde a las preguntas.',rec:'Lee el texto <b>dos veces</b>. Antes de responder, busca en el texto la parte donde está la respuesta. Responde con <b>frases completas</b>.',
+  gen(ctx,n){ const pool=L_READ.filter(t=>ctx.lv>=t.lv[0]&&ctx.lv<=t.lv[1]); const T0=pool[Math.floor(ctx.rng()*pool.length)], T={...T0,q:T0.q.slice(0,n)};
     const qs=T.q.map(q=> q[0]==='mc' ? `${esc(q[1])}<div class="p1opts">${q[2].map((o,j)=>`<div><b>${'abc'[j]}</b> ${esc(o)}</div>`).join('')}</div>` : q[0]==='tf' ? `${esc(q[1])} <span class="tfbox">V</span><span class="tfbox">F</span>` : `${esc(q[1])}<div class="wline"></div><div class="wline"></div>`);
     const key=T.q.map(q=> q[0]==='mc' ? `<b>${'abc'[q[3]]}</b> (${esc(q[2][q[3]])})` : q[0]==='tf' ? (q[2]?'<b>V</b>':`<b>F</b> – ${esc(q[3])}`) : esc(q[2]));
     return {body:`<div class="rtext lread"><h4>${esc(T.title)} <span class="hint">· ${esc(T.type)}</span></h4>${T.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div><ol class="items">${qs.map(q=>`<li>${q}</li>`).join('')}</ol>`, key, pts:T.q.length, one:true}; }},
@@ -3704,7 +3733,7 @@ function renderPT(){
 function buildVocabUI(){
   $('vacts').innerHTML = VACTS.map(a=>`<div class="act-row"><label class="chk"><input type="checkbox" data-key="va:${a.id}" data-vact="${a.id}" ${a.on?'checked':''}><span class="t">${a.es}</span></label><input type="number" min="2" max="14" value="${a.def}" data-key="vn:${a.id}" data-vn="${a.id}"></div>`).join('');
   $('vtopics').innerHTML = VTOPICS.map(t=>`<label class="chk vt" data-lv="${t.lv[0]}-${t.lv[1]}"><input type="checkbox" value="${t.id}" data-key="vt:${t.id}" ${t.id==='wild'?'checked':''}><span class="t">${t.en}<span class="note">${t.es}${t.note?' · '+t.note:''}</span></span></label>`).join('');
-  document.getElementById('subjects').addEventListener('click',e=>{ const b=e.target.closest('button[data-subj]'); if(!b)return; const cur=mode(); const first=SUBJ[b.dataset.subj][0][0]; WM_BY=''; if(subjOf(cur)!==b.dataset.subj) setMode(first); render(); setScreen('edit'); openMain(); });
+  document.getElementById('subjects').addEventListener('click',e=>{ const b=e.target.closest('button[data-subj]'); if(!b)return; const cur=mode(); const first=SUBJ[b.dataset.subj][0][0]; WM_BY=''; PJTMP=null; if(subjOf(cur)!==b.dataset.subj) setMode(first); render(); setScreen('edit'); openMain(); });
   document.getElementById('modes').addEventListener('click',e=>{ const b=e.target.closest('button[data-mode]'); if(!b)return; openTab(b.dataset.mode,b.dataset.v||''); render(); openMain(); });
 }
 
@@ -3802,7 +3831,7 @@ function renderSci(){
   document.querySelectorAll('#stopics label').forEach(l=>{ const [a,b]=l.dataset.lv.split('-').map(Number); l.style.display = all||(lv>=a&&lv<=b)?'':'none'; });
   const ts=[...document.querySelectorAll('#stopics label')].filter(l=>l.style.display!=='none').map(l=>l.querySelector('input')).filter(c=>c.checked).map(c=>c.value);
   if(!titleEdited) $('title').value = ts.length ? ts.map(t=>SCT[t].en).join(ts.length>2?', ':' & ').replace(/, ([^,]*)$/,' & $1') : 'Science';
-  const acts=SACTS.filter(a=>document.querySelector(`[data-sact="${a.id}"]`).checked).map(a=>({a,n:Math.max(2,Math.min(14,+document.querySelector(`[data-sn="${a.id}"]`).value||a.def))}));
+  const acts=SACTS.filter(a=>document.querySelector(`[data-sact="${a.id}"]`).checked).map(a=>({a,n:Math.max(1,Math.min(20,+document.querySelector(`[data-sn="${a.id}"]`).value||a.def))}));
   $('sWarn').textContent = ts.length?'':'Elige al menos una unidad.';
   const versions=+$('versions').value, seed=+$('seed').value||1; let html='';
   if(ts.length) for(let v=0;v<versions;v++){
@@ -3824,7 +3853,7 @@ function renderVocab(){
   const vtopics=[...document.querySelectorAll('#vtopics label')].filter(l=>l.style.display!=='none').map(l=>l.querySelector('input')).filter(c=>c.checked).map(c=>c.value);
   if(!titleEdited) $('title').value = vtopics.length ? 'Vocabulary: '+vtopics.map((t,i)=>i?lc(VT[t].en):VT[t].en).join(vtopics.length>2?', ':' & ').replace(/, ([^,]*)$/,' & $1') : 'Vocabulary';
   const vacts=VACTS.filter(a=>document.querySelector(`[data-vact="${a.id}"]`).checked)
-                   .map(a=>({a,n:Math.max(2,Math.min(14,+document.querySelector(`[data-vn="${a.id}"]`).value||a.def))}));
+                   .map(a=>({a,n:Math.max(1,Math.min(20,+document.querySelector(`[data-vn="${a.id}"]`).value||a.def))}));
   $('vWarn').textContent = vtopics.length? '' : 'Elige al menos un tema de vocabulario.';
   if(vtopics.length===1 && vacts.some(x=>x.a.id==='vodd')) $('vWarn').textContent='«¿Cuál sobra?» necesita dos temas o más.';
   const versions=+$('versions').value, seed=+$('seed').value||1;
@@ -3854,7 +3883,7 @@ function fitSheets(){
 const isPhone = () => window.innerWidth<=900;
 function setScreen(s){
   if(s==='sheet'&&!isPhone()) s='edit';
-  document.body.dataset.sc=s; window.scrollTo(0,0); const c=document.querySelector('.controls'); if(c) c.scrollTop=0;
+  document.body.dataset.sc=s; pjDock(false); window.scrollTo(0,0); const c=document.querySelector('.controls'); if(c) c.scrollTop=0;
   if(s==='sheet'){ fitPreview(); fitSheets(); }
   if(s==='edit'){ drawTabs(); if(!document.querySelector('#scEdit .box.open')) openMain(); }
 }
@@ -3908,7 +3937,7 @@ function fitPreview(){
 function toast(msg,ms=3500){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms); }
 
 const STORE='fichas-ingles-v1';
-const keyOf = el => el.dataset.key || el.id || (el.dataset.act?'a:'+el.dataset.act : el.dataset.n?'n:'+el.dataset.n : (el.type==='checkbox'&&(el.closest('#tenses')||el.closest('#topics')))?'t:'+el.value : null);
+const keyOf = el => el.id==='pjTxt' ? null : el.dataset.key || el.id || (el.dataset.act?'a:'+el.dataset.act : el.dataset.n?'n:'+el.dataset.n : (el.type==='checkbox'&&(el.closest('#tenses')||el.closest('#topics')))?'t:'+el.value : null);
 function saveSettings(){
   try{
     const st={};
@@ -3925,7 +3954,7 @@ function loadSettings(){
     document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{
       const k=keyOf(el); if(!k||!(k in st))return; if(el.type==='checkbox')el.checked=st[k]; else el.value=st[k];
     });
-    titleEdited=!!st.__titleEdited;
+    titleEdited=!!st.__titleEdited; if(!('stepV' in st)){ const n=document.querySelector('[data-key="ln:l_read"]'); if(n) n.value=6; } $('stepV').value='2';
   }catch(e){}
 }
 
@@ -4199,7 +4228,7 @@ function renderMine(){
 const HIST_KEY = () => 'lt-hist-'+(ME?ME.u:'x');
 function snapshot(){
   const st={}; document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||k==='vcText'||k==='eNames') return; st[k]=el.type==='checkbox'?el.checked:el.value; });
-  return {id:Date.now()+''+Math.floor(Math.random()*1000), t:Date.now(), title:$('title').value, mode:mode(), seed:$('seed').value, s:st, te:titleEdited, ex:isExam()?1:0};
+  return {id:Date.now()+''+Math.floor(Math.random()*1000), t:Date.now(), title:$('title').value, mode:mode(), seed:$('seed').value, s:st, te:titleEdited, ex:isExam()?1:0, ...(mode()==='proj'&&pjEd(pjCur().id)?{pe:pjEd(pjCur().id)}:{})};
 }
 function histGet(){ return lsGet(HIST_KEY())||[]; }
 function histSet(v){ lsSet(HIST_KEY(),v.slice(0,60)); }
@@ -4213,10 +4242,11 @@ function renderHist(){
   $('hlist').innerHTML = (favs.length?`<h4>Favoritas</h4>${favs.map(row).join('')}`:'') + `<h4>Recientes</h4>` + (rec.length?rec.map(row).join(''):'<p class="note">Aquí aparecerán las fichas que guardes en PDF.</p>');
 }
 function restoreSnapshot(x){
-  WM_BY=x.by||''; if(!('docKind' in x.s)) $('docKind').value='';
+  WM_BY=x.by||''; PJTMP=x.mode==='proj'?{id:x.s.pId,e:x.pe||null}:null; if(!('docKind' in x.s)) $('docKind').value='';
   if(x.mode==='dict') $('dLangOld').value=x.s.dLang||'es';
   setMode(x.mode,x.mode==='proj'&&PJ[x.s.pId]?pjSubjOf(PJ[x.s.pId].a):x.s.view||'');
   document.querySelectorAll('.controls input, .controls select, .controls textarea').forEach(el=>{ const k=keyOf(el); if(!k||!(k in x.s)) return; if(el.type==='checkbox') el.checked=x.s[k]; else if(!['mode','view','dLangOld'].includes(k)) el.value=x.s[k]; });
+  if(!('stepV' in x.s)){ const n=document.querySelector('[data-key="ln:l_read"]'); if(n) n.value=6; } $('stepV').value='2';
   if(!x.s.langPrefs) $('langPrefs').value=''; syncLang(x.mode==='det'&&x.s.detLang?(x.s.detLang==='es'?'es':'en'):x.s.lang||'x');
   $('seed').value=x.seed; $('title').value=x.title; titleEdited=!!x.te;
   if(x.mode==='mine') refreshMineUI();
@@ -4267,6 +4297,7 @@ function enterApp(user){
   ME=user; document.body.classList.add('authed'); $('login').classList.remove('on');
   sayHello(user.n); setScreen('home');
   $('meName').textContent=user.n||user.u; $('adminBtn').style.display = user.role==='admin' ? '' : 'none';
+  PJE=lsGet(PJE_KEY())||{}; if(mode()==='proj') render(); { const old=!!lsGet(PROF_KEY()); setTimeout(()=>{ if(old) noteNews(); else lsSet(noteKey('ver'),NEWS[0]); },1200); }
   loadProf().catch(()=>{});
   try{ if(fbOn()&&FB){ clStart(); $('sugBtn').style.display=''; logOpenDaily(); sugCount(); } }catch(e){}
   if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
@@ -4741,7 +4772,7 @@ async function renderSug(){
 }
 async function sugCount(){
   if(!ME||ME.role!=='admin'||!FB) return;
-  try{ const q=await FB.db.collection('suggestions').get(); const n=q.docs.filter(d=>!d.data().done).length;
+  try{ const q=await FB.db.collection('suggestions').get(); const n=q.docs.filter(d=>!d.data().done).length; noteSug(q.docs.map(d=>d.data()));
     ['sugBadge','admBadge'].forEach(id=>{ $(id).textContent=n>9?'9+':n; $(id).style.display=n?'':'none'; }); }catch(e){}
 }
 function initSug(){
@@ -7093,13 +7124,13 @@ function pjSolo(x){
   if(!/^¿/.test(x[0])&&x[0].length<130) b=b.replace(/\bWe are\b/g,'I am').replace(/\bWe\b/g,'I').replace(/\bwe\b/g,'I').replace(/^Our\b/,'My').replace(/\bour (own|experiment|temperature)\b/g,'my $1');
   return [a,b,...x.slice(2)];
 }
-const pjH = p => isSolo()&&SH[p.id] ? [SH[p.id][0],SH[p.id][1]||p.h[1]] : p.h;
+const pjH = p => isSolo()&&SH[p.id]&&!(p._ed&&p._ed.h) ? [SH[p.id][0],SH[p.id][1]||p.h[1]] : p.h;
 /* fixed texts in French, by their English version */
 const PJ_FR={'Research notebook':'Carnet de recherche','Team:':'Équipe :','Class:':'Classe :','Date:':'Date :','Your mission':'Votre mission','The big question':'La grande question','Before we start, we think that…':'Avant de commencer, on pense que…','What we are going to create':'Ce qu’on va créer','Who does what':'Qui fait quoi','Job':'Rôle','What they do':'Ce qu’il ou elle fait','Name':'Nom','Let’s investigate':'On cherche','Share out the questions. Look for each answer in two different places and write it in your own words.':'Partagez les questions. Cherchez chaque réponse à deux endroits différents et écrivez-la avec vos mots.','We found it in:':'On l’a trouvé dans :','Our own question':'Notre propre question','Can we trust our sources?':'Nos sources sont-elles fiables ?','Source':'Source','Who made it?':'Qui l’a faite ?','Do we trust it? Why?':'C’est fiable ? Pourquoi ?','Field work':'Sur le terrain','Let’s experiment':'On expérimente','We need':'Il nous faut','Be careful!':'Attention !','Follow the teacher’s safety rules.':'Suivez les règles de sécurité données en classe.','We think this will happen':'On pense que…','Our data':'Nos données','Our conclusion':'Notre conclusion','Let’s create':'On crée','We are going to create':'On va créer','First, a labelled sketch':'D’abord, un croquis avec des étiquettes','Getting organised':'On s’organise','Task':'Tâche','Who':'Qui','Materials':'Matériel','Done?':'Fait ?','Before we hand it in, we check':'Avant de rendre, on vérifie','Extra challenge':'Défi supplémentaire','Design a second experiment to answer your own question and explain which data you would collect.':'Imaginez une deuxième expérience pour répondre à votre propre question et expliquez quelles données vous relèveriez.','Let’s tell the others':'On présente','We start like this (to catch their attention)':'On commence ainsi (pour attirer l’attention)','The most important thing we discovered':'Notre découverte la plus importante','We show this fact or experiment':'On montre cette information ou cette expérience','We finish by answering the big question':'On finit en répondant à la grande question','I took part and did my job':'J’ai participé et rempli mon rôle','I listened to other people’s ideas':'J’ai écouté les idées des autres','I checked where the facts come from':'J’ai vérifié d’où viennent les informations','I can explain what we discovered':'Je sais expliquer nos découvertes','I helped when someone needed it':'J’ai aidé quand il le fallait','A question for the audience':'Une question pour le public','My self-assessment':'Mon bilan','Yes':'Oui','Sometimes':'Parfois','Not yet':'Pas encore','I used to think… and now I know that…':'Avant, je pensais que… et maintenant je sais que…','What I would do better next time':'Ce que je ferais mieux la prochaine fois','I need':'Il me faut','Step':'Étape','What I am going to do':'Ce que je vais faire','Date':'Date','Investigate':'Chercher','Experiment':'Expérimenter','Create':'Créer','Check and correct':'Relire et corriger','Present':'Présenter',
  'Coordinator':'Coordination','Watches the time and makes sure everyone takes part':'Surveille le temps et la participation de tous','Secretary':'Secrétariat','Writes down decisions and data':'Note les décisions et les données','Prepares, hands out and tidies up':'Prépare, distribue et range','Speaker':'Porte-parole','Speaks for the team':'Parle au nom de l’équipe','Sources':'Sources','Checks where each fact comes from':'Vérifie d’où vient chaque information','Design':'Présentation visuelle','Makes sure everything is clear and looks good':'Veille à ce que tout soit clair et joli'};
 
 const PJ_TRI = ['','1.er trimestre','2.º trimestre','3.er trimestre'];
-const pjCur = () => PJ[$('pId').value]||PROJ[0];
+const pjCur = () => { const b=PJ[$('pId').value]||PROJ[0], e=pjEd(b.id); return e?pjMerge(b,e):b; };
 const projBase = () => ({nat:'en',idi:'en',fra:'fr'})[pjCur().a] || 'es';
 const pjUnit = p => (SCT[p.u]&&SCT[p.u].es)||(SOCT[p.u]&&SOCT[p.u].es)||p.u;
 function projCurriculum(){ const p=pjCur(); return {area:{nat:'cm',soc:'cm',mat:'mat',len:'len',idi:'le',fra:'le'}[p.a],ces:p.ce,crit:[],blq:p.bl}; }
@@ -7107,6 +7138,7 @@ function projPanelHTML(){
   return `<div id="projPanel" style="display:none"><input type="hidden" id="pId" value="">
     ${box('Curso y trimestre','',`<div class="grid2"><div class="field"><span>Curso</span>${LEVEL_SEL('pLevel')}</div><div class="field"><span>Trimestre</span><select id="pTri"><option value="0">Todos</option><option value="1">1.er trimestre</option><option value="2">2.º trimestre</option><option value="3">3.er trimestre</option></select></div></div>`)}
     ${box('Elige un proyecto','Cada uno sale de un tema del temario.',`<div id="pList" class="plist"></div><button type="button" class="btn secondary" id="pRand">Sorpréndeme</button>`)}
+    <div id="pjHome"></div>
     ${box('Forma de trabajo','',`<select id="pWork"><option value="group" selected>En grupo</option><option value="solo">Individual</option></select>`)}
     ${box('Tu clase','',`<div class="grid2"><div class="field" id="pTeamF"><span>Alumnos por equipo</span><select id="pTeam"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><div class="field"><span>Sesiones</span><select id="pSes"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option></select></div></div>`)}
     ${box('Qué quieres imprimir','',`<label class="chk"><input type="checkbox" id="pBook" checked><span class="t">Cuaderno de investigación<span class="note">Misión, preguntas, experimento, producto y exposición</span></span></label>
@@ -7124,11 +7156,11 @@ function pjList(){ const lv=+$('pLevel').value, tri=+$('pTri').value, A=PJ_SUBJ[
 function pjSync(){
   $('pTeamF').style.display=isSolo()?'none':'';
   const L=pjList(); if(L.length && !L.some(p=>p.id===$('pId').value)) $('pId').value=L[0].id;
-  $('pList').innerHTML = L.length ? L.map(p=>`<button type="button" data-p="${p.id}" class="${p.id===$('pId').value?'on':''}"><small>${PJ_AREA[p.a]} · ${esc(pjUnit(p))}</small><b>${esc(p.t[0])}</b><span>${esc(p.q[0])}</span></button>`).join('') : `<p class="note">${PROJ.some(p=>pjFits(p,lvN(),0)&&PJ_SUBJ[view()].includes(p.a))?'No hay proyectos para ese trimestre. Prueba con «Todos».':'Los proyectos de esta asignatura empiezan en 3.º.'}</p>`;
+  $('pList').innerHTML = L.length ? L.map(p=>`<button type="button" data-p="${p.id}" class="${p.id===$('pId').value?'on':''}"><small>${PJ_AREA[p.a]} · ${esc(pjUnit(p))}</small><b>${esc((pjEd(p.id)&&pjEd(p.id).t||p.t)[0])}</b><span>${esc((pjEd(p.id)&&pjEd(p.id).q||p.q)[0])}</span>${pjEd(p.id)?'<em>Con tus cambios</em>':''}</button>`).join('') : `<p class="note">${PROJ.some(p=>pjFits(p,lvN(),0)&&PJ_SUBJ[view()].includes(p.a))?'No hay proyectos para ese trimestre. Prueba con «Todos».':'Los proyectos de esta asignatura empiezan en 3.º.'}</p>`;
   return L.length;
 }
 function projClick(e){
-  const b=e.target.closest('#pList button[data-p]'); if(b){ $('pId').value=b.dataset.p; titleEdited=false; render(); return; }
+  const b=e.target.closest('#pList button[data-p]'); if(b){ PJTMP=null; $('pId').value=b.dataset.p; titleEdited=false; $('pjRes').textContent=''; render(); return; }
   if(e.target.closest('#pRand')){ const L=pjList().filter(p=>p.id!==$('pId').value); if(L.length){ $('pId').value=L[Math.floor(Math.random()*L.length)].id; titleEdited=false; render(); toast('Proyecto: '+pjCur().t[0]); } }
 }
 function projFromVoice(q,level){
@@ -7721,6 +7753,7 @@ function clStart(){
     const n=CL.posts.filter(p=>p.updated>seen && p.lastBy!==me).length;
     $('clBadge').textContent=n>9?'9+':n; $('clBadge').style.display=n?'':'none';
     if($('claustro').classList.contains('on') && !CL.open) clList();
+    noteForum().catch(()=>{});
   }, e=>{ console.warn('claustro',e); });
 }
 function clStop(){ if(CL.unsub){ CL.unsub(); CL.unsub=null; } if(CL.rUnsub){ CL.rUnsub(); CL.rUnsub=null; } $('clBtn').style.display='none'; }
@@ -7922,13 +7955,177 @@ function initVoice(){
   };
 }
 
+/* =========================================================
+   CAMBIAR UN PROYECTO: by voice (short orders) or by hand
+   Changes are kept per project on this device; the history and
+   the sheets shared in ForoProfe carry them too.
+   Fields: t title · h mission · q question · p product · inv questions
+   et/em/es/ec/ef experiment (title, materials, steps, columns, last question)
+   k checklist · tip
+   ========================================================= */
+let PJE={}, PJTMP=null, PJUNDO=[];
+const PJE_KEY = () => 'lt-pjed-'+(ME?ME.u:'x');
+const pjEd = id => PJTMP&&PJTMP.id===id ? PJTMP.e : PJE[id]||null;
+const pair = x => { const a=String(x&&x[0]||''), b=String(x&&x[1]||''), o=[a||b,b||a]; if(x&&x.length>2) o.push(String(x[2]||'')); return o; };
+function pjMerge(b,e){ const o={...b,e:{...b.e},_ed:e}, L=v=>v.map(pair).filter(x=>x[0].trim());
+  ['t','h','q','p'].forEach(f=>{ if(e[f]) o[f]=pair(e[f]); }); if(e.inv) o.inv=L(e.inv); if(e.k) o.k=L(e.k); if(typeof e.tip==='string') o.tip=e.tip;
+  if(e.et) o.e.t=pair(e.et); if(e.em) o.e.m=pair(e.em); if(e.es) o.e.s=L(e.es); if(e.ec&&e.ec.length) o.e.c=L(e.ec); if(e.ef) o.e.f=pair(e.ef); return o; }
+const pjFlat = p => { const s=x=>{ const y=pjSolo(x.slice(0,2)); return [y[0],y[1]]; }; return {t:s(p.t),h:p._ed&&p._ed.h?p.h.slice(0,2):s(pjH(p)),q:s(p.q),p:s(p.p),inv:p.inv.map(x=>[...s(x),x[2]||'']),et:s(p.e.t),em:s(p.e.m),es:p.e.s.map(s),ec:p.e.c.map(s),ef:s(p.e.f),k:p.k.map(s),tip:p.tip}; };
+const pjDraft = () => JSON.parse(JSON.stringify(pjFlat(pjCur())));
+/* keeps only what differs from the original */
+function pjCommit(w){
+  const id=pjCur().id, base=pjFlat(PJ[id]), e={}; Object.keys(base).forEach(f=>{ if(JSON.stringify(w[f])!==JSON.stringify(base[f])) e[f]=w[f]; });
+  PJUNDO.push([id,pjEd(id)]); if(PJUNDO.length>30) PJUNDO.shift(); PJTMP=null; if(Object.keys(e).length) PJE[id]=e; else delete PJE[id]; lsSet(PJE_KEY(),PJE); titleEdited=false;
+}
+function pjUndo(){ const u=PJUNDO.pop(); if(!u) return false; PJTMP=null; if(u[1]) PJE[u[0]]=u[1]; else delete PJE[u[0]]; lsSet(PJE_KEY(),PJE); titleEdited=false; if($('pId').value!==u[0]&&PJ[u[0]]) $('pId').value=u[0]; return true; }
+function pjReset(){ const id=pjCur().id; if(!pjEd(id)) return false; PJUNDO.push([id,pjEd(id)]); PJTMP=null; delete PJE[id]; lsSet(PJE_KEY(),PJE); titleEdited=false; return true; }
+
+/* ---------- orders ---------- */
+const NUMW={un:1,uno:1,una:1,primer:1,primero:1,primera:1,dos:2,segundo:2,segunda:2,tres:3,tercer:3,tercero:3,tercera:3,cuatro:4,cuarto:4,cuarta:4,cinco:5,quinto:5,quinta:5,seis:6,sexto:6,sexta:6,siete:7,ocho:8,nueve:9,diez:10,ultimo:-1,ultima:-1};
+const NRE='(\\d+|'+Object.keys(NUMW).filter(x=>x[0]!=='u'||x.length<4).sort((a,b)=>b.length-a.length).join('|')+'|[uú]ltim[oa])';
+const numW = s => +s||NUMW[norm(s).trim()]||0;
+const PF=[['et','(?:t[ií]tulo|nombre) del (?:experimento|trabajo de campo)'],['t','t[ií]tulo(?: del proyecto)?|nombre del proyecto'],['h','misi[oó]n|historia|introducci[oó]n'],['q','gran pregunta|pregunta principal'],['p','producto(?: final)?|trabajo final|resultado final'],['em','materiales|material'],['ef','conclusi[oó]n|pregunta final'],['tip','consejo|clave del proyecto']];
+const PL=[['inv','preguntas?(?: de investigaci[oó]n)?','pregunta'],['es','pasos?','paso'],['k','(?:puntos?|casillas?|criterios?)(?: de la lista| a la lista| en la lista| de comprobaci[oó]n)?|comprobaci[oó]n(?:es)?','punto de la lista'],['ec','columnas?','columna']];
+const PNAME={t:'título',h:'misión',q:'gran pregunta',p:'producto final',et:'título del experimento',em:'materiales',ef:'pregunta final',tip:'consejo'}, PPAGE={t:0,h:0,q:0,p:0,inv:1,et:2,em:2,es:2,ec:2,ef:2,k:3,tip:0};
+const V_ADD='(?:a[ñn][aá]de(?:le|me)?|agrega|pon(?:le|me)?|incluye|mete|suma)', V_DEL='(?:quita(?:le|me)?|elimina|borra|saca)', V_CH='(?:cambia(?:le|me)?|sustituye|modifica|reemplaza|corrige)';
+const pjCap = s => { s=String(s).trim().replace(/^[«"“:,\s]+|[»"”\s]+$/g,''); return s?s[0].toUpperCase()+s.slice(1):s; };
+const rx = s => new RegExp(s,'i');
+function pjOrder(s,w,R){
+  let m; const done=(t,f)=>{ R.ok.push(t); if(f) { R.text=true; R.page=PPAGE[f]; } return true; }, L=t=>PL.find(x=>rx('^(?:'+x[1]+')$').test(t.trim()));
+  const LR='('+PL.map(x=>x[1]).join('|')+')', ART='(?:el |la |los |las |al |a la )?';
+  if(/^(deshaz|deshacer|vuelve atr[aá]s)/i.test(s)){ R.undo=true; return true; }
+  if(/(original|como estaba)/i.test(s)&&/(vuelve|vuelva|deja|recupera)/i.test(s)){ R.reset=true; return true; }
+  if(/(otro|diferente|distinto) proyecto|cambia(r)? de proyecto/i.test(s)){ R.other=true; return true; }
+  /* materials */
+  if((m=rx('^'+V_ADD+'\\s+(?:a los materiales|al material|en los materiales|a la lista de materiales)[:,]?\\s+(.+)$').exec(s))||(m=rx('^'+V_ADD+'\\s+(.+?)\\s+(?:a|en)\\s+(?:los |la lista de )?materiales$').exec(s))){ const t=m[1].trim(); w.em=[w.em[0]+', '+t,w.em[1]===w.em[0]?w.em[1]+', '+t:w.em[1]+', '+t]; return done('añadido a los materiales: '+t,'em'); }
+  if((m=rx('^'+V_DEL+'\\s+'+ART+'(.+?)\\s+de(?: los| la lista de)? materiales$').exec(s))){ const q=norm(m[1]).trim(); let hit=0; w.em=w.em.map(x=>{ const P=x.split(/,\s*/), K=P.filter(y=>!norm(y).includes(q)); if(K.length<P.length&&K.length){ hit++; return K.join(', '); } return x; }); if(hit) return done('quitado de los materiales: '+m[1],'em'); R.why='No veo «'+m[1]+'» en los materiales.'; return false; }
+  /* lists: remove, keep, replace, add */
+  if((m=rx('^'+V_DEL+'\\s+'+ART+LR+'\\s+(?:n[uú]mero\\s+)?'+NRE+'$').exec(s))||(m=rx('^'+V_DEL+'\\s+'+ART+NRE+'\\s+'+LR+'$').exec(s))){ const sw=!!L(m[1]), l=L(sw?m[1]:m[2]), n=numW(sw?m[2]:m[1]), A=w[l[0]], i=n<0?A.length-1:n-1; if(!A[i]){ R.why=`Solo hay ${A.length}.`; return false; } if(A.length===1){ R.why='Tiene que quedar al menos una.'; return false; } A.splice(i,1); return done(`quitado: ${l[2]} ${i+1}`,l[0]); }
+  if((m=rx('^(?:deja|quiero|pon|haz)(?:me)?\\s+(?:solo |s[oó]lo |solamente )?'+NRE+'\\s+'+LR+'$').exec(s))){ const l=L(m[2]), n=numW(m[1]); if(n>0&&n<w[l[0]].length){ w[l[0]]=w[l[0]].slice(0,n); return done(`se quedan ${n}`,l[0]); } R.why=`Ahora hay ${w[l[0]].length}. Para añadir, di por ejemplo: «añade una ${l[2]}: …».`; return false; }
+  if((m=rx('^'+V_CH+'\\s+'+ART+LR+'\\s+(?:n[uú]mero\\s+)?'+NRE+'\\s*(?:por|a|:)\\s*(.+)$').exec(s))||(m=rx('^'+V_CH+'\\s+'+ART+NRE+'\\s+'+LR+'\\s*(?:por|a|:)\\s*(.+)$').exec(s))){ const sw=!!L(m[1]), l=L(sw?m[1]:m[2]), n=numW(sw?m[2]:m[1]), A=w[l[0]], i=n<0?A.length-1:n-1; if(!A[i]){ R.why=`Solo hay ${A.length}.`; return false; } A[i]=l[0]==='inv'?pjQ(m[3]):[pjCap(m[3]),pjCap(m[3])]; return done(`cambiado: ${l[2]} ${i+1}`,l[0]); }
+  if((m=rx('^'+V_ADD+'\\s+(?:otr[oa]s? |un[ao]? |m[aá]s )?(?:nuev[oa] )?'+LR+'(?:\\s+(?:m[aá]s))?\\s*(que diga|que sea|que ponga|sobre|:|,)?\\s*(.*)$').exec(s))&&!rx('^(?:final|principal)').test(m[3])){ const l=L(m[1]); if(!m[3].trim()){ R.why=`Dime también el texto: «añade una ${l[2]}: …».`; return false; } const t=/sobre/i.test(m[2]||'')&&l[0]==='inv'?'¿Qué podemos descubrir sobre '+m[3].replace(/[.?¿]+/g,'')+'?':m[3]; w[l[0]].push(l[0]==='inv'?pjQ(t):[pjCap(t),pjCap(t)]); return done(`añadido: ${l[2]} ${w[l[0]].length}`,l[0]); }
+  /* single fields */
+  for(const [f,r] of PF){ if((m=rx('^(?:'+V_CH+'|pon(?:le|me)?|haz|quiero|que)\\s+(?:que |de |como )*'+ART+'(?:'+r+')\\s*(?:que sea|sea|por|a|:|es)?\\s+(.+)$').exec(s))||(m=rx('^'+ART+'(?:'+r+')\\s*(?:que sea|sea|es|:)\\s*(.+)$').exec(s))){ const t=pjCap(m[1]); w[f]=f==='tip'?t:[t,t]; return done('cambiado: '+PNAME[f],f); } }
+  /* settings */
+  if((m=rx('(?:equipos?|grupos?) de '+NRE).exec(s))||/parejas/i.test(s)){ const n=m?numW(m[1]):2; if(n<2||n>6){ R.why='Los equipos pueden ser de 2 a 6.'; return false; } $('pWork').value='group'; $('pTeam').value=String(n); return done('equipos de '+n); }
+  if(/individual|en solitario|cada uno (el suyo|solo)/i.test(s)){ $('pWork').value='solo'; return done('trabajo individual'); }
+  if(/(en|por) (grupos?|equipos?)/i.test(s)){ $('pWork').value='group'; return done('trabajo en grupo'); }
+  if((m=rx(NRE+' (?:sesiones|clases|d[ií]as)').exec(s))){ const n=numW(m[1]), b=n<=4?4:n<=6?6:8; $('pSes').value=String(b); return done(b===n?n+' sesiones':b+' sesiones (se puede elegir 4, 6 u 8)'); }
+  if(/dislexia/i.test(s)){ $('adapt').value='dys'; return done('adaptado para dislexia'); } if(/dificultad(es)? de aprendizaje/i.test(s)){ $('adapt').value='da'; return done('adaptado para dificultades de aprendizaje'); } if(/altas capacidades/i.test(s)){ $('adapt').value='ac'; return done('adaptado para altas capacidades'); } if(/sin adaptaci[oó]n/i.test(s)){ $('adapt').value='none'; return done('sin adaptación'); }
+  if(/m[aá]s (corto|breve)/i.test(s)){ if(w.inv.length>3){ w.inv=w.inv.slice(0,3); R.text=true; } $('pSes').value='4'; return done('más corto: 3 preguntas y 4 sesiones','inv'); }
+  if(/m[aá]s (f[aá]cil|sencillo)/i.test(s)){ $('adapt').value='da'; return done('más fácil: tres preguntas y más espacio'); } if(/m[aá]s dif[ií]cil/i.test(s)){ $('adapt').value='ac'; return done('más difícil: con un reto extra'); }
+  { const o=[...$('lang').options].map(x=>x.value), en=/ingl[eé]s|franc[eé]s/i.test(s), es=/espa[ñn]ol|castellano/i.test(s); let v=''; if(/biling|dos idiomas/i.test(s)||en&&es) v='enes'; else if(/\ben\b|solo/i.test(s)&&es) v='es'; else if(/\ben\b|solo/i.test(s)&&en) v='en'; if(v){ if(!o.includes(v)){ R.why='Este proyecto no está en ese idioma.'; return false; } $('lang').value=v; return done('idioma: '+$('lang').selectedOptions[0].text.toLowerCase()); } }
+  if(rx('^(?:'+V_ADD+'|'+V_DEL+'|sin|con|quiero|no quiero|no)\\b').test(s)){ const no=rx('^(?:'+V_DEL+'|sin|no)').test(s); for(const [id,r,n] of [['pRub','r[uú]brica','rúbrica'],['pGuide','gu[ií]a','guía'],['pReg','registro|notas','registro de notas'],['pFam','carta|familias','carta para las familias'],['pPlan','plan del curso|plan anual','plan del curso'],['pBook','cuaderno','cuaderno']]) if(rx(r).test(s)&&s.length<60){ $(id).checked=!no; return done((no?'sin ':'con ')+n); } }
+  if((m=rx('(?:para|a)\\s+'+NRE+'(?:\\.?º)?(?: de primaria)?$').exec(s))){ const n=numW(m[1]), p=pjCur(); if(n>=1&&n<=6){ if(n<p.lv[0]||n>p.lv[1]){ R.why=`Este proyecto está pensado para ${p.lv[0]}.º a ${p.lv[1]}.º.`; return false; } $('pLevel').value=String(n); return done('para '+n+'.º'); } }
+  /* any word in the texts */
+  if((m=rx('^(?:'+V_CH+'|donde (?:pone|dice|ponga|diga))\\s+(.+?)\\s+(?:por|pon|que ponga)\\s+(.+)$').exec(s))){ let a=m[1].replace(/^[«"“]|[»"”]$/g,'').trim(), b=m[2].replace(/^[«"“]|[»"”]$/g,'').trim(); const A=/^(el|la|los|las|un|una|unos|unas)\s+/i; if(A.test(a)&&A.test(b)&&a.match(A)[1].toLowerCase()===b.match(A)[1].toLowerCase()){ a=a.replace(A,''); b=b.replace(A,''); }
+    const n=pjReplace(w,a,b,R); if(n) return done(`cambiado «${a}» por «${b}» (${n} ${n===1?'vez':'veces'})`,R.f); R.why=`No encuentro «${a}» en el proyecto.`; return false; }
+  return false;
+}
+const pjQ = t => { t=pjCap(t); if(!/[?]$/.test(t)&&/^(¿|qu[eé] |c[oó]mo |cu[aá]|d[oó]nde |por qu[eé]|qui[eé]n)/i.test(t)) t=(t[0]==='¿'?'':'¿')+t+'?'; else if(/[?]$/.test(t)&&!/¿/.test(t)&&!/^(what|who|when|where|why|how|which|is|are|do|does|can|comment|quel|qui|o[uù]|pourquoi|combien)\b/i.test(t)) t='¿'+t; return [t,t,'Respuesta abierta.']; };
+function pjReplace(w,a,b,R){
+  const pat=norm(a).trim().split('').map(c=>({a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uúü]',n:'[nñ]'}[c]||c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).join(''); if(!pat) return 0; let n=0;
+  const re=()=>new RegExp('(^|[^\\p{L}])('+pat+')(?![\\p{L}])','giu'), one=(s,f)=>s.replace(re(),(m,p,x)=>{ n++; if(R.f===undefined) R.f=f; return p+(x[0]!==x[0].toLowerCase()?b[0].toUpperCase()+b.slice(1):b); });
+  Object.keys(w).forEach(f=>{ const v=w[f]; if(typeof v==='string') w[f]=one(v,f); else if(Array.isArray(v[0])) w[f]=v.map(x=>x.map(y=>one(y,f))); else w[f]=v.map(y=>one(y,f)); }); return n;
+}
+function pjSay(raw){
+  const V='(?='+[V_ADD,V_DEL,V_CH,'deja','haz(?:lo)?','ponlo'].join('\\b|')+'\\b)', seg=raw.trim().split(rx('\\s*(?:[.;\\n]|,?\\s+y(?: luego| despu[eé]s| tambi[eé]n)?\\s|,|\\s(?:luego|despu[eé]s)\\s)\\s*'+V)).map(x=>x.trim().replace(/[.\s]+$/,'')).filter(Boolean);
+  const R={ok:[],no:[]}; let w=pjDraft(); const id=pjCur().id;
+  for(const s of seg){ R.why=''; delete R.f; const c=JSON.parse(JSON.stringify(w)), ok=pjOrder(s,c,R); if(ok) w=c; else R.no.push([s,R.why]); }
+  if(R.other){ $('pRand').click(); return `Proyecto nuevo: «${pjCur().t[0]}».`; }
+  if(R.undo){ const u=pjUndo(); render(); return u?'Deshecho.':'No hay nada que deshacer.'; } if(R.reset){ const u=pjReset(); render(); return u?'Vuelve a estar como el original.':'Este proyecto no tiene cambios.'; }
+  if(R.text) pjCommit(w); if(R.ok.length){ if($('pId').value!==id) $('pId').value=id; render(); if(R.page!==undefined) pjGo(R.page); }
+  return (R.ok.length?(x=>x[0].toUpperCase()+x.slice(1))(R.ok.join('; '))+'. ':'')+(R.no.length?(R.no[0][1]||`No he entendido «${R.no[0][0]}».`):'');
+}
+function pjGo(i){ if(document.body.dataset.sc!=='sheet') return; const P=[...document.querySelectorAll('#preview .page')].filter(p=>p.querySelector('.ws.pj:not(.key)')); if(P[i]) window.scrollTo({top:P[i].getBoundingClientRect().top+scrollY-110,behavior:'smooth'}); }
+
+/* ---------- voice card (moves to the bottom of the sheet) ---------- */
+const PJ_EX=['cambia patio por jardín','añade una pregunta: ¿quién lo inventó?','quita la pregunta 2','equipos de 3','añade cartulina a los materiales','4 sesiones','quita la rúbrica','hazlo más corto'];
+const pjCardHTML = () => `<div class="pjvoice" id="pjVoice"><div class="vc-h">Cámbialo a tu gusto</div><div class="vc-row"><button type="button" id="pjMic" class="mic" aria-label="Decir un cambio">${$('vcMic').innerHTML}</button><input type="text" id="pjTxt" placeholder="Ej.: quita la pregunta 2" autocomplete="off"><button type="button" class="btn primary" id="pjGoB">Cambiar</button></div><div class="vc-ex" id="pjEx">${PJ_EX.map(x=>`<button type="button">${esc(x)}</button>`).join('')}</div><p class="pjres" id="pjRes" aria-live="polite"></p><div class="pjlinks"><button type="button" class="linkbtn" id="pjOpenEd">Editar los textos</button><button type="button" class="linkbtn" id="pjUnd">Deshacer</button><button type="button" class="linkbtn" id="pjShut">Cerrar</button></div></div>`;
+function pjCardSync(){ const u=$('pjUnd'); if(u) u.style.display=PJUNDO.length?'':'none'; $('sPj').style.display=mode()==='proj'?'':'none'; if(mode()!=='proj') pjDock(false); }
+function pjDock(on){ const c=$('pjVoice'); if(!c) return; if(on){ $('pjDock').appendChild(c); $('pjDock').classList.add('on'); } else { $('pjDock').classList.remove('on'); const h=$('pjHome'); if(h&&c.parentElement!==h) h.appendChild(c); } }
+function listen(btn,inp,cb){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, help=()=>{ inp.focus(); toast('Pulsa el micrófono del teclado y habla.',5000); }; if(!SR){ help(); return; } const ph=inp.placeholder;
+  try{ const r=new SR(); r.lang='es-ES'; r.interimResults=true; r.maxAlternatives=1; btn.classList.add('rec'); inp.value=''; inp.placeholder='Te escucho…';
+    r.onresult=e=>{ let s=''; for(const x of e.results) s+=x[0].transcript; inp.value=s; }; r.onerror=()=>{ btn.classList.remove('rec'); toast('No he podido escucharte. Puedes usar el micrófono del teclado.',5000); };
+    r.onend=()=>{ btn.classList.remove('rec'); inp.placeholder=ph; if(inp.value.trim()) cb(); }; r.start(); }catch(e){ btn.classList.remove('rec'); inp.placeholder=ph; help(); }
+}
+function initPjEd(){
+  $('pjHome').innerHTML=pjCardHTML();
+  const go=()=>{ const v=$('pjTxt').value.trim(); if(!v){ toast('Di o escribe qué quieres cambiar.'); return; } const m=pjSay(v); $('pjRes').textContent=m; if(!/No he entendido|No encuentro|No veo|Dime|Solo hay|Ahora hay/.test(m)) $('pjTxt').value=''; };
+  $('pjGoB').onclick=go; $('pjTxt').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } }; $('pjMic').onclick=()=>listen($('pjMic'),$('pjTxt'),go);
+  $('pjEx').onclick=e=>{ const b=e.target.closest('button'); if(b){ $('pjTxt').value=b.textContent; $('pjTxt').focus(); } };
+  $('pjUnd').onclick=()=>{ $('pjRes').textContent=pjUndo()?'Deshecho.':'No hay nada que deshacer.'; render(); }; $('pjShut').onclick=()=>pjDock(false); $('pjOpenEd').onclick=openPjEd; $('sPj').onclick=()=>pjDock(!$('pjDock').classList.contains('on'));
+  $('peClose').onclick=()=>{ $('pjEd').classList.remove('on'); }; $('peTabs').onclick=e=>{ const b=e.target.closest('button'); if(b){ PEW.tab=b.dataset.t; peRead(); peForm(); } };
+  $('peSave').onclick=()=>{ peRead(); const w=PEW.w; ['inv','es','k','ec'].forEach(f=>{ w[f]=w[f].filter(x=>(x[0]+x[1]).trim()).map(pair); }); ['t','h','q','p','et','em','ef'].forEach(f=>w[f]=pair(w[f])); if(!w.t[0].trim()){ toast('El proyecto necesita un título.'); return; } if(!w.inv.length||!w.es.length||!w.ec.length){ toast('Deja al menos una pregunta, un paso y una columna.'); return; }
+    const o=pjDraft(), half=PEW.cols.length>1&&['t','h','q','p','et','em','ef'].some(f=>(w[f][0]!==o[f][0])!==(w[f][1]!==o[f][1]))||PEW.cols.length>1&&['inv','es','k','ec'].some(f=>w[f].length===o[f].length&&w[f].some((x,i)=>(x[0]!==o[f][i][0])!==(x[1]!==o[f][i][1])));
+    pjCommit(w); $('pjEd').classList.remove('on'); render(); toast(half?'Proyecto cambiado. Has tocado solo uno de los dos idiomas: revisa el otro.':'Proyecto cambiado',half?6000:3000); };
+  $('peOrig').onclick=()=>{ if(!pjEd(pjCur().id)){ toast('Este proyecto no tiene cambios.'); return; } if(!confirmBox('¿Volver al texto original?')) return; pjReset(); render(); openPjEd(); };
+  $('peBody').onclick=e=>{ const d=e.target.closest('[data-del]'), a=e.target.closest('[data-add]'); if(!d&&!a) return; peRead(); if(d){ const [f,i]=d.dataset.del.split(':'); PEW.w[f].splice(+i,1); } else PEW.w[a.dataset.add].push(a.dataset.add==='inv'?['','','']:['','']); peForm(); if(a){ const T=$('peBody').querySelectorAll(`[data-f^="${a.dataset.add}:"]`); const last=[...T].filter(x=>x.dataset.f.startsWith(a.dataset.add+':'+(PEW.w[a.dataset.add].length-1)+':'))[0]; if(last) last.focus(); } };
+  $('peBody').oninput=e=>{ if(e.target.tagName==='TEXTAREA') grow(e.target); };
+}
+/* ---------- editor ---------- */
+let PEW=null; const grow=t=>{ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; };
+function openPjEd(){ PEW={w:pjDraft(),tab:'a'}; $('pjEd').classList.add('on'); peForm(); }
+function peForm(){
+  const w=PEW.w, L=projBase(), im=insMode(), nm=L==='fr'?'Francés':'Inglés', cols=im==='both'?[[0,'Español'],[1,nm]]:im==='es'||L==='es'?[[0,'']]:[[1,'']]; PEW.cols=cols;
+  const box=(k,v,l,ph='')=>`<label class="pebx">${l?`<small>${l}</small>`:''}<textarea rows="1" data-f="${k}" placeholder="${ph}">${esc(v)}</textarea></label>`;
+  const one=(f,t)=>`<div class="pef"><b>${t}</b>${cols.map(([i,l])=>box(f+':'+i,w[f][i],l)).join('')}</div>`;
+  const list=(f,t,add)=>`<div class="pef"><b>${t}</b>${w[f].map((x,j)=>`<div class="perow"><span>${j+1}</span><div>${cols.map(([i,l])=>box(f+':'+j+':'+i,x[i],l)).join('')}${f==='inv'?box(f+':'+j+':2',x[2],'Respuesta (solo sale en tu guía)'):''}</div><button type="button" class="linkbtn danger" data-del="${f}:${j}">Quitar</button></div>`).join('')}<button type="button" class="linkbtn" data-add="${f}">${add}</button></div>`;
+  $('peTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===PEW.tab));
+  $('peBody').innerHTML={a:()=>one('t','Título')+one('h','Misión')+one('q','La gran pregunta')+one('p','Producto final'),b:()=>list('inv','Preguntas para investigar','Añadir pregunta'),c:()=>one('et','Título del experimento')+one('em','Materiales')+list('es','Pasos','Añadir paso')+list('ec','Columnas de la tabla','Añadir columna')+one('ef','Pregunta final'),d:()=>list('k','Antes de entregar, comprobamos','Añadir punto')+`<div class="pef"><b>Consejo para ti</b>${box('tip',w.tip,'')}</div>`}[PEW.tab]();
+  $('peBody').scrollTop=0; $('peBody').querySelectorAll('textarea').forEach(grow);
+}
+/* a text changed in only one language drops the old translation */
+function peRead(){
+  const w=PEW.w, only=PEW.cols.length===1; $('peBody').querySelectorAll('[data-f]').forEach(t=>{ const [f,a,b]=t.dataset.f.split(':'), v=t.value.replace(/\s*\n\s*/g,' ').trim(); if(f==='tip'){ w.tip=v; return; } const x=b===undefined?w[f]:w[f][+a], i=+(b===undefined?a:b); if(!x||x[i]===v) return; x[i]=v; if(only&&i<2) x[1-i]=v; });
+}
+
+/* =========================================================
+   NUBE AMARILLA: tells what is new
+   ========================================================= */
+const NEWS=['v21',['elige cuántas preguntas salen de cada tipo y cambia los proyectos hablando.']];
+const Cloud={q:[],t:0,cur:null};
+function cloud(txt,go){ if(Cloud.q.some(x=>x.txt===txt)||Cloud.cur&&Cloud.cur.txt===txt) return; Cloud.q.push({txt,go}); if(!Cloud.cur) cloudNext(); }
+function cloudNext(){ clearTimeout(Cloud.t); const c=$('cloud'); Cloud.cur=null; c.classList.remove('on'); if(!Cloud.q.length) return; if(document.querySelector('.modal.on')||$('board').classList.contains('on')||$('pjEd').classList.contains('on')){ Cloud.t=setTimeout(cloudNext,2500); return; } const x=Cloud.cur=Cloud.q.shift(); setTimeout(()=>{ $('cloudT').textContent=x.txt; $('cloudN').textContent=Cloud.q.length?`y ${Cloud.q.length} más`:''; c.classList.add('on'); Cloud.t=setTimeout(cloudNext,8000); },260); }
+const noteKey = k => 'lt-note-'+k+'-'+(ME?ME.u:'x');
+async function noteForum(){
+  const me=FB.auth.currentUser&&FB.auth.currentUser.uid, last=lsGet(noteKey('foro')), top=Math.max(0,...CL.posts.map(p=>p.updated||0)); if(last===null){ lsSet(noteKey('foro'),top||Date.now()); return; }
+  const N=CL.posts.filter(p=>(p.updated||0)>last&&p.lastBy!==me); if(top>last) lsSet(noteKey('foro'),top); if($('claustro').classList.contains('on')) return;
+  if(!N.length) return; if(!Object.keys(PROFS).length) await getProfs();
+  N.slice(0,4).reverse().forEach(p=>{ const nw=(p.created||0)>last&&!p.replies, who=nickOf(nw?p.uid:p.lastBy,nw?p.name:''); cloud(nw?`${who} ha abierto un tema en ForoProfe: «${p.title}»${p.snap?', con una ficha':''}`:`${who?who+' ha respondido':'Hay una respuesta nueva'} en «${p.title}»`,()=>{ clOpen(); clThread(p.id); }); });
+}
+function noteSug(L){ const last=lsGet(noteKey('sug')), top=Math.max(0,...L.map(x=>x.t||0)); lsSet(noteKey('sug'),Math.max(top,last||0)); if(last===null) return; const n=L.filter(x=>!x.done&&x.t>last).length; if(n) cloud(n===1?'Ha llegado una sugerencia nueva al buzón':`Han llegado ${n} sugerencias nuevas al buzón`,()=>{ openFbAdmin(); admTab('sug'); }); }
+function noteNews(){ const k=lsGet(noteKey('ver')); lsSet(noteKey('ver'),NEWS[0]); if(k!==NEWS[0]) NEWS[1].forEach(t=>cloud('Novedad: '+t)); }
+function initCloud(){ $('cloud').onclick=e=>{ const x=Cloud.cur; if(!e.target.closest('#cloudX')&&x&&x.go) x.go(); cloudNext(); }; }
+
+/* =========================================================
+   CUÁNTAS PREGUNTAS de cada tipo
+   ========================================================= */
+let GOT={};
+const ACT_FIXED=new Set(['b1r2','b1r3','b1r4','b1w1','b1w2','l_dict','l_write']);
+const ACT_MIN={vmatch:2,sorder:2,sclassify:2,vsearch:3,vcross:3,match:2};
+const ACT_UNIT=[[/completar con|ordenar las palabras|verdadero/i,'frase'],[/sopa|crucigrama|clasificar|letras|unir palabra|^unir$|palabra|sustantivos|determinantes|sinónimos|antónimos|familias|prefijos/i,'palabra'],[/^(sumas|restas|multiplicaciones|divisiones|cálculo)/i,'operación'],[/problemas/i,'problema'],[/dibujo/i,'dibujo'],[/tabla de (conj|formas)/i,'verbo'],[/frases|errores/i,'frase']];
+const actId = n => n.dataset.n||n.dataset.vn||n.dataset.sn||(n.dataset.key||'').split(':').pop();
+function dressSteps(){
+  document.querySelectorAll('#scEdit .act-row').forEach(r=>{ const n=r.querySelector('input[type=number]'); if(!n||r.querySelector('.stp')) return; const id=actId(n);
+    n.min=ACT_MIN[id]||1; n.max=20; n.inputMode='numeric'; n.setAttribute('aria-label','Cuántas'); if(ACT_FIXED.has(id)){ n.style.display='none'; r.classList.add('fixed'); return; }
+    const w=document.createElement('div'); w.className='stp'; w.innerHTML='<span class="stn"></span><button type="button" data-d="-1" aria-label="Una menos">−</button><button type="button" data-d="1" aria-label="Una más">+</button>'; r.appendChild(w); w.insertBefore(n,w.lastChild);
+    w.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=Math.max(+n.min,Math.min(+n.max,(+n.value||+n.min)+ +b.dataset.d)); if(v===+n.value) return; n.value=v; n.dispatchEvent(new Event('change',{bubbles:true})); };
+  });
+}
+function drawSteps(){
+  const ad=['da','dys'].includes(ADAPT()); document.querySelectorAll('#'+PANEL[mode()]+' .act-row').forEach(r=>{ const n=r.querySelector('input[type=number]'), s=r.querySelector('.stn'); if(!n||!s) return; const v=Math.max(+n.min,Math.min(20,+n.value||+n.min)), g=GOT[actId(n)], t=r.querySelector('.t').firstChild.textContent.trim(), u=(ACT_UNIT.find(x=>x[0].test(t))||[0,'pregunta'])[1], pl=u==='operación'?'operaciones':u+'s';
+    if(document.activeElement!==n&&+n.value!==v) n.value=v; const less=g!==undefined&&g<v; s.textContent=less?(ad?`Con la adaptación salen ${g}`:`Con estos temas solo hay ${g}`):v===1?u:pl; s.classList.toggle('less',less); });
+}
+
 buildDynPanels(); buildVocabUI(); buildSciUI();
 loadSettings();
 setMode($('mode').value||'gram',$('view').value);
 $('dynPanels').addEventListener('change',e=>{ render(); });
 try{ titleEdited=!!JSON.parse(localStorage.getItem(STORE)||'{}').__titleEdited; }catch(e){}
 document.querySelectorAll('#vocabPanel input, #vocabPanel select, #sciPanel input, #sciPanel select').forEach(el=>el.addEventListener('change',render));
-initReader(); initBoard(); initClaustro(); initSug(); initProf(); initExam(); initScreens();
+initReader(); initBoard(); initClaustro(); initSug(); initProf(); initExam(); initPjEd(); initCloud(); dressSteps(); initScreens();
 $('dynPanels').addEventListener('click',e=>{ if(e.target.closest('#dPlay')) openReader(DICT_CUR); projClick(e); });
 $('dynPanels').addEventListener('input',debounce(()=>{ const a=document.activeElement; if(a&&(a.id==='dCustom'||a.id==='eNames')) render(); },700));
 const FAMILY_ID = new URLSearchParams(location.search).get('f');
