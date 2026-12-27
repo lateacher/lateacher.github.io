@@ -1091,6 +1091,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #scHome .subjects,body.ptmenu .subjects{gap:14px !important}#scHome .subjects button,body.ptmenu .subjects button{min-height:160px;padding:18px !important}
 }
 @media print{.dbar{display:none !important}}
+.subw #hello{display:block}.memn{display:inline-block;margin-top:10px;border:0;border-radius:980px;background:#f5f5f7;color:#6e6e73;font:14px var(--sys);padding:7px 15px;cursor:pointer}.memn b{color:#1d1d1f;font-weight:600}.memn:hover{background:#ececf0}.pfh{font-weight:400;font-size:13px;color:#6e6e73;margin-left:4px}.memw{background:#fff8dc;border-radius:12px;padding:10px 12px}
+@media screen and (max-width:900px){.controls .subw{margin-bottom:18px !important}}
+.clpeople button:disabled{cursor:default;opacity:1;color:inherit}
 </style>
 
 </head>
@@ -1100,7 +1103,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <aside class="controls">
 <div id="scHome">
   <h1 class="brand"><svg class="brand-apple" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9CA8"/><stop offset="1" stop-color="#F0607A"/></linearGradient></defs><path d="M32 20c-4-2.5-11.5-2.5-14.3 3.1-3.4 6.9-.9 16.9 4.1 22.2 3.1 3.4 6.6 3.4 10.2 1.6 3.6 1.8 7.1 1.8 10.2-1.6 5-5.3 7.5-15.3 4.1-22.2C43.5 17.5 36 17.5 32 20z" fill="url(#ba)"/><path d="M32 20c0-3 .5-5.5 2-7.7" stroke="#8A5A44" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M34.3 16.4c2.6-3.9 7.6-4.5 10.2-3-2 3.4-6.4 5.1-10.2 3z" fill="#6CCB93"/><path d="M22.5 26c1.2-2.5 3.7-3.7 5.9-3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/></svg><span class="wm"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></span><span class="beta">BETA</span></h1>
-  <p class="sub" id="hello">Tus fichas, listas en segundos.</p>
+  <div class="sub subw"><span id="hello">Tus fichas, listas en segundos.</span><button type="button" class="memn" id="memN" style="display:none"></button></div>
   <button type="button" class="hprof" id="homeProf"></button>
   <div class="voice">
     <div class="vc-h">Dime qué ficha quieres</div>
@@ -1301,7 +1304,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="lerr" id="lgCErr"></div>
   <button type="submit" class="btn primary">Entrar</button>
   <p class="lnote">¿No tienes código? Pídeselo a la administradora.</p>
-  <p class="lnote" style="opacity:.5;font-size:11px">versión 27</p>
+  <p class="lnote" style="opacity:.5;font-size:11px">versión 28</p>
 </form>
 <div class="lcard" id="lgSetup" style="display:none">
   <div class="lbrand"><span class="la">La</span> <span class="tch">Teacher</span> <span class="appw">App</span></div>
@@ -1374,7 +1377,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="pfav"><button type="button" id="pfAv" aria-label="Cambiar foto"></button><div><button type="button" class="linkbtn" id="pfPh">Poner foto</button><button type="button" class="linkbtn danger" id="pfPhDel">Quitar</button><div class="pfcol" id="pfCol"></div></div></div>
     <label class="pfl" for="sgnTxt">Nick</label><input type="text" id="sgnTxt" maxlength="40" placeholder="Por ejemplo: Seño Nazaret">
     <span class="pfl">Cursos que das</span><div class="pchips" id="pfCur"></div>
-    <label class="pfl" for="pfRole">Tu puesto</label><input type="text" id="pfRole" maxlength="50" placeholder="Por ejemplo: Tutora de 6.º"><div class="pchips" id="pfRoles"></div>
+    <label class="pfl" for="pfRole">Tu puesto <small class="pfh">puedes marcar varios</small></label><input type="text" id="pfRole" maxlength="90" placeholder="Por ejemplo: Tutora de 6.º"><div class="pchips" id="pfRoles"></div>
     <span class="pfl">Especialidades</span><div class="pchips" id="pfEsp"></div><div class="pfadd"><input type="text" id="pfEspAdd" maxlength="30" placeholder="Añadir otra"><button type="button" class="linkbtn" id="pfEspGo">Añadir</button></div>
     <label class="pfl" for="pfBio">Sobre ti</label><textarea id="pfBio" maxlength="160" placeholder="Lo que quieras contar a tus compañeros"></textarea>
     <p class="note">Tu perfil lo ven solo las personas con código, en ForoProfe.</p>
@@ -5216,7 +5219,7 @@ function enterApp(user){
   $('meName').textContent=user.n||user.u; $('adminBtn').style.display = user.role==='admin' ? '' : 'none';
   PJE=lsGet(PJE_KEY())||{}; if(mode()==='proj') render(); { const old=!!lsGet(PROF_KEY()); setTimeout(()=>{ if(old) noteNews(); else lsSet(noteKey('ver'),NEWS[0]); },1200); }
   loadProf().catch(()=>{});
-  try{ if(fbOn()&&FB){ clStart(); $('sugBtn').style.display=''; logOpenDaily(); sugCount(); } }catch(e){}
+  try{ if(fbOn()&&FB){ clStart(); $('sugBtn').style.display=''; logOpenDaily(); sugCount(); memStart(); } }catch(e){}
   if(user.role==='admin' && user.temp) toast('Estás usando la clave provisional. Cámbiala en «Usuarios».',6000);
 }
 async function initAuth(){
@@ -5330,7 +5333,7 @@ async function fbCheckAccess(user){
     const c=lsGet(FB_CACHE); if(c&&c.uid===user.uid){ enterApp({u:user.uid,n:c.n,role:c.role}); return; }
     fbView('lgCodeForm','No se ha podido comprobar tu acceso. Revisa la conexión.'); return; }
   const d=snap.exists?snap.data():null;
-  if(d && d.status==='active'){ lsSet(FB_CACHE,{uid:user.uid,n:d.name,role:d.role}); enterApp({u:user.uid,n:d.name,role:d.role}); return; }
+  if(d && d.status==='active'){ lsSet(FB_CACHE,{uid:user.uid,n:d.name,role:d.role}); enterApp({u:user.uid,n:d.name,role:d.role,at:d.created}); return; }
   localStorage.removeItem(FB_CACHE);
   FB.msg = d&&d.status==='blocked' ? 'Este código está bloqueado. Habla con la administradora.' : 'Este código ya no tiene acceso.';
   await FB.auth.signOut();
@@ -5824,7 +5827,7 @@ async function initInvite(tok){
 let FB_USERS=[];
 async function fbLoadUsers(){ const q=await FB.db.collection('users').get(); FB_USERS=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1)||(a.name||'').localeCompare(b.name||'','es')); }
 function renderFbAdmin(){
-  $('ulist').innerHTML = FB_USERS.map((x,i)=>`<div class="urow ${x.status==='blocked'?'off':''}">
+  $('ulist').innerHTML = (MEM.ok===false?'<p class="note memw">Para que todas las profes vean el contador y los avisos de altas, pega las reglas nuevas en Firebase.</p>':'')+FB_USERS.map((x,i)=>`<div class="urow ${x.status==='blocked'?'off':''}">
      <div class="uinfo"><b>${esc(x.name||'Sin nombre')}</b><span>${x.role==='admin'?'Administradora':'Profe'} · <em class="st ${x.status==='active'?'approved':'blocked'}">${x.status==='active'?'Puede entrar':'Bloqueada'}</em>${x.code?` · código ${fmtCode(x.code)}`:''}</span></div>
      <div class="uact">${x.id===ME.u?`<span class="ume">Tú</span><button class="pill" data-i="${i}" data-a="mycode">Cambiar mi código</button>`:`
        <button class="pill ${x.status==='active'?'no':'ok'}" data-i="${i}" data-a="toggle">${x.status==='active'?'Bloquear':'Desbloquear'}</button>
@@ -5833,12 +5836,12 @@ function renderFbAdmin(){
        <button class="pill" data-i="${i}" data-a="role">${x.role==='admin'?'Quitar admin':'Hacer admin'}</button>
        <button class="pill danger" data-i="${i}" data-a="del">Eliminar</button>`}</div></div>`).join('') || '<p class="note">Todavía no hay nadie más.</p>';
 }
-async function fbCreateAccount(name,role,fixed){
+async function fbCreateAccount(name,role,fixed,since){
   for(let t=0;t<4;t++){
     const code=fixed||newCode();
     const sec = (firebase.apps||[]).find(a=>a&&a.name==='lt-sec') || firebase.initializeApp(FIREBASE_CONFIG,'lt-sec');
     try{ const cred=await sec.auth().createUserWithEmailAndPassword(codeEmail(code),codePw(code)); const uid=(cred&&cred.user&&cred.user.uid)||sec.auth().currentUser.uid; await sec.auth().signOut();
-      await FB.db.collection('users').doc(uid).set({name,role,status:'active',code,created:Date.now()}); return code;
+      await FB.db.collection('users').doc(uid).set({name,role,status:'active',code,created:since||Date.now()}); return code;
     }catch(e){ if(e&&e.code==='auth/email-already-in-use'){ if(fixed){ const x=new Error('taken'); x.code='taken'; throw x; } continue; } throw e; }
   }
   throw new Error('no-code');
@@ -5851,7 +5854,7 @@ async function openFbAdmin(){
   try{ await fbLoadUsers(); renderFbAdmin(); }catch(e){ $('ulist').innerHTML='<p class="note">No se ha podido cargar la lista. Revisa la conexión o las reglas de Firebase.</p>'; }
   $('fbCreate').onclick=async()=>{ const name=$('fbName').value.trim(); if(!name){ toast('Escribe el nombre.'); return; }
     $('fbCreate').disabled=true; $('fbCreate').textContent='Creando…';
-    try{ const code=await fbCreateAccount(name,$('fbRole').value); $('fbName').value=''; showNewCode(name,code); await fbLoadUsers(); renderFbAdmin(); }
+    try{ const code=await fbCreateAccount(name,$('fbRole').value); $('fbName').value=''; showNewCode(name,code); await fbLoadUsers(); renderFbAdmin(); memSync(true); }
     catch(e){ toast('No se ha podido crear el código. Revisa la conexión.'); }
     $('fbCreate').disabled=false; $('fbCreate').textContent='Crear código'; };
   $('ulist').onclick=async e=>{ const b=e.target.closest('button[data-a]'); if(!b) return; const x=FB_USERS[+b.dataset.i]; const ref=FB.db.collection('users').doc(x.id);
@@ -5860,9 +5863,9 @@ async function openFbAdmin(){
       if(b.dataset.a==='role') await ref.update({role:x.role==='admin'?'teacher':'admin'});
       if(b.dataset.a==='share'){ shareCode(x.name,x.code); return; }
       if(b.dataset.a==='mycode'){ await changeMyCode(x); return; }
-      if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role); await ref.delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{}); showNewCode(x.name,code); }
+      if(b.dataset.a==='newcode'){ if(!confirmBox(`¿Dar un código nuevo a ${x.name}? El código antiguo dejará de funcionar.`)) return; const code=await fbCreateAccount(x.name,x.role,null,x.created); await ref.delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{}); showNewCode(x.name,code); }
       if(b.dataset.a==='del'){ if(!confirmBox(`¿Eliminar a ${x.name}? Su código dejará de funcionar.`)) return; await ref.delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{}); }
-      await fbLoadUsers(); renderFbAdmin();
+      await fbLoadUsers(); renderFbAdmin(); memSync(true);
     }catch(err){ toast('No se ha podido guardar el cambio.'); } };
 }
 async function changeMyCode(x){
@@ -5871,7 +5874,7 @@ async function changeMyCode(x){
   if(code.length!==6){ toast('El código tiene que tener 6 números.'); return; }
   if(code===x.code){ toast('Ese ya es tu código.'); return; }
   try{
-    await fbCreateAccount(x.name,x.role,code); PROF_CARRY={...PROF};
+    await fbCreateAccount(x.name,x.role,code,x.created); PROF_CARRY={...PROF};
     await FB.auth.signInWithEmailAndPassword(codeEmail(code),codePw(code));
     await FB.db.collection('users').doc(x.id).delete(); FB.db.collection('profiles').doc(x.id).delete().catch(()=>{});
     $('adminModal').classList.remove('on');
@@ -8637,12 +8640,14 @@ const PROF0={t:'',sc:'',sid:'',tw:'',lg:'',r:'',e:[],cu:[],b:'',ph:'',c:0,wf:'a'
 let PROF={...PROF0}, PROF_CARRY=null, WM_BY='', PROF_OK=false, PROFS={}, SCHOOLS=null;
 const PROF_KEY = () => 'lt-prof-'+(ME?ME.u:'x');
 const ESPECS=['Inglés','Francés','Bilingüe','PT','AL','Música','Educación Física','Religión','Infantil','Primaria','Plástica','Tecnología'];
+/* «Tutora de 6.º · Especialista»: a post may have several parts */
+const roleParts=r=>String(r||'').split(/\s*·\s*/).map(x=>x.trim()).filter(Boolean), isRole=(x,v)=>x===v||x.startsWith(v+' de ');
 const CARGOS=['Tutora','Tutor','Especialista','Equipo directivo','Orientación','En prácticas'];
 const AV_COL=['#ffd9de','#ffe6c7','#fff1b8','#d3f2dc','#d5e6ff','#e6dcff'];
 const WM_FONTS=[['a','Limpia'],['b','Elegante'],['c','Redonda'],['d','A mano']];
 const imgOK = s => /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s||'')?s:'';
 const str = (x,n) => String(x==null?'':x).slice(0,n);
-const cleanProf = p => { p=p||{}; const L=(a,n)=>Array.isArray(a)?a.map(x=>str(x,30)).slice(0,n):[]; return {t:str(p.t,40),sc:str(p.sc,70),sid:str(p.sid,120),tw:str(p.tw,40),lg:imgOK(p.lg),r:str(p.r,50),e:L(p.e,12),cu:L(p.cu,6),b:str(p.b,160),ph:imgOK(p.ph),c:Math.max(0,Math.min(5,p.c|0)),wf:'abcd'.includes(p.wf)&&p.wf?p.wf:'a',wi:p.wi?1:0}; };
+const cleanProf = p => { p=p||{}; const L=(a,n)=>Array.isArray(a)?a.map(x=>str(x,30)).slice(0,n):[]; return {t:str(p.t,40),sc:str(p.sc,70),sid:str(p.sid,120),tw:str(p.tw,40),lg:imgOK(p.lg),r:str(p.r,90),e:L(p.e,12),cu:L(p.cu,6),b:str(p.b,160),ph:imgOK(p.ph),c:Math.max(0,Math.min(5,p.c|0)),wf:'abcd'.includes(p.wf)&&p.wf?p.wf:'a',wi:p.wi?1:0}; };
 const slug = s => norm(s).trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const denied = e => !!e&&/permission/.test(String(e.code||e.message||e));
 async function loadProf(){
@@ -8726,7 +8731,7 @@ function peDraw(){
   PE.t=$('sgnTxt').value.trim(); PE.r=$('pfRole').value.trim(); PE.b=$('pfBio').value.trim();
   $('pfAv').innerHTML=avatar({...PE,n:ME&&ME.n},'','xl'); $('pfPhDel').style.display=PE.ph?'':'none'; $('pfPh').textContent=PE.ph?'Cambiar foto':'Poner foto';
   $('pfCol').innerHTML=AV_COL.map((c,i)=>`<button type="button" data-v="${i}" class="${PE.c===i?'on':''}" style="background:${c}" aria-label="Color ${i+1}"></button>`).join(''); $('pfCol').style.display=PE.ph?'none':'';
-  peChips('pfRoles',CARGOS.map(x=>[x,x]),v=>PE.r===v||PE.r.startsWith(v+' de ')); peChips('pfCur',[1,2,3,4,5,6].map(x=>[String(x),x+'.º']),v=>PE.cu.includes(v)); peChips('pfEsp',[...new Set([...ESPECS,...PE.e])].map(x=>[x,x]),v=>PE.e.includes(v));
+  peChips('pfRoles',CARGOS.map(x=>[x,x]),v=>roleParts(PE.r).some(x=>isRole(x,v))); peChips('pfCur',[1,2,3,4,5,6].map(x=>[String(x),x+'.º']),v=>PE.cu.includes(v)); peChips('pfEsp',[...new Set([...ESPECS,...PE.e])].map(x=>[x,x]),v=>PE.e.includes(v));
   const nk=PE.t||(ME&&ME.n)||'Tu nick'; $('pfFonts').innerHTML=WM_FONTS.map(([f,t])=>`<button type="button" data-v="${f}" class="${PE.wf===f?'on':''}"><span class="wmf w-${f}">${esc(nk)}</span><small>${t}</small></button>`).join('');
   $('pfInt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===PE.wi)); $('pfDemo').innerHTML=`<p>1. What do plants need to grow? ______________</p><p>2. Name two renewable energies. ______________</p><p>3. The heart pumps ______________ around the body.</p><div class="wmk w-${PE.wf}${PE.wi?' strong':''}"><span style="top:26%;left:10%">${esc(nk)}</span><span style="top:26%;left:58%">${esc(nk)}</span><span style="top:76%;left:32%">${esc(nk)}</span></div>`;
   peSchool();
@@ -8745,8 +8750,8 @@ function initProf(){
   ['signBtn','exProf','meName','homeProf'].forEach(id=>$(id).onclick=()=>openProf(false,id==='exProf'?'cole':'me'));
   $('pfTabs').onclick=e=>{ const b=e.target.closest('button'); if(b) peTab(b.dataset.t); };
   ['sgnTxt','pfRole','pfBio'].forEach(id=>$(id).oninput=peDraw); $('pfSchool').oninput=peSchool; $('pfFind').oninput=peSchool;
-  $('pfRoles').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; $('pfRole').value=/^Tutora?$/.test(v)&&PE.cu.length===1?`${v} de ${PE.cu[0]}.º`:v; peDraw(); };
-  $('pfCur').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; PE.cu=PE.cu.includes(v)?PE.cu.filter(x=>x!==v):[...PE.cu,v].sort(); const m=/^(Tutora?)( de \d\.º)?$/.exec($('pfRole').value.trim()); if(m) $('pfRole').value=PE.cu.length===1?`${m[1]} de ${PE.cu[0]}.º`:m[1]; peDraw(); };
+  $('pfRoles').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v, tu=/^Tutora?$/.test(v), L=roleParts($('pfRole').value), has=L.some(x=>isRole(x,v)), N=L.filter(x=>!isRole(x,v)&&!(tu&&/^Tutora?( de |$)/.test(x))); if(!has){ const t=tu&&PE.cu.length===1?`${v} de ${PE.cu[0]}.º`:v; tu?N.unshift(t):N.push(t); } $('pfRole').value=N.join(' · ').slice(0,90); peDraw(); };
+  $('pfCur').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; PE.cu=PE.cu.includes(v)?PE.cu.filter(x=>x!==v):[...PE.cu,v].sort(); $('pfRole').value=roleParts($('pfRole').value).map(x=>{ const m=/^(Tutora?)( de \d\.º)?$/.exec(x); return m?(PE.cu.length===1?`${m[1]} de ${PE.cu[0]}.º`:m[1]):x; }).join(' · '); peDraw(); };
   $('pfEsp').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v; PE.e=PE.e.includes(v)?PE.e.filter(x=>x!==v):[...PE.e,v]; peDraw(); };
   $('pfEspAdd').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('pfEspGo').click(); } }; $('pfEspGo').onclick=()=>{ const v=$('pfEspAdd').value.trim().slice(0,30); if(v&&!PE.e.includes(v)&&PE.e.length<12) PE.e.push(v); $('pfEspAdd').value=''; peDraw(); };
   $('pfCol').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.c=+b.dataset.v; peDraw(); } }; $('pfFonts').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.wf=b.dataset.v; peDraw(); } }; $('pfInt').onclick=e=>{ const b=e.target.closest('button'); if(b){ PE.wi=+b.dataset.v; peDraw(); } };
@@ -8936,7 +8941,7 @@ function clList(){
   const ps=CL.posts.filter(p=>CL.cat==='all'||p.cat===CL.cat);
   const cat=c=>(CL_CATS.find(x=>x[0]===c)||['',''])[1];
   const chips=`<div class="admtabs" id="clTabs"><button type="button" data-p="" class="${CL.ppl?'':'on'}">Temas</button><button type="button" data-p="1" class="${CL.ppl?'on':''}">Profes</button></div>`, tabs=()=>{ $('clTabs').onclick=e=>{ const b=e.target.closest('button'); if(b){ CL.ppl=!!b.dataset.p; clList(); } }; };
-  if(CL.ppl){ const L=Object.values(PROFS).sort((a,b)=>(a.t||a.n).localeCompare(b.t||b.n,'es')); $('clMain').innerHTML=chips+(L.length?`<div class="clpeople">${L.map(p=>`<button type="button" data-u="${esc(p.uid)}">${avatar(p,'','big')}<b>${esc(p.t||p.n)}</b><small>${esc(profLine(p)||p.e.slice(0,2).join(', '))}</small><small>${esc(p.sc)}</small></button>`).join('')}</div>`:'<p class="note">Todavía no hay perfiles. Rellena el tuyo desde la pantalla de inicio.</p>'); tabs(); $('clMain').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>showCard(b.dataset.u,'')); return; }
+  if(CL.ppl){ const seen=MEM.L&&new Set(MEM.L.map(x=>x.id)), L=[...Object.values(PROFS).filter(x=>!seen||seen.has(x.uid)),...(MEM.L||[]).filter(x=>!PROFS[x.id]).map((x,i)=>({uid:'',t:x.n,r:'',e:[],cu:[],sc:'',c:i%6}))].sort((a,b)=>(a.t||a.n).localeCompare(b.t||b.n,'es')); $('clMain').innerHTML=chips+(L.length?`<div class="clpeople">${L.map(p=>`<button type="button" data-u="${esc(p.uid)}"${p.uid?'':' disabled'}>${avatar(p,'','big')}<b>${esc(p.t||p.n)}</b><small>${esc(profLine(p)||p.e.slice(0,2).join(', '))}</small><small>${esc(p.sc)}</small></button>`).join('')}</div>`:'<p class="note">Todavía no hay perfiles. Rellena el tuyo desde la pantalla de inicio.</p>'); tabs(); $('clMain').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>showCard(b.dataset.u,'')); return; }
   $('clMain').innerHTML=chips+`<div class="clchips"><button data-c="all" class="${CL.cat==='all'?'on':''}">Todo</button>${CL_CATS.map(([id,n])=>`<button data-c="${id}" class="${CL.cat===id?'on':''}">${n}</button>`).join('')}</div>
     <button class="btn primary" id="clNew">＋ Nuevo tema</button>
     <div class="cllist">${ps.length?ps.map(p=>`<button class="clpost" data-id="${p.id}"><span class="cltag">${cat(p.cat)}</span><b>${esc(p.title)}</b><span class="clmeta">${esc(nickOf(p.uid,p.name))} · ${ago(p.updated||p.created)} · 💬 ${p.replies||0}${p.snap?' · 📄 ficha':''}</span></button>`).join(''):'<p class="note">Todavía no hay temas. ¡Abre el primero!</p>'}</div>`;
@@ -9259,7 +9264,7 @@ function peRead(){
 /* =========================================================
    NUBE AMARILLA: tells what is new
    ========================================================= */
-const NEWS=['v27',['la app tiene un diseño nuevo para el ordenador.']];
+const NEWS=['v28',['en tu perfil puedes marcar varios puestos, por ejemplo tutora y especialista.']];
 const Cloud={q:[],t:0,cur:null};
 function cloud(txt,go){ if(Cloud.q.some(x=>x.txt===txt)||Cloud.cur&&Cloud.cur.txt===txt) return; Cloud.q.push({txt,go}); if(!Cloud.cur) cloudNext(); }
 function cloudNext(){ clearTimeout(Cloud.t); const c=$('cloud'); Cloud.cur=null; c.classList.remove('on'); if(!Cloud.q.length) return; if(document.querySelector('.modal.on')||$('board').classList.contains('on')||$('pjEd').classList.contains('on')){ Cloud.t=setTimeout(cloudNext,2500); return; } const x=Cloud.cur=Cloud.q.shift(); setTimeout(()=>{ $('cloudT').textContent=x.txt; $('cloudN').textContent=Cloud.q.length?`y ${Cloud.q.length} más`:''; c.classList.add('on'); Cloud.t=setTimeout(cloudNext,8000); },260); }
@@ -9273,6 +9278,36 @@ async function noteForum(){
 function noteSug(L){ const last=lsGet(noteKey('sug')), top=Math.max(0,...L.map(x=>x.t||0)); lsSet(noteKey('sug'),Math.max(top,last||0)); if(last===null) return; const n=L.filter(x=>!x.done&&x.t>last).length; if(n) cloud(n===1?'Ha llegado una sugerencia nueva al buzón':`Han llegado ${n} sugerencias nuevas al buzón`,()=>{ openFbAdmin(); admTab('sug'); }); }
 function noteNews(){ const k=lsGet(noteKey('ver')); lsSet(noteKey('ver'),NEWS[0]); if(k!==NEWS[0]) NEWS[1].forEach(t=>cloud('Novedad: '+t)); }
 function initCloud(){ $('cloud').onclick=e=>{ const x=Cloud.cur; if(!e.target.closest('#cloudX')&&x&&x.go) x.go(); cloudNext(); }; }
+
+/* =========================================================
+   PROFES: how many use the app, and a notice when someone joins.
+   The list «members» holds only name and date; codes stay in «users»,
+   which only the administrator can read.
+   ========================================================= */
+const MEM={L:null,ok:null,t:0};
+const memNames=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' y '+L[L.length-1];
+function drawMem(){ const b=$('memN'), n=MEM.L?MEM.L.length:0; b.style.display=n?'':'none'; b.innerHTML=n===1?'<b>1</b> profe usa la app':`<b>${n}</b> profes usan la app`; }
+/* mine=true: the administrator has just made the change, so it is no news */
+function noteMem(mine){
+  if(!MEM.L) return; const k=noteKey('mem'), last=lsGet(k), top=Math.max(0,...MEM.L.map(x=>x.at||0)); if(last===null||top>last) lsSet(k,top); if(last===null||mine) return;
+  const N=MEM.L.filter(x=>x.at>last&&x.id!==ME.u).sort((a,b)=>a.at-b.at), go=()=>{ if(ME.role==='admin') openFbAdmin(); else { clOpen(); CL.ppl=true; clList(); } };
+  if(N.length>3) cloud(`Se han registrado ${N.length} profes nuevos: ${memNames([...N.slice(0,2).map(x=>x.n),(N.length-2)+' más'])}`,go); else N.forEach(x=>cloud(`${x.n} se ha registrado en La Teacher App`,go));
+}
+async function memSync(mine){
+  if(!FB||!ME||!FB.auth.currentUser) return; const C=FB.db.collection('members'), all=async()=>(await C.get()).docs.map(d=>({id:d.id,...d.data()})); MEM.t=Date.now();
+  if(ME.role==='admin'){
+    /* the administrator reads the real list and keeps the public one up to date */
+    try{ await fbLoadUsers(); }catch(e){ return; } MEM.L=FB_USERS.filter(x=>x.status==='active').map(x=>({id:x.id,n:str(x.name||'Profe',60),at:x.created||0})); drawMem(); noteMem(mine);
+    try{ const old=Object.fromEntries((await all()).map(x=>[x.id,x])); MEM.ok=true;
+      for(const x of MEM.L){ const o=old[x.id]; if(!o||o.n!==x.n||o.at!==x.at) await C.doc(x.id).set({n:x.n,at:x.at}); delete old[x.id]; } for(const id of Object.keys(old)) await C.doc(id).delete();
+    }catch(e){ if(denied(e)) MEM.ok=false; } return;
+  }
+  const u=FB.auth.currentUser.uid; try{ const d=await C.doc(u).get(); if(!d.exists&&ME.at) await C.doc(u).set({n:str(ME.n||'Profe',60),at:ME.at}); }catch(e){}
+  try{ MEM.L=await all(); MEM.ok=true; drawMem(); noteMem(); }catch(e){ MEM.ok=false; }
+}
+let MEM_ON=false;
+function memStart(){ MEM.L=null; MEM.ok=null; drawMem(); memSync().catch(()=>{}); if(MEM_ON) return; MEM_ON=true; const again=()=>{ if(ME&&!document.hidden&&Date.now()-MEM.t>9e5) memSync().catch(()=>{}); }; setInterval(again,3e5); document.addEventListener('visibilitychange',again); }
+function initMem(){ $('memN').onclick=()=>{ if(!fbOn()||!FB) return; clOpen(); CL.ppl=true; clList(); }; }
 
 /* =========================================================
    CUÁNTAS PREGUNTAS de cada tipo
@@ -9300,7 +9335,7 @@ setMode($('mode').value||'gram',$('view').value);
 $('dynPanels').addEventListener('change',e=>{ render(); });
 try{ titleEdited=!!JSON.parse(localStorage.getItem(STORE)||'{}').__titleEdited; }catch(e){}
 document.querySelectorAll('#vocabPanel input, #vocabPanel select, #sciPanel input, #sciPanel select').forEach(el=>el.addEventListener('change',render));
-initReader(); initBoard(); initClaustro(); initSug(); initProf(); initExam(); initPjEd(); initPT(); initTools(); initCloud(); dressSteps(); initScreens();
+initReader(); initBoard(); initClaustro(); initSug(); initProf(); initExam(); initPjEd(); initPT(); initTools(); initMem(); initCloud(); dressSteps(); initScreens();
 $('dynPanels').addEventListener('click',e=>{ if(e.target.closest('#dPlay')) openReader(DICT_CUR); projClick(e); });
 $('dynPanels').addEventListener('input',debounce(()=>{ const a=document.activeElement; if(a&&(a.id==='dCustom'||a.id==='eNames')) render(); },700));
 const FAMILY_ID = new URLSearchParams(location.search).get('f');
